@@ -1,0 +1,24 @@
+# ---------- Python ----------
+.venv/                 # virtual environment: rebuilt from requirements.txt, never committed
+__pycache__/           # compiled Python bytecode, generated automatically
+*.pyc
+.pytest_cache/
+
+# ---------- Secrets ----------
+.env                   # passwords and secret keys never go to GitHub
+
+# ---------- Database ----------
+database/*.db          # regenerated from seed scripts, so the repo stays reproducible
+
+# ---------- Data ----------
+datasets/raw/*         # raw downloads can be large; SOURCES.md says how to re-download
+!datasets/raw/.gitkeep # ...but keep the folder itself
+
+# ---------- R ----------
+.Rhistory
+.RData
+.Rproj.user/
+
+# ---------- OS ----------
+Thumbs.db
+.DS_Store
