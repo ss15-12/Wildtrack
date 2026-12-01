@@ -1,0 +1,13 @@
+.setup-check {
+  font-family: system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 4rem auto;               /* auto left/right centres the box */
+  padding: 2rem;
+  border-left: 6px solid #2f6b3a;  /* forest green: a preview of Day 2's palette */
+  background: #f6f3ea;             /* cream */
+}
+
+.setup-check h1 {
+  margin: 0 0 0.5rem;
+  color: #1f3d24;                  /* dark green */
+}
