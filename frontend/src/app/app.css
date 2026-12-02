@@ -1,13 +1,11 @@
-.setup-check {
-  font-family: system-ui, sans-serif;
-  max-width: 40rem;
-  margin: 4rem auto;               /* auto left/right centres the box */
-  padding: 2rem;
-  border-left: 6px solid #2f6b3a;  /* forest green: a preview of Day 2's palette */
-  background: #f6f3ea;             /* cream */
+/* :host is the <app-root> element itself */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.setup-check h1 {
-  margin: 0 0 0.5rem;
-  color: #1f3d24;                  /* dark green */
+/* main takes all spare height, so the footer stays at the bottom on short pages */
+.app-main {
+  flex: 1;
 }

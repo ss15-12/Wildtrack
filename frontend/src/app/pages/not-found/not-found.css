@@ -1,0 +1,12 @@
+.not-found {
+  text-align: center;
+  padding-block: var(--space-12);
+}
+
+.not-found__code {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 3rem + 6vw, 8rem);
+  line-height: 1;
+  color: var(--color-earth-light);
+  margin-bottom: var(--space-4);
+}

@@ -1,0 +1,52 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <!-- Column 1: brand and data disclaimer -->
+    <section class="footer__brand">
+      <p class="footer__logo">Wild<strong>Track</strong></p>
+      <p class="footer__tagline">
+        Exploring species, sightings and conservation priorities through open biodiversity data.
+      </p>
+      <p class="footer__disclaimer">
+        Portfolio prototype. Sightings are demonstration records, not verified scientific
+        observations. Conservation statuses are cited from the IUCN Red List.
+      </p>
+    </section>
+
+    <!-- Column 2: internal pages -->
+    <nav aria-label="Explore">
+      <h2 class="footer__heading">Explore</h2>
+      <ul class="footer__list">
+        <li><a routerLink="/dashboard">Dashboard</a></li>
+        <li><a routerLink="/species">Species explorer</a></li>
+        <li><a routerLink="/endangered">Endangered species</a></li>
+        <li><a routerLink="/map">Wildlife map</a></li>
+      </ul>
+    </nav>
+
+    <!-- Column 3: external data sources. noopener stops the new tab controlling this one -->
+    <nav aria-label="Data sources">
+      <h2 class="footer__heading">Data sources</h2>
+      <ul class="footer__list">
+        <li><a href="https://www.iucnredlist.org" target="_blank" rel="noopener noreferrer">IUCN Red List</a></li>
+        <li><a href="https://www.gbif.org" target="_blank" rel="noopener noreferrer">GBIF</a></li>
+        <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></li>
+      </ul>
+    </nav>
+
+    <!-- Column 4: project links -->
+    <nav aria-label="Project">
+      <h2 class="footer__heading">Project</h2>
+      <ul class="footer__list">
+        <li><a routerLink="/analytics">Methodology</a></li>
+        <li><a href="https://github.com/ss15-12/Wildtrack" target="_blank" rel="noopener noreferrer">Source code</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>&copy; {{ year }} WildTrack</span>
+      <span>Built with Angular, Flask, SQLite, Python &amp; R</span>
+    </div>
+  </div>
+</footer>

@@ -1,8 +1,11 @@
-<main class="setup-check">
-  <!-- title() reads the signal. Signals are called like functions to get their value -->
-  <h1>{{ title() }}</h1>
-  <p>Frontend is running. Day 1 setup complete. DONEEE</p>
+<!-- First focusable element: lets keyboard users jump past the navbar -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<app-navbar />
+
+<main id="main-content" class="app-main">
+  <!-- The current page renders here -->
+  <router-outlet />
 </main>
 
-<!-- Where routed pages (Home, Dashboard…) will render from Day 2 onward -->
-<router-outlet />
+<app-footer />

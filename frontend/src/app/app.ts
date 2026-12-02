@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Navbar } from './core/layout/navbar/navbar';
+import { Footer } from './core/layout/footer/footer';
 
 @Component({
-  imports: [RouterOutlet],        // standalone component: declares what its template uses
-  selector: 'app-root',           // matches <app-root> in index.html
+  imports: [RouterOutlet, Navbar, Footer],
+  selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  // signal(): a reactive value. When it changes, Angular updates the screen automatically
-  protected readonly title = signal('WildTrack');
-}
+export class App {}
