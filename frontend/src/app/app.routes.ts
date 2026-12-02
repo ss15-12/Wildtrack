@@ -5,11 +5,10 @@ import { Routes } from '@angular/router';
 const comingSoon = () => import('./pages/coming-soon/coming-soon').then((m) => m.ComingSoon);
 
 export const routes: Routes = [
-  {
+    {
     path: '',
     title: 'WildTrack · Wildlife conservation platform',
-    loadComponent: comingSoon,
-    data: { heading: 'Home', day: 2, summary: 'The landing page is built in Day 2, Part 2.' },
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
     path: 'dashboard',

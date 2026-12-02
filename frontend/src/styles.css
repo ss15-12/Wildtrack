@@ -7,6 +7,14 @@
 /* ---------- 1. Design tokens ---------- */
 :root {
   /* Raw palette */
+  /* IUCN status colours, tuned for 4.5:1 contrast with their badge text:
+     CR, EN, LC, DD use white text; VU and NT use dark text */
+  --status-cr: #9b2c2c;
+  --status-en: #b0531f;
+  --status-vu: #d9a83a;
+  --status-nt: #8fa95a;
+  --status-lc: #4f7d55;
+  --status-dd: #6c6e67;
   --color-forest: #2f6b3a;
   --color-forest-dark: #1f3d24;
   --color-forest-deep: #142a18;

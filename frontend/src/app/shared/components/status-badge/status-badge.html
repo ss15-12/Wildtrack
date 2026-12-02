@@ -1,0 +1,10 @@
+<span
+  class="badge"
+  [class]="'badge--' + status().toLowerCase()"
+  [attr.title]="info().description"
+>
+  <span class="badge__code">{{ status() }}</span>
+  @if (!compact()) {
+    <span class="badge__label">{{ info().label }}</span>
+  }
+</span>

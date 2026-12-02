@@ -1,0 +1,20 @@
+.section-header {
+  max-width: 42rem;
+  margin-bottom: var(--space-12);
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-header__title {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-3);
+}
+
+.section-header__subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin: 0;
+}

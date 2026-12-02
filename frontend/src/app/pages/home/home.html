@@ -1,0 +1,264 @@
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  @if (!heroImageFailed()) {
+    <!-- priority: the browser fetches this image first (it's the largest thing on screen) -->
+    <img
+      class="hero__image"
+      ngSrc="images/hero.jpg"
+      fill
+      priority
+      sizes="100vw"
+      alt=""
+      (error)="heroImageFailed.set(true)"
+    />
+  }
+  <div class="hero__overlay"></div>
+
+  <div class="container hero__content">
+    <span class="eyebrow hero__eyebrow">Open biodiversity data · Conservation insight</span>
+    <h1 class="hero__title">Know what's at stake in the wild.</h1>
+    <p class="hero__lead">
+      WildTrack brings species information, conservation status and wildlife sightings together,
+      so you can see which species need attention, and why.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/species" class="btn btn-light">Explore species</a>
+      <a routerLink="/dashboard" class="btn btn-ghost">View dashboard</a>
+    </div>
+  </div>
+
+  @if (heroCredit) {
+    <p class="hero__credit">Photo: {{ heroCredit }}</p>
+  }
+</section>
+
+<!-- ============ 2. STATS BAND ============ -->
+<section class="stats" aria-labelledby="stats-heading">
+  <div class="container">
+    <h2 id="stats-heading" class="sr-only">WildTrack at a glance</h2>
+
+    @if (stats(); as s) {
+      <div class="stats__grid">
+        <app-stat-card label="Species tracked" [value]="s.totalSpecies" hint="In the WildTrack database" />
+        <app-stat-card label="Threatened species" [value]="s.threatenedSpecies" hint="Critically Endangered, Endangered or Vulnerable" />
+        <app-stat-card label="Sightings recorded" [value]="s.totalSightings" hint="Observation records" />
+        <app-stat-card label="Habitats" [value]="s.totalHabitats" hint="From rainforest to open ocean" />
+      </div>
+      @if (s.isDemo) {
+        <p class="stats__note">
+          <span class="demo-tag">Demo data</span>
+          Placeholder figures for demonstration, not real-world statistics.
+        </p>
+      }
+    } @else {
+      <!-- Loading state: grey placeholder blocks while data is on its way -->
+      <div class="stats__grid" aria-busy="true">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ============ 3. INTRO ============ -->
+<section class="section">
+  <div class="container intro">
+    <app-section-header
+      eyebrow="About the platform"
+      title="Conservation data, made explorable"
+      subtitle="Researchers and the public need clear ways to see how wildlife is faring. WildTrack combines recognised conservation classifications with observation records and analysis."
+    />
+    <ol class="intro__steps">
+      <li>
+        <span class="intro__num">01</span>
+        <div>
+          <h3>Explore</h3>
+          <p>Browse species profiles with habitat, range, diet and conservation information.</p>
+        </div>
+      </li>
+      <li>
+        <span class="intro__num">02</span>
+        <div>
+          <h3>Understand</h3>
+          <p>See status distributions and sighting patterns through interactive charts and maps.</p>
+        </div>
+      </li>
+      <li>
+        <span class="intro__num">03</span>
+        <div>
+          <h3>Prioritise</h3>
+          <p>Identify which species face the highest extinction risk and what threatens them.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 4. FEATURED SPECIES ============ -->
+<section class="section section--tight-top">
+  <div class="container">
+    <div class="featured__head">
+      <app-section-header
+        eyebrow="Featured species"
+        title="Species in urgent need of protection"
+        subtitle="Conservation statuses from the IUCN Red List of Threatened Species."
+      />
+      <a routerLink="/endangered" class="featured__link">See all threatened species &rarr;</a>
+    </div>
+
+    <div class="featured__grid">
+      @for (species of featuredSpecies(); track species.id) {
+        <app-species-card [species]="species" />
+      } @empty {
+        <p>No featured species available.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. WHY CONSERVATION MATTERS ============ -->
+<section class="section threats">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Why it matters"
+      title="The pressures wildlife faces"
+      subtitle="Most declines trace back to a handful of human-driven threats. Understanding them is the first step to prioritising action."
+    />
+    <div class="threats__grid">
+      @for (threat of threats; track threat.title) {
+        <article class="threat card">
+          <span class="threat__icon" aria-hidden="true">
+            @switch (threat.icon) {
+              @case ('habitat') {
+                <svg viewBox="0 0 24 24"><path d="M12 3 5 13h4l-3 5h12l-3-5h4z" /><path d="M12 18v3" /></svg>
+              }
+              @case ('climate') {
+                <svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z" /><path d="M12 9v7" /></svg>
+              }
+              @case ('exploitation') {
+                <svg viewBox="0 0 24 24"><path d="M12 3v11a4 4 0 1 1-4-4" /><path d="M9 6h6" /></svg>
+              }
+              @case ('invasive') {
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2" /></svg>
+              }
+            }
+          </span>
+          <h3 class="threat__title">{{ threat.title }}</h3>
+          <p class="threat__text">{{ threat.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FEATURE PREVIEWS (tabs) ============ -->
+<section class="section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Inside WildTrack"
+      title="One platform, four ways in"
+      subtitle="Preview each module, then dive in."
+    />
+
+    <div class="features">
+      <div class="features__tabs" role="tablist" aria-label="WildTrack features">
+        @for (feature of features; track feature.id; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="features__tab"
+            [id]="'tab-' + feature.id"
+            [attr.aria-selected]="i === activeIndex()"
+            [attr.aria-controls]="'panel-' + feature.id"
+            [attr.tabindex]="i === activeIndex() ? 0 : -1"
+            (click)="selectFeature(i)"
+            (keydown)="onTabKeydown($event, i)"
+          >
+            {{ feature.label }}
+          </button>
+        }
+      </div>
+
+      @let f = activeFeature();
+      <div
+        class="features__panel card"
+        role="tabpanel"
+        [id]="'panel-' + f.id"
+        [attr.aria-labelledby]="'tab-' + f.id"
+      >
+        <div class="features__text">
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.description }}</p>
+          <ul class="features__points">
+            @for (point of f.points; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <a [routerLink]="f.link" class="btn btn-primary">{{ f.linkLabel }}</a>
+        </div>
+
+        <!-- Small illustrative mock-up of each module (decorative) -->
+        <div class="preview" aria-hidden="true">
+          @switch (f.id) {
+            @case ('dashboard') {
+              <div class="preview__dashboard">
+                <div class="preview__donut"></div>
+                <div class="preview__bars">
+                  @for (h of previewBars; track $index) {
+                    <span [style.height.%]="h"></span>
+                  }
+                </div>
+              </div>
+            }
+            @case ('species') {
+              <ul class="preview__list">
+                @for (s of featuredSpecies(); track s.id) {
+                  <li>
+                    <span>
+                      <strong>{{ s.commonName }}</strong>
+                      <em>{{ s.scientificName }}</em>
+                    </span>
+                    <app-status-badge [status]="s.iucnStatus" [compact]="true" />
+                  </li>
+                }
+              </ul>
+            }
+            @case ('map') {
+              <div class="preview__map">
+                <span class="pin" style="top: 30%; left: 22%"></span>
+                <span class="pin" style="top: 45%; left: 48%"></span>
+                <span class="pin" style="top: 62%; left: 70%"></span>
+                <span class="pin" style="top: 25%; left: 75%"></span>
+                <span class="pin" style="top: 70%; left: 30%"></span>
+              </div>
+            }
+            @case ('sightings') {
+              <div class="preview__form">
+                <span class="preview__label">Species</span><span class="preview__input"></span>
+                <span class="preview__label">Location</span><span class="preview__input"></span>
+                <span class="preview__label">Number observed</span><span class="preview__input preview__input--short"></span>
+                <span class="preview__submit"></span>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CALL TO ACTION ============ -->
+<section class="cta">
+  <div class="container cta__inner">
+    <div>
+      <h2 class="cta__title">Spotted wildlife?</h2>
+      <p class="cta__text">Record a demonstration sighting and watch it appear in the history and on the map.</p>
+    </div>
+    <div class="cta__actions">
+      <a routerLink="/sightings/report" class="btn btn-light">Report a sighting</a>
+      <a routerLink="/species" class="btn btn-ghost">Browse species</a>
+    </div>
+  </div>
+</section>

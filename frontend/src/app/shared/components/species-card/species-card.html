@@ -1,0 +1,32 @@
+<article class="species-card card">
+  <div class="species-card__media">
+    <!-- Fallback: always rendered underneath; visible when there's no photo -->
+    <span class="species-card__fallback" aria-hidden="true">
+      {{ species().commonName.charAt(0) }}
+    </span>
+
+    @if (species().imageUrl && !imageFailed()) {
+      <img
+        [ngSrc]="species().imageUrl!"
+        fill
+        sizes="(max-width: 700px) 100vw, 33vw"
+        [alt]="species().commonName"
+        (error)="imageFailed.set(true)"
+      />
+    }
+
+    <div class="species-card__badge">
+      <app-status-badge [status]="species().iucnStatus" />
+    </div>
+  </div>
+
+  <div class="species-card__body">
+    <span class="species-card__meta">{{ species().category }} · {{ species().region }}</span>
+    <h3 class="species-card__name">{{ species().commonName }}</h3>
+    <p class="species-card__scientific">{{ species().scientificName }}</p>
+    <p class="species-card__summary">{{ species().summary }}</p>
+    @if (species().imageCredit) {
+      <p class="species-card__credit">Photo: {{ species().imageCredit }}</p>
+    }
+  </div>
+</article>

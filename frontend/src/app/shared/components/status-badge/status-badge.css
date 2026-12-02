@@ -1,0 +1,37 @@
+.badge {
+  --badge-color: var(--status-dd);   /* default; each modifier overrides it */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-3) 2px 2px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--badge-color) 14%, white);
+  color: var(--color-forest-deep);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge__code {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--badge-color);
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.badge--cr { --badge-color: var(--status-cr); }
+.badge--en { --badge-color: var(--status-en); }
+.badge--vu { --badge-color: var(--status-vu); }
+.badge--nt { --badge-color: var(--status-nt); }
+.badge--lc { --badge-color: var(--status-lc); }
+.badge--dd,
+.badge--ne { --badge-color: var(--status-dd); }
+.badge--ex,
+.badge--ew { --badge-color: var(--color-ink); }
+
+/* Amber and light green are too light for white text, so they use dark text */
+.badge--vu .badge__code,
+.badge--nt .badge__code {
+  color: var(--color-forest-deep);
+}

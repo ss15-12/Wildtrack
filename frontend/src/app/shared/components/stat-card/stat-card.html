@@ -1,0 +1,8 @@
+<div class="stat-card">
+  <!-- | number formats 1250 as "1,250" -->
+  <span class="stat-card__value">{{ value() | number }}</span>
+  <span class="stat-card__label">{{ label() }}</span>
+  @if (hint()) {
+    <span class="stat-card__hint">{{ hint() }}</span>
+  }
+</div>
