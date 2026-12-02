@@ -44,13 +44,7 @@
   --color-danger: #a8443a;
   --color-warning: #b7832f;
 
-  /* IUCN status colours (used from Day 3) */
-  --status-cr: #a8443a;
-  --status-en: #c96b32;
-  --status-vu: #c49a2e;
-  --status-nt: #7f9a4c;
-  --status-lc: #4f7d55;
-  --status-dd: #8a8b84;
+  
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
