@@ -1,18 +1,28 @@
 # ---------- Python ----------
-.venv/                 # virtual environment: rebuilt from requirements.txt, never committed
-__pycache__/           # compiled Python bytecode, generated automatically
+# Virtual environment: rebuilt from requirements.txt, never committed
+.venv/
+# Compiled Python bytecode, generated automatically
+__pycache__/
 *.pyc
 .pytest_cache/
 
+# ---------- Node / Angular (safety net; frontend/.gitignore also covers these) ----------
+node_modules/
+.angular/
+
 # ---------- Secrets ----------
-.env                   # passwords and secret keys never go to GitHub
+# Passwords and secret keys never go to GitHub
+.env
 
 # ---------- Database ----------
-database/*.db          # regenerated from seed scripts, so the repo stays reproducible
+# Regenerated from seed scripts, so the repo stays reproducible
+database/*.db
 
 # ---------- Data ----------
-datasets/raw/*         # raw downloads can be large; SOURCES.md says how to re-download
-!datasets/raw/.gitkeep # ...but keep the folder itself
+# Raw downloads can be large; datasets/SOURCES.md says how to re-download them
+datasets/raw/*
+# ...but keep the folder itself
+!datasets/raw/.gitkeep
 
 # ---------- R ----------
 .Rhistory
