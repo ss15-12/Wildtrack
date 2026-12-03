@@ -1,0 +1,41 @@
+id,common_name,scientific_name,category,iucn_status,region,habitat,diet,summary
+1,Sumatran orangutan,Pongo abelii,Mammal,CR,Asia,Tropical forest,Herbivore,Great ape found only in northern Sumatra; threatened by forest clearance and poaching.
+2,Vaquita,Phocoena sinus,Mammal,CR,North America,Ocean & coast,Carnivore,Small porpoise of the northern Gulf of California; drowns as bycatch in illegal gillnets.
+3,Snow leopard,Panthera uncia,Mammal,VU,Asia,Mountain,Carnivore,Elusive big cat of Central and South Asian mountains; threatened by poaching and loss of prey.
+4,Giant panda,Ailuropoda melanoleuca,Mammal,VU,Asia,Temperate forest,Herbivore,"Bamboo specialist of central China's mountain forests, protected by a large reserve network."
+5,African forest elephant,Loxodonta cyclotis,Mammal,CR,Africa,Tropical forest,Herbivore,Smaller elephant of Central and West African rainforests; heavily poached for ivory.
+6,African savanna elephant,Loxodonta africana,Mammal,EN,Africa,Grassland & savanna,Herbivore,Largest living land animal; threatened by poaching and habitat loss.
+7,Tiger,Panthera tigris,Mammal,EN,Asia,Tropical forest,Carnivore,Largest wild cat; now occupies a small fraction of its historical range.
+8,Javan rhinoceros,Rhinoceros sondaicus,Mammal,CR,Asia,Tropical forest,Herbivore,"Survives in a single national park on the island of Java, Indonesia."
+9,Polar bear,Ursus maritimus,Mammal,VU,Arctic,Polar & tundra,Carnivore,"Hunts seals from Arctic sea ice, which is shrinking as the climate warms."
+10,Red panda,Ailurus fulgens,Mammal,EN,Asia,Temperate forest,Herbivore,Tree-dwelling bamboo eater of the eastern Himalayas.
+11,Koala,Phascolarctos cinereus,Mammal,VU,Oceania,Temperate forest,Herbivore,"Eucalyptus specialist of eastern Australia; affected by land clearing, bushfires and disease."
+12,Cheetah,Acinonyx jubatus,Mammal,VU,Africa,Grassland & savanna,Carnivore,Fastest land animal; its range has shrunk sharply across Africa and Asia.
+13,Eastern gorilla,Gorilla beringei,Mammal,CR,Africa,Tropical forest,Herbivore,"Largest living primate, including the mountain gorilla; threatened by habitat loss and hunting."
+14,Grey wolf,Canis lupus,Mammal,LC,Multiple regions,Temperate forest,Carnivore,Widespread across the Northern Hemisphere; has returned to parts of Europe and North America.
+15,Platypus,Ornithorhynchus anatinus,Mammal,NT,Oceania,Freshwater,Carnivore,Egg-laying mammal of eastern Australian rivers; sensitive to drought and river degradation.
+16,Kākāpō,Strigops habroptilus,Bird,CR,Oceania,Temperate forest,Herbivore,"Flightless nocturnal parrot of New Zealand, kept alive by intensive management on predator-free islands."
+17,Philippine eagle,Pithecophaga jefferyi,Bird,CR,Asia,Tropical forest,Carnivore,One of the world's largest eagles; depends on old-growth forest in the Philippines.
+18,California condor,Gymnogyps californianus,Bird,CR,North America,Mountain,Carnivore,Large scavenger brought back from near-extinction by captive breeding; lead poisoning remains a threat.
+19,Snowy owl,Bubo scandiacus,Bird,VU,Arctic,Polar & tundra,Carnivore,"Arctic owl that breeds on open tundra, its numbers rising and falling with lemming cycles."
+20,Bald eagle,Haliaeetus leucocephalus,Bird,LC,North America,Freshwater,Carnivore,Recovered strongly after the pesticide DDT was banned.
+21,Emperor penguin,Aptenodytes forsteri,Bird,NT,Antarctic,Polar & tundra,Carnivore,"Breeds on Antarctic sea ice, making it sensitive to sea-ice loss."
+22,Atlantic puffin,Fratercula arctica,Bird,VU,Europe,Ocean & coast,Carnivore,North Atlantic seabird; declines linked to changes in the small fish it feeds on.
+23,Whooping crane,Grus americana,Bird,EN,North America,Freshwater,Omnivore,"Tallest North American bird, slowly recovering from only a few dozen birds in the 1940s."
+24,Hawksbill turtle,Eretmochelys imbricata,Reptile,CR,Global oceans,Coral reef,Carnivore,Reef turtle long hunted for its shell; feeds largely on sponges.
+25,Leatherback turtle,Dermochelys coriacea,Reptile,VU,Global oceans,Ocean & coast,Carnivore,Largest living turtle; crosses entire oceans feeding on jellyfish.
+26,Komodo dragon,Varanus komodoensis,Reptile,EN,Asia,Grassland & savanna,Carnivore,"World's largest lizard, found only on a few Indonesian islands."
+27,Gharial,Gavialis gangeticus,Reptile,CR,Asia,Freshwater,Carnivore,"Narrow-snouted, fish-eating crocodilian of South Asian rivers."
+28,Green sea turtle,Chelonia mydas,Reptile,LC,Global oceans,Ocean & coast,Herbivore,Grazes on seagrass and algae; now assessed as Least Concern globally after long-term protection.
+29,Axolotl,Ambystoma mexicanum,Amphibian,CR,North America,Freshwater,Carnivore,Salamander that keeps its larval form for life; wild population confined to canals near Mexico City.
+30,Chinese giant salamander,Andrias davidianus,Amphibian,CR,Asia,Freshwater,Carnivore,One of the largest amphibians; heavily harvested for food.
+31,Golden poison frog,Phyllobates terribilis,Amphibian,EN,South America,Tropical forest,Insectivore,Highly toxic frog from a small area of Colombia's Pacific rainforest.
+32,American bullfrog,Aquarana catesbeianus,Amphibian,LC,North America,Freshwater,Carnivore,Large frog native to eastern North America; invasive where introduced elsewhere.
+33,Whale shark,Rhincodon typus,Fish,EN,Global oceans,Ocean & coast,Filter feeder,Largest fish; filters plankton and is threatened by fishing and ship strikes.
+34,Great white shark,Carcharodon carcharias,Fish,VU,Global oceans,Ocean & coast,Carnivore,Apex predator of temperate coasts; slow to mature and reproduce.
+35,Southern bluefin tuna,Thunnus maccoyii,Fish,EN,Global oceans,Ocean & coast,Carnivore,"Long-lived tuna of the Southern Hemisphere, heavily fished for sashimi markets."
+36,Beluga sturgeon,Huso huso,Fish,CR,Multiple regions,Freshwater,Carnivore,Source of beluga caviar; overfishing has driven severe declines in the Caspian and Black Sea basins.
+37,Staghorn coral,Acropora cervicornis,Invertebrate,CR,North America,Coral reef,Filter feeder,Fast-growing Caribbean reef builder hit hard by disease and bleaching.
+38,Giant clam,Tridacna gigas,Invertebrate,CR,Oceania,Coral reef,Filter feeder,Largest living bivalve; harvested for meat and shells across the Indo-Pacific.
+39,Lord Howe Island stick insect,Dryococelus australis,Invertebrate,CR,Oceania,Tropical forest,Herbivore,Rediscovered on Ball's Pyramid after introduced rats wiped it out on Lord Howe Island.
+40,Monarch butterfly,Danaus plexippus,Invertebrate,LC,North America,Grassland & savanna,Herbivore,Famous for its long migration; North American migratory populations have declined.
