@@ -13,8 +13,7 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     title: 'Dashboard · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Wildlife dashboard', day: 3, summary: 'Summary cards and interactive charts.' },
+    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
   },
   {
     path: 'species',

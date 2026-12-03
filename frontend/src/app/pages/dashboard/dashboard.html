@@ -1,0 +1,106 @@
+<section class="section dashboard">
+  <div class="container">
+    <!-- Page header -->
+    <header class="dashboard__header">
+      <span class="eyebrow">Dashboard</span>
+      <h1 class="dashboard__title">Wildlife at a glance</h1>
+      <p class="dashboard__lead">
+        Conservation status across the WildTrack species dataset, alongside sighting activity.
+      </p>
+    </header>
+
+    @if (data(); as d) {
+      <!-- Summary cards -->
+      <div class="dashboard__stats">
+        <app-stat-card label="Species in database" [value]="d.summary.totalSpecies" hint="Across 6 animal groups" />
+        <app-stat-card
+          label="Threatened species"
+          [value]="d.summary.threatenedSpecies"
+          [hint]="threatenedPercent() + '% of species are CR, EN or VU'"
+        />
+        <app-stat-card
+          label="Recorded sightings"
+          [value]="d.summary.totalSightings"
+          [hint]="d.sightingsAreDemo ? 'Demonstration records' : 'Observation records'"
+        />
+        <app-stat-card label="Habitats" [value]="d.summary.totalHabitats" hint="Primary habitat types" />
+      </div>
+
+      <!-- Charts: 2 x 2 grid on desktop, 1 column on mobile -->
+      <div class="dashboard__charts">
+        <app-chart-card
+          title="Species by conservation status"
+          subtitle="IUCN Red List category of each species"
+          source="IUCN Red List via GBIF"
+        >
+          @if (statusChart(); as config) {
+            <app-chart [config]="config" [label]="'Species by status: ' + statusLabel()" />
+          }
+        </app-chart-card>
+
+        <app-chart-card
+          title="Threat level by animal group"
+          subtitle="Threatened = Critically Endangered, Endangered or Vulnerable"
+          source="IUCN Red List via GBIF"
+        >
+          @if (categoryChart(); as config) {
+            <app-chart [config]="config" [label]="'Threat level by group: ' + categoryLabel()" />
+          }
+        </app-chart-card>
+
+        <app-chart-card
+          title="Sightings by region"
+          subtitle="Number of recorded observations per region"
+          source="Invented counts for demonstration; real sighting records arrive with the database."
+          [demo]="d.sightingsAreDemo"
+        >
+          @if (regionChart(); as config) {
+            <app-chart [config]="config" [label]="'Sightings by region: ' + regionLabel()" />
+          }
+        </app-chart-card>
+
+        <app-chart-card
+          title="Most frequently recorded species"
+          subtitle="Top 8 species by number of sightings"
+          source="Invented counts for demonstration; real sighting records arrive with the database."
+          [demo]="d.sightingsAreDemo"
+        >
+          @if (topSpeciesChart(); as config) {
+            <app-chart [config]="config" [label]="'Most recorded species: ' + topSpeciesLabel()" />
+          }
+        </app-chart-card>
+      </div>
+
+      <!-- How to read this data -->
+      <aside class="dashboard__notes">
+        <h2 class="dashboard__notes-title">About this data</h2>
+        <ul>
+          <li>
+            <strong>Statuses</strong> come from the IUCN Red List of Threatened Species, retrieved through
+            GBIF's copy of the Red List checklist.
+          </li>
+          <li>
+            <strong>Selection bias:</strong> the 40 species were chosen to illustrate conservation issues, so
+            threatened species are over-represented. These proportions do not describe wildlife as a whole.
+          </li>
+          <li>
+            <strong>Sightings</strong> marked "Demo data" are invented for demonstration and are not verified
+            scientific observations.
+          </li>
+        </ul>
+      </aside>
+    } @else {
+      <!-- Loading state -->
+      <div class="dashboard__stats" aria-busy="true">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="skeleton skeleton--stat"></div>
+        }
+      </div>
+      <div class="dashboard__charts">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="skeleton skeleton--chart"></div>
+        }
+      </div>
+    }
+  </div>
+</section>

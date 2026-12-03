@@ -1,0 +1,20 @@
+<article class="chart-card card">
+  <header class="chart-card__header">
+    <div>
+      <h2 class="chart-card__title">{{ title() }}</h2>
+      @if (subtitle()) {
+        <p class="chart-card__subtitle">{{ subtitle() }}</p>
+      }
+    </div>
+    <span class="chart-card__source" [class.chart-card__source--demo]="demo()">
+      {{ demo() ? 'Demo data' : source() }}
+    </span>
+  </header>
+
+  <!-- The chart passed in by the parent is inserted here -->
+  <ng-content />
+
+  @if (demo()) {
+    <p class="chart-card__footnote">{{ source() }}</p>
+  }
+</article>

@@ -1,6 +1,7 @@
 import { Service } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { DEMO_FEATURED_SPECIES, DEMO_SUMMARY } from '../data/demo-data';
+import { DEMO_DASHBOARD, DEMO_FEATURED_SPECIES, DEMO_SUMMARY } from '../data/demo-data';
+import { DashboardData } from '../models/dashboard';
 import { SpeciesSummary } from '../models/species';
 import { SummaryStats } from '../models/summary-stats';
 
@@ -17,5 +18,9 @@ export class WildlifeData {
 
   getFeaturedSpecies(): Observable<SpeciesSummary[]> {
     return of(DEMO_FEATURED_SPECIES);
+  }
+
+  getDashboard(): Observable<DashboardData> {
+    return of(DEMO_DASHBOARD);
   }
 }

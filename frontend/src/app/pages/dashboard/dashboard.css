@@ -1,0 +1,91 @@
+.dashboard {
+  padding-top: var(--space-12);
+}
+
+.dashboard__header {
+  max-width: 44rem;
+  margin-bottom: var(--space-8);
+}
+
+.dashboard__title {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.dashboard__lead {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* 4 cards in a row on desktop */
+.dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+/* 2 x 2 chart grid */
+.dashboard__charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+/* Lets a chart card shrink below its content width, so the
+   canvas can resize down when the window narrows */
+.dashboard__charts > * {
+  min-width: 0;
+}
+
+.dashboard__notes {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border-left: 4px solid var(--color-accent-ochre);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  font-size: var(--text-sm);
+}
+
+.dashboard__notes-title {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+.dashboard__notes ul {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Loading placeholders */
+.skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-grey-100) 25%, #f6f5f0 50%, var(--color-grey-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton--stat {
+  height: 132px;
+}
+
+.skeleton--chart {
+  height: 400px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (max-width: 960px) {
+  .dashboard__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard__charts {
+    grid-template-columns: 1fr;
+  }
+}
