@@ -1,0 +1,5 @@
+id,common_name,scientific_name,category,iucn_status,region,habitat,diet,summary
+1,Test tiger,Panthera tigris,Mammal,EN,Asia,Tropical forest,Carnivore,"A test row, with a comma."
+2,Test kākāpō,Strigops habroptilus,Bird,CR,Oceania,Temperate forest,Herbivore,Accented name for slug testing.
+3,Test fox,Vulpes vulpes,Mammal,LC,Europe,Temperate forest,Omnivore,A least-concern mammal.
+4,Test frog,Phyllobates terribilis,Amphibian,EN,South America,Tropical forest,Insectivore,A threatened amphibian.
