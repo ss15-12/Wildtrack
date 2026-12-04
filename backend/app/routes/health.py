@@ -10,7 +10,7 @@ health_bp = Blueprint("health", __name__)
 def health():
     """Liveness check: proves the server is up and answering."""
     return jsonify(
-        status="healthy",
+        status="ok",
         service="wildtrack-api",
         timestamp=datetime.now(timezone.utc).isoformat(),  # e.g. 2026-12-01T03:44:08+00:00
     )

@@ -1,24 +1,36 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ChartConfiguration } from 'chart.js';
+import { catchError, of } from 'rxjs';
 import { IUCN_STATUSES } from '../../core/models/iucn';
 import { WildlifeData } from '../../core/services/wildlife-data';
 import { ChartView } from '../../shared/components/chart/chart';
 import { ChartCard } from '../../shared/components/chart-card/chart-card';
+import { ErrorState } from '../../shared/components/error-state/error-state';
 import { StatCard } from '../../shared/components/stat-card/stat-card';
 import { cssVar } from '../../shared/utils/chart-theme';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [StatCard, ChartCard, ChartView],
+  imports: [StatCard, ChartCard, ChartView, ErrorState],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
   private readonly wildlifeData = inject(WildlifeData);
 
-  /** undefined while loading, then the full dashboard object */
-  protected readonly data = toSignal(this.wildlifeData.getDashboard());
+  /** true if the API request failed */
+  protected readonly loadError = signal(false);
+
+  /** undefined while loading (or after an error), then the full dashboard object */
+  protected readonly data = toSignal(
+    this.wildlifeData.getDashboard().pipe(
+      catchError(() => {
+        this.loadError.set(true);
+        return of(undefined);
+      }),
+    ),
+  );
 
   /* ---------- 1. Doughnut: species by IUCN status ---------- */
   protected readonly statusChart = computed<ChartConfiguration<'doughnut'> | null>(() => {

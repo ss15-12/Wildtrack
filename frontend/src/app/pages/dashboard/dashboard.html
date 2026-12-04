@@ -89,6 +89,8 @@
           </li>
         </ul>
       </aside>
+    } @else if (loadError()) {
+      <app-error-state />
     } @else {
       <!-- Loading state -->
       <div class="dashboard__stats" aria-busy="true">
