@@ -1,34 +1,53 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { MOCK_DASHBOARD, MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
 import { WildlifeData } from './wildlife-data';
 
 describe('WildlifeData', () => {
   let service: WildlifeData;
+  let http: HttpTestingController;
+  const api = environment.apiUrl;
 
   beforeEach(() => {
-    service = TestBed.inject(WildlifeData); // @Service() means no providers needed
+    TestBed.configureTestingModule({
+      // provideHttpClientTesting() swaps the real network for a fake we control
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(WildlifeData);
+    http = TestBed.inject(HttpTestingController);
   });
 
-  it('should return summary stats flagged as demo data', async () => {
-    const stats = await firstValueFrom(service.getSummary());
-    expect(stats.isDemo).toBe(true);
-    expect(stats.threatenedSpecies).toBeLessThanOrEqual(stats.totalSpecies);
+  afterEach(() => http.verify()); // fails if a test left an unexpected request unanswered
+
+  it('should GET the dashboard', async () => {
+    const result = firstValueFrom(service.getDashboard());
+    http.expectOne(`${api}/dashboard`).flush(MOCK_DASHBOARD); // answer the request
+    expect((await result).summary.totalSpecies).toBe(40);
   });
 
-  it('should return three featured species, all threatened (CR, EN or VU)', async () => {
-    const species = await firstValueFrom(service.getFeaturedSpecies());
-    expect(species.length).toBe(3);
-    species.forEach((s) => expect(['CR', 'EN', 'VU']).toContain(s.iucnStatus));
+  it('should extract the summary from the dashboard response', async () => {
+    const result = firstValueFrom(service.getSummary());
+    http.expectOne(`${api}/dashboard`).flush(MOCK_DASHBOARD);
+    expect((await result).threatenedSpecies).toBe(33);
   });
 
-  it('should return dashboard data whose status counts add up to total species', async () => {
-    const d = await firstValueFrom(service.getDashboard());
-    const statusTotal = d.statusCounts.reduce((sum, s) => sum + s.count, 0);
-    expect(statusTotal).toBe(d.summary.totalSpecies);
+  it('should unwrap featured species from the list response', async () => {
+    const result = firstValueFrom(service.getFeaturedSpecies());
+    http
+      .expectOne(`${api}/species/featured`)
+      .flush({ count: MOCK_FEATURED_SPECIES.length, items: MOCK_FEATURED_SPECIES });
+    expect((await result).length).toBe(3);
+  });
 
-    const threatened = d.statusCounts
-      .filter((s) => ['CR', 'EN', 'VU'].includes(s.status))
-      .reduce((sum, s) => sum + s.count, 0);
-    expect(threatened).toBe(d.summary.threatenedSpecies);
+  it('should send only the filters that have values', () => {
+    service.getSpecies({ search: 'tiger', status: 'EN', habitat: '' }).subscribe();
+    const request = http.expectOne((req) => req.url === `${api}/species`);
+    expect(request.request.params.get('search')).toBe('tiger');
+    expect(request.request.params.get('status')).toBe('EN');
+    expect(request.request.params.has('habitat')).toBe(false);
+    request.flush({ count: 0, items: [] });
   });
 });

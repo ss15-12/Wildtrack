@@ -2,7 +2,9 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { catchError, of } from 'rxjs';
 import { WildlifeData } from '../../core/services/wildlife-data';
+import { ErrorState } from '../../shared/components/error-state/error-state';
 import { SectionHeader } from '../../shared/components/section-header/section-header';
 import { SpeciesCard } from '../../shared/components/species-card/species-card';
 import { StatCard } from '../../shared/components/stat-card/stat-card';
@@ -26,7 +28,7 @@ interface FeaturePreview {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NgOptimizedImage, SectionHeader, StatCard, SpeciesCard, StatusBadge],
+  imports: [RouterLink, NgOptimizedImage, ErrorState, SectionHeader, StatCard, SpeciesCard, StatusBadge],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -34,12 +36,27 @@ export class Home {
   // inject() asks Angular's dependency-injection system for the shared service
   private readonly wildlifeData = inject(WildlifeData);
 
-  // toSignal() turns an Observable into a signal the template can read.
-  // stats() is `undefined` until data arrives, which drives the loading skeleton.
-  protected readonly stats = toSignal(this.wildlifeData.getSummary());
-  protected readonly featuredSpecies = toSignal(this.wildlifeData.getFeaturedSpecies(), {
-    initialValue: [],
-  });
+  // Each request has three states: loading (undefined), success (data) or error.
+  protected readonly statsError = signal(false);
+  protected readonly stats = toSignal(
+    this.wildlifeData.getSummary().pipe(
+      // If the request fails: remember the error, then emit undefined instead of crashing
+      catchError(() => {
+        this.statsError.set(true);
+        return of(undefined);
+      }),
+    ),
+  );
+
+  protected readonly featuredError = signal(false);
+  protected readonly featuredSpecies = toSignal(
+    this.wildlifeData.getFeaturedSpecies().pipe(
+      catchError(() => {
+        this.featuredError.set(true);
+        return of(undefined);
+      }),
+    ),
+  );
 
   // Hero photo credit: fill in after adding images/hero.jpg (see docs/image-credits.md)
   protected readonly heroCredit = '';

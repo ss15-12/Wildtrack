@@ -4,7 +4,7 @@ export type SpeciesCategory = 'Mammal' | 'Bird' | 'Reptile' | 'Amphibian' | 'Fis
 
 /**
  * The short form of a species, used in cards and lists.
- * Field names match the JSON the Flask API will return (camelCase) from Day 4.
+ * Matches the JSON returned by GET /api/species.
  */
 export interface SpeciesSummary {
   id: number;
@@ -13,7 +13,23 @@ export interface SpeciesSummary {
   category: SpeciesCategory;
   iucnStatus: IucnStatus;
   region: string;
+  habitat: string;
+  diet: string;
   summary: string;
-  imageUrl: string | null;   // null = no photo yet, so the card shows a fallback
+  imageUrl: string | null;   // null = no photo, so the card shows a fallback
   imageCredit: string | null;
+}
+
+/** Response of GET /api/species and GET /api/species/featured */
+export interface SpeciesListResponse {
+  count: number;
+  items: SpeciesSummary[];
+}
+
+/** Optional filters for GET /api/species */
+export interface SpeciesFilters {
+  search?: string;
+  category?: SpeciesCategory;
+  status?: IucnStatus;
+  habitat?: string;
 }

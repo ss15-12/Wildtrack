@@ -50,6 +50,8 @@
           Placeholder figures for demonstration, not real-world statistics.
         </p>
       }
+    } @else if (statsError()) {
+      <app-error-state />
     } @else {
       <!-- Loading state: grey placeholder blocks while data is on its way -->
       <div class="stats__grid" aria-busy="true">
@@ -107,13 +109,23 @@
       <a routerLink="/endangered" class="featured__link">See all threatened species &rarr;</a>
     </div>
 
-    <div class="featured__grid">
-      @for (species of featuredSpecies(); track species.id) {
-        <app-species-card [species]="species" />
-      } @empty {
-        <p>No featured species available.</p>
-      }
-    </div>
+    @if (featuredSpecies(); as list) {
+      <div class="featured__grid">
+        @for (species of list; track species.id) {
+          <app-species-card [species]="species" />
+        } @empty {
+          <p>No featured species available.</p>
+        }
+      </div>
+    } @else if (featuredError()) {
+      <app-error-state />
+    } @else {
+      <div class="featured__grid" aria-busy="true">
+        @for (i of [1, 2, 3]; track i) {
+          <div class="skeleton skeleton--card"></div>
+        }
+      </div>
+    }
   </div>
 </section>
 
@@ -214,7 +226,7 @@
             }
             @case ('species') {
               <ul class="preview__list">
-                @for (s of featuredSpecies(); track s.id) {
+                @for (s of featuredSpecies() ?? []; track s.id) {
                   <li>
                     <span>
                       <strong>{{ s.commonName }}</strong>

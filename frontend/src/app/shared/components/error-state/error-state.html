@@ -1,0 +1,12 @@
+<!-- role="alert": screen readers announce this as soon as it appears -->
+<div class="error-state" role="alert">
+  <svg class="error-state__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5v5.5M12 16.5v.01" />
+  </svg>
+  <div>
+    <h2 class="error-state__title">{{ title() }}</h2>
+    <p class="error-state__message">{{ message() }}</p>
+    <button type="button" class="btn btn-outline btn-sm" (click)="retry()">Try again</button>
+  </div>
+</div>
