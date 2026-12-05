@@ -1,7 +1,11 @@
+from pathlib import Path
+
 from flask import Flask, jsonify
 from flask_cors import CORS
+from sqlalchemy.engine import make_url
 
 from config import Config
+from app.extensions import db
 
 
 def create_app(config_class=Config):
@@ -13,17 +17,38 @@ def create_app(config_class=Config):
     # Allow the Angular dev server (a different origin) to call /api/* from the browser
     CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
 
+    # Connect SQLAlchemy to this app, then create any missing tables and seed an empty database
+    ensure_sqlite_folder(app.config["SQLALCHEMY_DATABASE_URI"])
+    db.init_app(app)
+    from app import models  # noqa: F401  (registers every table with SQLAlchemy)
+    from app.seed import seed_db_command, seed_if_empty
+
+    with app.app_context():
+        db.create_all()   # creates tables that don't exist yet; never deletes data
+        seed_if_empty()
+
+    app.cli.add_command(seed_db_command)  # enables: flask --app run seed-db
+
     # Register blueprints: each one is an API "chapter" with its own URL prefix
     from app.routes.dashboard import dashboard_bp
+    from app.routes.habitats import habitats_bp
     from app.routes.health import health_bp
     from app.routes.species import species_bp
 
     app.register_blueprint(health_bp, url_prefix="/api")
     app.register_blueprint(species_bp, url_prefix="/api/species")
+    app.register_blueprint(habitats_bp, url_prefix="/api/habitats")
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
 
     register_error_handlers(app)
     return app
+
+
+def ensure_sqlite_folder(uri):
+    """SQLite creates the database file, but not the folder it lives in, so make that first."""
+    url = make_url(uri)
+    if url.get_backend_name() == "sqlite" and url.database not in (None, "", ":memory:"):
+        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
 
 
 def register_error_handlers(app):

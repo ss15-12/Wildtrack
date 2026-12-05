@@ -2,15 +2,15 @@
 Species data access and calculations.
 
 Routes call these functions and never touch the data source directly.
-Today the source is a CSV file; on Day 5 only THIS file changes to use SQLite,
-while the routes and the JSON they return stay the same.
+Day 4 read a CSV file; since Day 5 every function queries the SQLite database.
+The function names, arguments and returned JSON are exactly the same,
+so the routes and the Angular frontend did not change.
 """
-import csv
-import unicodedata
-from collections import Counter
+from sqlalchemy import case, func, select
 
-from flask import current_app
-
+from app.extensions import db
+from app.models import Habitat, Species
+from app.models.species import fold
 from app.services.demo_sightings import (
     DEMO_SIGHTINGS_BY_REGION,
     DEMO_TOP_RECORDED_SPECIES,
@@ -22,112 +22,86 @@ STATUS_ORDER = ["EX", "EW", "CR", "EN", "VU", "NT", "LC", "DD", "NE"]
 THREATENED = {"CR", "EN", "VU"}
 CATEGORIES = ["Mammal", "Bird", "Reptile", "Amphibian", "Fish", "Invertebrate"]
 
-# Species shown on the Home page (ids from species.csv)
+# Species shown on the Home page
 FEATURED_IDS = [1, 2, 3]
 
 
-# ---------- Loading and converting ----------
-
-def _load_rows():
-    """Read every row of the species CSV as a dict keyed by column name."""
-    path = current_app.config["SPECIES_CSV"]
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def _fold(text):
-    """Lower-case and remove accents, so 'Kākāpō' and 'kakapo' compare equal."""
-    # NFKD splits 'ā' into 'a' + an accent mark; encoding to ASCII drops the accent
-    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
-
-
-def _slugify(name):
-    """'Kākāpō' -> 'kakapo', 'Sumatran orangutan' -> 'sumatran-orangutan'."""
-    return "-".join(_fold(name).split())
-
-
-def _to_json(row):
-    """Convert a CSV row (snake_case strings) into the API's JSON shape (camelCase, typed)."""
-    return {
-        "id": int(row["id"]),
-        "commonName": row["common_name"],
-        "scientificName": row["scientific_name"],
-        "category": row["category"],
-        "iucnStatus": row["iucn_status"],
-        "region": row["region"],
-        "habitat": row["habitat"],
-        "diet": row["diet"],
-        "summary": row["summary"],
-        # Optional photo: the frontend shows a fallback if the file doesn't exist
-        "imageUrl": f"images/species/{_slugify(row['common_name'])}.jpg",
-        "imageCredit": None,
-    }
-
-
-# ---------- Queries used by the routes ----------
-
 def list_species(search=None, category=None, status=None, habitat=None):
     """All species matching every filter that was given (filters are optional)."""
-    results = []
-    for row in _load_rows():
-        if search:
-            term = _fold(search)
-            if term not in _fold(row["common_name"]) and term not in _fold(row["scientific_name"]):
-                continue  # skip this row, move on to the next
-        if category and row["category"].lower() != category.lower():
-            continue
-        if status and row["iucn_status"] != status.upper():
-            continue
-        if habitat and row["habitat"].lower() != habitat.lower():
-            continue
-        results.append(_to_json(row))
-    return results
+    # Build the query step by step; nothing runs until db.session.scalars() below
+    query = select(Species).join(Species.habitat).order_by(Species.id)
+
+    if search:
+        # autoescape: a user typing % or _ searches for that character literally
+        query = query.where(Species.search_text.contains(fold(search), autoescape=True))
+    if category:
+        query = query.where(func.lower(Species.category) == category.lower())
+    if status:
+        query = query.where(Species.iucn_status == status.upper())
+    if habitat:
+        query = query.where(func.lower(Habitat.name) == habitat.lower())
+
+    return [species.to_dict() for species in db.session.scalars(query)]
 
 
 def get_species(species_id):
     """One species by id, or None if there is no such species."""
-    for row in _load_rows():
-        if int(row["id"]) == species_id:
-            return _to_json(row)
-    return None
+    species = db.session.get(Species, species_id)  # looks up by primary key
+    return species.to_dict() if species else None
 
 
 def featured_species():
     """The species highlighted on the Home page, in FEATURED_IDS order."""
-    by_id = {int(row["id"]): row for row in _load_rows()}
-    return [_to_json(by_id[i]) for i in FEATURED_IDS if i in by_id]
+    found = {s.id: s for s in db.session.scalars(select(Species).where(Species.id.in_(FEATURED_IDS)))}
+    return [found[i].to_dict() for i in FEATURED_IDS if i in found]
+
+
+def list_habitats():
+    """Every habitat with how many species live there, alphabetical."""
+    return [h.to_dict() for h in db.session.scalars(select(Habitat).order_by(Habitat.name))]
 
 
 def dashboard_data():
-    """Every number the dashboard needs, calculated from the data in one pass."""
-    rows = _load_rows()
-    status_counter = Counter(row["iucn_status"] for row in rows)
+    """Every number the dashboard needs, calculated by the database with GROUP BY."""
+    total_species = db.session.scalar(select(func.count(Species.id)))
+    total_habitats = db.session.scalar(select(func.count(Habitat.id)))
 
-    threatened_total = sum(status_counter[s] for s in THREATENED)
-    habitats = {row["habitat"] for row in rows}  # a set keeps only unique values
+    # SELECT iucn_status, COUNT(id) FROM species GROUP BY iucn_status
+    status_rows = db.session.execute(
+        select(Species.iucn_status, func.count(Species.id)).group_by(Species.iucn_status)
+    ).all()
+    status_counter = dict(status_rows)  # e.g. {'CR': 16, 'EN': 8, ...}
+    threatened_total = sum(status_counter.get(s, 0) for s in THREATENED)
+
+    # Per category: total species, and how many of them are threatened
+    is_threatened = case((Species.iucn_status.in_(THREATENED), 1), else_=0)
+    category_rows = db.session.execute(
+        select(Species.category, func.count(Species.id), func.sum(is_threatened))
+        .group_by(Species.category)
+    ).all()
+    by_category = {category: (total, threatened) for category, total, threatened in category_rows}
 
     category_threats = []
     for category in CATEGORIES:
-        in_category = [row for row in rows if row["category"] == category]
-        threatened = sum(1 for row in in_category if row["iucn_status"] in THREATENED)
+        total, threatened = by_category.get(category, (0, 0))
         category_threats.append({
             "category": category,
             "threatened": threatened,
-            "notThreatened": len(in_category) - threatened,
+            "notThreatened": total - threatened,
         })
 
     return {
         "summary": {
-            "totalSpecies": len(rows),
+            "totalSpecies": total_species,
             "threatenedSpecies": threatened_total,
             "totalSightings": DEMO_TOTAL_SIGHTINGS,
-            "totalHabitats": len(habitats),
-            "isDemo": True,  # sightings are still demo data
+            "totalHabitats": total_habitats,
+            "isDemo": True,  # sightings are still demo data (until Day 8)
         },
         "statusCounts": [
             {"status": s, "count": status_counter[s]}
             for s in STATUS_ORDER
-            if status_counter[s] > 0
+            if status_counter.get(s, 0) > 0
         ],
         "categoryThreats": category_threats,
         "sightingsByRegion": DEMO_SIGHTINGS_BY_REGION,

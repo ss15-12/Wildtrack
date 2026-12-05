@@ -117,3 +117,19 @@ def test_cors_allows_angular_dev_server(client):
 def test_cors_blocks_unknown_origin(client):
     response = client.get("/api/species", headers={"Origin": "https://evil.example"})
     assert "Access-Control-Allow-Origin" not in response.headers
+
+
+# ---------- GET /api/habitats (Day 5) ----------
+
+def test_habitats_list_with_species_counts(client):
+    data = client.get("/api/habitats").get_json()
+    assert data["count"] == 2
+    assert data["items"] == [
+        {"id": data["items"][0]["id"], "name": "Temperate forest", "speciesCount": 2},
+        {"id": data["items"][1]["id"], "name": "Tropical forest", "speciesCount": 2},
+    ]
+
+
+def test_search_treats_wildcards_literally(client):
+    # In SQL LIKE, % means "anything". Unescaped, this search would match every row.
+    assert client.get("/api/species?search=%25").get_json()["count"] == 0
