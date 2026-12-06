@@ -1,0 +1,98 @@
+<section class="section explorer">
+  <div class="container">
+    <header class="explorer__header">
+      <span class="eyebrow">Species explorer</span>
+      <h1 class="explorer__title">Explore the species</h1>
+      <p class="explorer__lead">
+        Search by common or scientific name, then narrow the list by animal group, conservation status or habitat.
+      </p>
+    </header>
+
+    <!-- Toolbar: search + filters. The URL updates as you choose, so any view can be bookmarked. -->
+    <div class="toolbar" role="search">
+      <div class="toolbar__field toolbar__field--search">
+        <label class="toolbar__label" for="species-search">Search</label>
+        <input
+          id="species-search"
+          class="toolbar__control"
+          type="search"
+          placeholder="e.g. tiger, Panthera, kakapo"
+          autocomplete="off"
+          maxlength="100"
+          [value]="searchText()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-category">Animal group</label>
+        <select id="filter-category" class="toolbar__control" (change)="onFilterChange('category', $event)">
+          <option value="">All groups</option>
+          @for (c of categories; track c) {
+            <option [value]="c" [selected]="c === filters().category">{{ c }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-status">Conservation status</label>
+        <select id="filter-status" class="toolbar__control" (change)="onFilterChange('status', $event)">
+          <option value="">All statuses</option>
+          @for (s of statuses; track s.code) {
+            <option [value]="s.code" [selected]="s.code === filters().status">{{ s.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-habitat">Habitat</label>
+        <select id="filter-habitat" class="toolbar__control" (change)="onFilterChange('habitat', $event)">
+          <option value="">All habitats</option>
+          @if (habitats.hasValue()) {
+            @for (h of habitats.value().items; track h.id) {
+              <option [value]="h.name" [selected]="h.name === filters().habitat">{{ h.name }} ({{ h.speciesCount }})</option>
+            }
+          }
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-sm toolbar__clear" [disabled]="!hasActiveFilters()" (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <!-- Results -->
+    @if (species.error()) {
+      <app-error-state />
+    } @else if (results(); as r) {
+      <!-- aria-live: screen readers announce the new count whenever the results change -->
+      <p class="explorer__count" aria-live="polite">
+        {{ r.count }} species found
+        @if (species.isLoading()) {
+          <span class="explorer__updating">Updating…</span>
+        }
+      </p>
+
+      @if (r.items.length > 0) {
+        <div class="explorer__grid" [class.explorer__grid--loading]="species.isLoading()">
+          @for (s of r.items; track s.id) {
+            <app-species-card [species]="s" />
+          }
+        </div>
+      } @else {
+        <div class="explorer__empty">
+          <h2>No species match these filters</h2>
+          <p>Try a different search term, or remove a filter.</p>
+          <button type="button" class="btn btn-primary btn-sm" (click)="clearFilters()">Clear filters</button>
+        </div>
+      }
+    } @else {
+      <!-- First load: skeleton cards -->
+      <div class="explorer__grid" aria-busy="true">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    }
+  </div>
+</section>

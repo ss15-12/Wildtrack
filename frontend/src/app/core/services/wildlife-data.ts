@@ -3,13 +3,13 @@ import { Service, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { DashboardData } from '../models/dashboard';
+import { HabitatListResponse } from '../models/habitat';
 import { SpeciesFilters, SpeciesListResponse, SpeciesSummary } from '../models/species';
 import { SummaryStats } from '../models/summary-stats';
 
 /**
  * The ONLY place components get wildlife data from.
- * Since Day 4 every method calls the Flask API. The return types are exactly
- * what they were with demo data, so no component had to change how it uses them.
+ * Every method calls the Flask API; components never build URLs themselves.
  */
 @Service()
 export class WildlifeData {
@@ -31,7 +31,7 @@ export class WildlifeData {
       .pipe(map((response) => response.items));
   }
 
-  /** Used by the Species explorer (Day 6) */
+  /** Species list with optional filters (Species explorer) */
   getSpecies(filters: SpeciesFilters = {}): Observable<SpeciesListResponse> {
     let params = new HttpParams();
     // Only send filters that have a value: ?search=tiger, not ?search=&status=
@@ -41,8 +41,13 @@ export class WildlifeData {
     return this.http.get<SpeciesListResponse>(`${this.api}/species`, { params });
   }
 
-  /** Used by the species detail page (Day 6) */
+  /** One species (Species detail page) */
   getSpeciesById(id: number): Observable<SpeciesSummary> {
     return this.http.get<SpeciesSummary>(`${this.api}/species/${id}`);
+  }
+
+  /** Every habitat with its species count (habitat filter) */
+  getHabitats(): Observable<HabitatListResponse> {
+    return this.http.get<HabitatListResponse>(`${this.api}/habitats`);
   }
 }

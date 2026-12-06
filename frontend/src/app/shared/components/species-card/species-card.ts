@@ -1,12 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SpeciesSummary } from '../../../core/models/species';
 import { StatusBadge } from '../status-badge/status-badge';
 
-/** Card showing one species. Reused by the explorer (Day 6) and tracker (Day 7). */
+/** Card showing one species. The whole card links to its detail page (/species/:id). */
 @Component({
   selector: 'app-species-card',
-  imports: [NgOptimizedImage, StatusBadge],
+  imports: [NgOptimizedImage, RouterLink, StatusBadge],
   templateUrl: './species-card.html',
   styleUrl: './species-card.css',
 })

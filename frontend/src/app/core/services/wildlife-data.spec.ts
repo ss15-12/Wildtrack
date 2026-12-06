@@ -50,4 +50,16 @@ describe('WildlifeData', () => {
     expect(request.request.params.has('habitat')).toBe(false);
     request.flush({ count: 0, items: [] });
   });
+
+  it('should GET one species by id', async () => {
+    const result = firstValueFrom(service.getSpeciesById(3));
+    http.expectOne(`${api}/species/3`).flush(MOCK_FEATURED_SPECIES[2]);
+    expect((await result).commonName).toBe('Snow leopard');
+  });
+
+  it('should GET the habitats list', async () => {
+    const result = firstValueFrom(service.getHabitats());
+    http.expectOne(`${api}/habitats`).flush({ count: 1, items: [{ id: 1, name: 'Mountain', speciesCount: 2 }] });
+    expect((await result).items[0].name).toBe('Mountain');
+  });
 });

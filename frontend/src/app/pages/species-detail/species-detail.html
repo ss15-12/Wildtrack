@@ -1,0 +1,119 @@
+<section class="section detail">
+  <div class="container">
+    <a routerLink="/species" class="detail__back">&larr; All species</a>
+
+    @if (notFound()) {
+      <div class="detail__missing">
+        <h1>Species not found</h1>
+        <p>There's no species at this address. It may have been removed, or the link may be mistyped.</p>
+        <a routerLink="/species" class="btn btn-primary">Browse all species</a>
+      </div>
+    } @else if (species.error()) {
+      <app-error-state />
+    } @else if (species.hasValue()) {
+      @let s = species.value();
+
+      <!-- Hero: photo + headline facts -->
+      <div class="detail__hero">
+        <div class="detail__media">
+          <span class="detail__fallback" aria-hidden="true">{{ s.commonName.charAt(0) }}</span>
+          @if (s.imageUrl && !imageFailed()) {
+            <img
+              [ngSrc]="s.imageUrl"
+              fill
+              priority
+              sizes="(max-width: 860px) 100vw, 50vw"
+              [alt]="s.commonName"
+              (error)="imageFailed.set(true)"
+            />
+          }
+        </div>
+
+        <div class="detail__intro">
+          <span class="eyebrow">{{ s.category }}</span>
+          <h1 class="detail__name">{{ s.commonName }}</h1>
+          <p class="detail__scientific">{{ s.scientificName }}</p>
+          <app-status-badge [status]="s.iucnStatus" />
+          <p class="detail__summary">{{ s.summary }}</p>
+          @if (s.imageCredit) {
+            <p class="detail__credit">Photo: {{ s.imageCredit }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- Quick facts: a description list (term + value pairs) -->
+      <dl class="facts">
+        <div class="facts__item"><dt>Animal group</dt><dd>{{ s.category }}</dd></div>
+        <div class="facts__item"><dt>Region</dt><dd>{{ s.region }}</dd></div>
+        <div class="facts__item"><dt>Primary habitat</dt><dd>{{ s.habitat }}</dd></div>
+        <div class="facts__item"><dt>Diet</dt><dd>{{ s.diet }}</dd></div>
+      </dl>
+
+      <!-- Conservation status -->
+      @if (statusInfo(); as info) {
+        <section class="status-panel card" aria-labelledby="status-heading">
+          <h2 id="status-heading" class="status-panel__title">Conservation status</h2>
+          <p class="status-panel__lead">
+            <strong>{{ info.label }}</strong> ({{ info.code }}): {{ info.description }}
+          </p>
+
+          <!-- IUCN risk scale, with this species' category highlighted -->
+          <ol class="scale" aria-label="IUCN Red List categories from lowest to highest risk">
+            @for (step of riskScale; track step.code) {
+              <li
+                class="scale__step"
+                [class]="'scale__step--' + step.code.toLowerCase()"
+                [class.scale__step--current]="step.code === info.code"
+                [attr.aria-current]="step.code === info.code ? 'true' : null"
+                [attr.title]="step.label"
+              >
+                {{ step.code }}
+              </li>
+            }
+          </ol>
+
+          @if (info.threatened) {
+            <p class="status-panel__note status-panel__note--threatened">
+              This species is classed as <strong>threatened</strong>: IUCN groups Critically Endangered,
+              Endangered and Vulnerable species together as those facing a high risk of extinction.
+            </p>
+          } @else {
+            <p class="status-panel__note">
+              This species is not currently classed as threatened.
+            </p>
+          }
+
+          @if (links(); as l) {
+            <p class="status-panel__sources">
+              Look up the full assessment:
+              <a [href]="l.iucn" target="_blank" rel="noopener noreferrer">IUCN Red List</a> ·
+              <a [href]="l.gbif" target="_blank" rel="noopener noreferrer">GBIF</a>
+            </p>
+          }
+        </section>
+      }
+
+      <!-- Related species -->
+      @if (related.hasValue() && related.value().length > 0) {
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="related__title">Also found in {{ s.habitat.toLowerCase() }}</h2>
+          <div class="related__grid">
+            @for (r of related.value(); track r.id) {
+              <app-species-card [species]="r" />
+            }
+          </div>
+        </section>
+      }
+    } @else {
+      <!-- Loading -->
+      <div class="detail__hero" aria-busy="true">
+        <div class="skeleton skeleton--media"></div>
+        <div>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line skeleton--short"></div>
+          <div class="skeleton skeleton--block"></div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

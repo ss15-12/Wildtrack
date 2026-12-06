@@ -1,6 +1,10 @@
 import { IucnStatus } from './iucn';
 
-export type SpeciesCategory = 'Mammal' | 'Bird' | 'Reptile' | 'Amphibian' | 'Fish' | 'Invertebrate';
+/** Every animal group in the database, in display order */
+export const SPECIES_CATEGORIES = ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Invertebrate'] as const;
+
+/** 'Mammal' | 'Bird' | ... : the type is derived from the array, so the two can never disagree */
+export type SpeciesCategory = (typeof SPECIES_CATEGORIES)[number];
 
 /**
  * The short form of a species, used in cards and lists.

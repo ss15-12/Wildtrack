@@ -5,7 +5,7 @@ import { Routes } from '@angular/router';
 const comingSoon = () => import('./pages/coming-soon/coming-soon').then((m) => m.ComingSoon);
 
 export const routes: Routes = [
-    {
+  {
     path: '',
     title: 'WildTrack · Wildlife conservation platform',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
@@ -18,8 +18,13 @@ export const routes: Routes = [
   {
     path: 'species',
     title: 'Species explorer · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Species explorer', day: 6, summary: 'Search and filter every species in the database.' },
+    loadComponent: () => import('./pages/species-explorer/species-explorer').then((m) => m.SpeciesExplorer),
+  },
+  {
+    // :id is a route parameter: /species/16 gives the component id() === '16'
+    path: 'species/:id',
+    title: 'Species · WildTrack',
+    loadComponent: () => import('./pages/species-detail/species-detail').then((m) => m.SpeciesDetail),
   },
   {
     path: 'endangered',

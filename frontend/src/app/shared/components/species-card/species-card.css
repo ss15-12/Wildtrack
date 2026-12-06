@@ -1,8 +1,15 @@
 .species-card {
+  position: relative;          /* anchor for the stretched link */
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;            /* clips the image to the rounded corners */
+}
+
+/* Keyboard focus on the link outlines the whole card */
+.species-card:has(.species-card__link:focus-visible) {
+  outline: 3px solid var(--color-accent-ochre);
+  outline-offset: 2px;
 }
 
 .species-card__media {
@@ -56,6 +63,27 @@
 .species-card__name {
   font-size: var(--text-xl);
   margin: var(--space-2) 0 var(--space-1);
+}
+
+.species-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.species-card__link:focus-visible {
+  outline: none;               /* the whole card shows the focus ring instead */
+}
+
+/* The stretched layer: covers the entire card, above the image and badge */
+.species-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.species-card:hover .species-card__link {
+  color: var(--color-primary);
 }
 
 .species-card__scientific {

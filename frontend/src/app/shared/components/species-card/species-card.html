@@ -10,7 +10,7 @@
         [ngSrc]="species().imageUrl!"
         fill
         sizes="(max-width: 700px) 100vw, 33vw"
-        [alt]="species().commonName"
+        alt=""
         (error)="imageFailed.set(true)"
       />
     }
@@ -22,7 +22,11 @@
 
   <div class="species-card__body">
     <span class="species-card__meta">{{ species().category }} · {{ species().region }}</span>
-    <h3 class="species-card__name">{{ species().commonName }}</h3>
+    <h3 class="species-card__name">
+      <!-- "Stretched link": its ::after layer covers the whole card, so the card is clickable,
+           while screen readers still hear a normal link with the species name -->
+      <a class="species-card__link" [routerLink]="['/species', species().id]">{{ species().commonName }}</a>
+    </h3>
     <p class="species-card__scientific">{{ species().scientificName }}</p>
     <p class="species-card__summary">{{ species().summary }}</p>
     @if (species().imageCredit) {
