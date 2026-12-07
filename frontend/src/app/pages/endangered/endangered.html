@@ -1,0 +1,138 @@
+<section class="section tracker">
+  <div class="container">
+    <header class="tracker__header">
+      <span class="eyebrow">Endangered species tracker</span>
+      <h1 class="tracker__title">Species at risk</h1>
+      <p class="tracker__lead">
+        Every species in WildTrack that the IUCN Red List classes as threatened, with the direction its
+        population is moving, what threatens it, and what helps.
+      </p>
+    </header>
+
+    <!-- 1. Category tiles: they show the totals and also work as the status filter -->
+    <div class="tiers" role="group" aria-label="Filter by IUCN category">
+      @for (t of tiers(); track t.code) {
+        <button
+          type="button"
+          class="tier"
+          [class]="'tier--' + t.code.toLowerCase()"
+          [class.tier--active]="filters().status === t.code"
+          [attr.aria-pressed]="filters().status === t.code"
+          (click)="toggleStatus(t.code)"
+        >
+          <span class="tier__count">{{ t.count }}</span>
+          <span class="tier__label"><span class="tier__code">{{ t.code }}</span> {{ t.label }}</span>
+          <span class="tier__description">{{ t.description }}</span>
+        </button>
+      }
+    </div>
+    <p class="tracker__total">
+      {{ totalThreatened() }} threatened species in total. Select a category above to show only that group.
+    </p>
+
+    <!-- 2. More filters -->
+    <div class="toolbar" role="search">
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-category">Animal group</label>
+        <select id="filter-category" class="toolbar__control" (change)="onFilterChange('category', $event)">
+          <option value="">All groups</option>
+          @for (c of categories; track c) {
+            <option [value]="c" [selected]="c === filters().category">{{ c }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-trend">Population trend</label>
+        <select id="filter-trend" class="toolbar__control" (change)="onFilterChange('trend', $event)">
+          <option value="">All trends</option>
+          @for (t of trends; track t.label) {
+            <option [value]="t.label" [selected]="t.label === filters().trend">{{ t.symbol }} {{ t.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="filter-threat">Threat</label>
+        <select id="filter-threat" class="toolbar__control" (change)="onFilterChange('threat', $event)">
+          <option value="">All threats</option>
+          @if (results(); as r) {
+            @for (t of r.threats; track t.threat) {
+              <option [value]="t.threat" [selected]="t.threat === filters().threat">{{ t.threat }} ({{ t.count }})</option>
+            }
+          }
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-sm toolbar__clear" [disabled]="!hasActiveFilters()" (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <!-- 3. Results -->
+    @if (endangered.error()) {
+      <app-error-state />
+    } @else if (results(); as r) {
+      <p class="tracker__count" aria-live="polite">
+        {{ r.count }} species shown, most at risk first
+        @if (endangered.isLoading()) {
+          <span class="tracker__updating">Updating…</span>
+        }
+      </p>
+
+      @if (r.items.length > 0) {
+        <div class="tracker__list" [class.tracker__list--loading]="endangered.isLoading()">
+          @for (s of r.items; track s.id) {
+            <article class="row card" [attr.aria-labelledby]="'row-' + s.id">
+              <header class="row__header">
+                <div>
+                  <h2 class="row__name" [id]="'row-' + s.id">
+                    <a [routerLink]="['/species', s.id]">{{ s.commonName }}</a>
+                  </h2>
+                  <p class="row__meta">
+                    <em>{{ s.scientificName }}</em> · {{ s.category }} · {{ s.region }}
+                  </p>
+                </div>
+                <app-status-badge [status]="s.iucnStatus" />
+              </header>
+
+              <app-conservation-info [profile]="s.conservation" />
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="tracker__empty">
+          <h2>No species match these filters</h2>
+          <p>Try another trend or threat, or remove a filter.</p>
+          <button type="button" class="btn btn-primary btn-sm" (click)="clearFilters()">Clear filters</button>
+        </div>
+      }
+    } @else {
+      <div class="tracker__list" aria-busy="true">
+        @for (i of [1, 2, 3]; track i) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    }
+
+    <!-- 4. How to read this page: the brief requires being clear about what the data is -->
+    <aside class="data-note" aria-labelledby="data-note-heading">
+      <h2 id="data-note-heading" class="data-note__title">About this data</h2>
+      <ul>
+        <li>
+          <strong>Categories</strong> follow the IUCN Red List: Critically Endangered, Endangered and Vulnerable
+          together make up the species IUCN considers threatened.
+        </li>
+        <li>
+          <strong>Population trend</strong> is the direction reported in the most recent IUCN assessment or by the
+          linked source. It is a direction, not a count: WildTrack does not estimate population sizes.
+          "Unknown" means no reliable trend was found.
+        </li>
+        <li>
+          <strong>Threats and actions</strong> are short summaries grouped into broad themes, based on IUCN
+          assessments and conservation organisations. Follow the species link for the full assessment.
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>

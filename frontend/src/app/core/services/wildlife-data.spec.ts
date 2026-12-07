@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { MOCK_DASHBOARD, MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
+import { MOCK_DASHBOARD, MOCK_ENDANGERED, MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
 import { WildlifeData } from './wildlife-data';
 
 describe('WildlifeData', () => {
@@ -61,5 +61,15 @@ describe('WildlifeData', () => {
     const result = firstValueFrom(service.getHabitats());
     http.expectOne(`${api}/habitats`).flush({ count: 1, items: [{ id: 1, name: 'Mountain', speciesCount: 2 }] });
     expect((await result).items[0].name).toBe('Mountain');
+  });
+
+  it('should GET endangered species, sending only the filters that are set', async () => {
+    const result = firstValueFrom(service.getEndangered({ status: 'CR', trend: undefined, threat: 'Habitat loss' }));
+    const req = http.expectOne((r) => r.url === `${api}/endangered`);
+    expect(req.request.params.get('status')).toBe('CR');
+    expect(req.request.params.get('threat')).toBe('Habitat loss');
+    expect(req.request.params.has('trend')).toBe(false);
+    req.flush(MOCK_ENDANGERED);
+    expect((await result).count).toBe(2);
   });
 });

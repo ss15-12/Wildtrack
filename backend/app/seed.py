@@ -1,7 +1,7 @@
 """
-Load datasets/processed/species.csv into the database.
+Load the CSV files in datasets/processed/ into the database.
 
-Runs automatically when the database is empty (see create_app), and on demand with:
+Runs automatically for empty tables (see create_app), and on demand with:
     flask --app run seed-db --reset
 """
 import csv
@@ -10,14 +10,17 @@ import click
 from flask import current_app
 
 from app.extensions import db
-from app.models import Habitat, Species
+from app.models import ConservationProfile, Habitat, Species
+
+
+def read_csv(path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def seed_species() -> int:
     """Insert habitats and species from the CSV. Returns the number of species added."""
-    path = current_app.config["SPECIES_CSV"]
-    with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    rows = read_csv(current_app.config["SPECIES_CSV"])
 
     # 1. Habitats: one row per distinct name, created before the species that use them
     habitats = {}
@@ -43,11 +46,39 @@ def seed_species() -> int:
     return len(rows)
 
 
+def seed_conservation() -> int:
+    """Insert conservation profiles. Every species_id must already exist in the species table."""
+    path = current_app.config["CONSERVATION_CSV"]
+    if not path.exists():
+        current_app.logger.warning("No conservation file at %s; skipping profiles", path)
+        return 0
+
+    rows = read_csv(path)
+    for row in rows:
+        db.session.add(ConservationProfile(
+            species_id=int(row["species_id"]),
+            population_trend=row["population_trend"],
+            trend_source=row["trend_source"],
+            trend_source_url=row["trend_source_url"],
+            threats_text=row["threats"],
+            actions_text=row["actions"],
+        ))
+    db.session.commit()
+    return len(rows)
+
+
 def seed_if_empty() -> None:
-    """Called at startup: fill a brand-new database, leave an existing one alone."""
+    """Called at startup: fill each empty table, leave tables that have data alone.
+
+    Checking each table separately means an existing Day 6 database gets the new
+    conservation table filled without touching its species.
+    """
     if db.session.query(Species).first() is None:
-        count = seed_species()
-        current_app.logger.info("Seeded database with %s species", count)
+        current_app.logger.info("Seeded %s species", seed_species())
+    if db.session.query(ConservationProfile).first() is None:
+        count = seed_conservation()
+        if count:
+            current_app.logger.info("Seeded %s conservation profiles", count)
 
 
 @click.command("seed-db")
@@ -62,3 +93,4 @@ def seed_db_command(reset: bool) -> None:
         click.echo("Database already has species. Use --reset to rebuild it.")
         return
     click.echo(f"Seeded {seed_species()} species.")
+    click.echo(f"Seeded {seed_conservation()} conservation profiles.")

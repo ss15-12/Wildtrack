@@ -29,6 +29,11 @@ class Config:
         os.environ.get("SPECIES_CSV", PROJECT_ROOT / "datasets" / "processed" / "species.csv")
     )
 
+    # Population trends, threats and actions for threatened species (Day 7)
+    CONSERVATION_CSV = Path(
+        os.environ.get("CONSERVATION_CSV", PROJECT_ROOT / "datasets" / "processed" / "conservation.csv")
+    )
+
     # The database: a single file, database/wildtrack.db (git-ignored, rebuilt from the CSV)
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or sqlite_url(
         PROJECT_ROOT / "database" / "wildtrack.db"

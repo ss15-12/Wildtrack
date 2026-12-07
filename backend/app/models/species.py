@@ -30,6 +30,12 @@ class Species(db.Model):
     habitat_id: Mapped[int] = mapped_column(ForeignKey("habitats.id"))
     habitat: Mapped["Habitat"] = relationship(back_populates="species")
 
+    # One-to-one: threatened species have a conservation profile, others have None.
+    # uselist=False means species.conservation is a single object, not a list.
+    conservation: Mapped["ConservationProfile | None"] = relationship(
+        back_populates="species", uselist=False, cascade="all, delete-orphan"
+    )
+
     # Accent-free, lower-case copy of both names, filled in automatically (see below).
     # SQL can't ignore accents by itself, so searches use this column instead.
     search_text: Mapped[str] = mapped_column(String(250), index=True)

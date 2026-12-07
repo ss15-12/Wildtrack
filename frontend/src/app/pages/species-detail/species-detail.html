@@ -93,6 +93,17 @@
         </section>
       }
 
+      <!-- Threats and conservation: only threatened species have a profile -->
+      @if (s.conservation; as profile) {
+        <section class="conservation-panel card" aria-labelledby="conservation-heading">
+          <div class="conservation-panel__top">
+            <h2 id="conservation-heading" class="conservation-panel__title">Threats and conservation</h2>
+            <a routerLink="/endangered" class="conservation-panel__link">All threatened species &rarr;</a>
+          </div>
+          <app-conservation-info [profile]="profile" />
+        </section>
+      }
+
       <!-- Related species -->
       @if (related.hasValue() && related.value().length > 0) {
         <section class="related" aria-labelledby="related-heading">

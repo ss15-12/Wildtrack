@@ -25,12 +25,13 @@ def create_app(config_class=Config):
 
     with app.app_context():
         db.create_all()   # creates tables that don't exist yet; never deletes data
-        seed_if_empty()
+        seed_if_empty()   # fills any table that is still empty
 
     app.cli.add_command(seed_db_command)  # enables: flask --app run seed-db
 
     # Register blueprints: each one is an API "chapter" with its own URL prefix
     from app.routes.dashboard import dashboard_bp
+    from app.routes.endangered import endangered_bp
     from app.routes.habitats import habitats_bp
     from app.routes.health import health_bp
     from app.routes.species import species_bp
@@ -39,6 +40,7 @@ def create_app(config_class=Config):
     app.register_blueprint(species_bp, url_prefix="/api/species")
     app.register_blueprint(habitats_bp, url_prefix="/api/habitats")
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
+    app.register_blueprint(endangered_bp, url_prefix="/api/endangered")
 
     register_error_handlers(app)
     return app

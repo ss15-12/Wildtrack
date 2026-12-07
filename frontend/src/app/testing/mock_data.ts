@@ -1,3 +1,4 @@
+import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
 import { SpeciesSummary } from '../core/models/species';
 
@@ -45,3 +46,25 @@ export const MOCK_FEATURED_SPECIES: SpeciesSummary[] = [
   { ...base, id: 3, commonName: 'Snow leopard', scientificName: 'Panthera uncia', category: 'Mammal',
     iucnStatus: 'VU', region: 'Asia', habitat: 'Mountain', diet: 'Carnivore', summary: 'Big cat.' },
 ];
+
+/** GET /api/endangered: two species, filtered view of a 3-species dataset */
+export const MOCK_ENDANGERED: EndangeredResponse = {
+  count: 2,
+  statusCounts: [
+    { status: 'CR', count: 2 },
+    { status: 'EN', count: 0 },
+    { status: 'VU', count: 1 },
+  ],
+  threats: [
+    { threat: 'Hunting & poaching', count: 2 },
+    { threat: 'Fishing & bycatch', count: 1 },
+  ],
+  items: [
+    { ...MOCK_FEATURED_SPECIES[0], conservation: {
+      populationTrend: 'Decreasing', trendSource: 'Test source', trendSourceUrl: 'https://example.org/a',
+      threats: ['Hunting & poaching'], actions: ['Protect forest'] } },
+    { ...MOCK_FEATURED_SPECIES[1], conservation: {
+      populationTrend: 'Unknown', trendSource: 'No reliable trend found', trendSourceUrl: 'https://example.org/b',
+      threats: ['Fishing & bycatch', 'Hunting & poaching'], actions: ['Remove gillnets', 'Stop illegal fishing'] } },
+  ],
+};

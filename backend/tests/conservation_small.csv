@@ -1,0 +1,4 @@
+species_id,population_trend,trend_source,trend_source_url,threats,actions
+1,Stable,Test source A,https://example.org/tiger,Hunting & poaching|Habitat loss,Stop poaching|Protect forest
+2,Increasing,Test source B,https://example.org/kakapo,Invasive species & disease,Keep islands predator-free
+4,Unknown,No reliable trend found,https://example.org/frog,Habitat loss,Protect its rainforest range

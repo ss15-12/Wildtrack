@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { WildlifeData } from '../../core/services/wildlife-data';
-import { MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
+import { MOCK_ENDANGERED, MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
 import { SpeciesDetail } from './species-detail';
 
 const SNOW_LEOPARD = MOCK_FEATURED_SPECIES[2]; // VU, habitat 'Mountain'
@@ -68,6 +68,20 @@ describe('SpeciesDetail', () => {
     const fixture = await setup('abc', { getSpeciesById, getSpecies: vi.fn() });
     expect(getSpeciesById).not.toHaveBeenCalled();
     expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Species not found');
+  });
+
+  it('should show threats and actions for a threatened species, and nothing for others', async () => {
+    const withProfile = { ...SNOW_LEOPARD, conservation: MOCK_ENDANGERED.items[0].conservation };
+    let fixture = await setup('3', { getSpeciesById: () => of(withProfile), getSpecies: () => of({ count: 0, items: [] }) });
+    let el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#conservation-heading')?.textContent).toContain('Threats and conservation');
+    expect(el.querySelector('app-trend-indicator')?.textContent).toContain('Decreasing');
+    expect(el.querySelector('.info__actions')?.textContent).toContain('Protect forest');
+
+    TestBed.resetTestingModule();
+    fixture = await setup('3', { getSpeciesById: () => of({ ...SNOW_LEOPARD, conservation: null }), getSpecies: () => of({ count: 0, items: [] }) });
+    el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#conservation-heading')).toBeNull();
   });
 
   it('should show the generic error panel for other failures', async () => {

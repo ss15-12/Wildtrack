@@ -45,9 +45,15 @@ def list_species(search=None, category=None, status=None, habitat=None):
 
 
 def get_species(species_id):
-    """One species by id, or None if there is no such species."""
+    """One species by id, or None if there is no such species.
+
+    The detail page also gets the conservation profile (None for species that aren't threatened).
+    """
     species = db.session.get(Species, species_id)  # looks up by primary key
-    return species.to_dict() if species else None
+    if species is None:
+        return None
+    conservation = species.conservation.to_dict() if species.conservation else None
+    return {**species.to_dict(), "conservation": conservation}
 
 
 def featured_species():

@@ -1,0 +1,29 @@
+@let p = profile();
+<div class="info">
+  <div class="info__block">
+    <h3 class="info__heading">Population trend</h3>
+    <app-trend-indicator [trend]="p.populationTrend" />
+    <p class="info__source">
+      Source:
+      <a [href]="p.trendSourceUrl" target="_blank" rel="noopener noreferrer">{{ p.trendSource }}</a>
+    </p>
+  </div>
+
+  <div class="info__block">
+    <h3 class="info__heading">Main threats</h3>
+    <ul class="info__threats">
+      @for (t of p.threats; track t) {
+        <li class="info__threat">{{ t }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="info__block">
+    <h3 class="info__heading">Recommended actions</h3>
+    <ul class="info__actions">
+      @for (a of p.actions; track a) {
+        <li>{{ a }}</li>
+      }
+    </ul>
+  </div>
+</div>

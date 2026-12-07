@@ -1,0 +1,30 @@
+.trend {
+  --trend-color: var(--color-grey-500, #6c6e67);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-3) 2px 2px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--trend-color) 12%, white);
+  color: var(--color-forest-deep);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trend__symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--trend-color);
+  color: #fff;
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.trend--decreasing { --trend-color: var(--color-danger); }
+.trend--stable { --trend-color: var(--color-warning); }
+.trend--increasing { --trend-color: var(--color-success); }
+.trend--unknown { --trend-color: var(--status-dd); }

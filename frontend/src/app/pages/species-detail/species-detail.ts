@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { IUCN_STATUSES, IucnStatus } from '../../core/models/iucn';
 import { WildlifeData } from '../../core/services/wildlife-data';
+import { ConservationInfo } from '../../shared/components/conservation-info/conservation-info';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { SpeciesCard } from '../../shared/components/species-card/species-card';
 import { StatusBadge } from '../../shared/components/status-badge/status-badge';
@@ -15,7 +16,7 @@ const RISK_SCALE: IucnStatus[] = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX'];
 
 @Component({
   selector: 'app-species-detail',
-  imports: [RouterLink, NgOptimizedImage, StatusBadge, SpeciesCard, ErrorState],
+  imports: [RouterLink, NgOptimizedImage, StatusBadge, SpeciesCard, ErrorState, ConservationInfo],
   templateUrl: './species-detail.html',
   styleUrl: './species-detail.css',
 })

@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { EndangeredFilters, EndangeredResponse, SpeciesWithConservation } from '../models/conservation';
 import { DashboardData } from '../models/dashboard';
 import { HabitatListResponse } from '../models/habitat';
 import { SpeciesFilters, SpeciesListResponse, SpeciesSummary } from '../models/species';
@@ -41,9 +42,18 @@ export class WildlifeData {
     return this.http.get<SpeciesListResponse>(`${this.api}/species`, { params });
   }
 
-  /** One species (Species detail page) */
-  getSpeciesById(id: number): Observable<SpeciesSummary> {
-    return this.http.get<SpeciesSummary>(`${this.api}/species/${id}`);
+  /** One species, with its conservation profile if it is threatened (Species detail page) */
+  getSpeciesById(id: number): Observable<SpeciesWithConservation> {
+    return this.http.get<SpeciesWithConservation>(`${this.api}/species/${id}`);
+  }
+
+  /** Threatened species with trends, threats and actions (Endangered tracker) */
+  getEndangered(filters: EndangeredFilters = {}): Observable<EndangeredResponse> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(filters)) {
+      if (value) params = params.set(key, value);
+    }
+    return this.http.get<EndangeredResponse>(`${this.api}/endangered`, { params });
   }
 
   /** Every habitat with its species count (habitat filter) */

@@ -5,7 +5,7 @@ import { Routes } from '@angular/router';
 const comingSoon = () => import('./pages/coming-soon/coming-soon').then((m) => m.ComingSoon);
 
 export const routes: Routes = [
-  {
+    {
     path: '',
     title: 'WildTrack · Wildlife conservation platform',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
@@ -29,8 +29,7 @@ export const routes: Routes = [
   {
     path: 'endangered',
     title: 'Endangered species · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Endangered species tracker', day: 7, summary: 'Critically Endangered, Endangered and Vulnerable species.' },
+    loadComponent: () => import('./pages/endangered/endangered').then((m) => m.Endangered),
   },
   {
     path: 'sightings',

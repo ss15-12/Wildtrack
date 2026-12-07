@@ -13,6 +13,7 @@ class TestConfig(Config):
     TESTING = True
     DEBUG = False
     SPECIES_CSV = Path(__file__).parent / "fixtures" / "species_small.csv"
+    CONSERVATION_CSV = Path(__file__).parent / "fixtures" / "conservation_small.csv"
     # "sqlite://" with no file name = a database that lives only in memory
     SQLALCHEMY_DATABASE_URI = "sqlite://"
 

@@ -1,0 +1,5 @@
+<span class="trend" [class]="'trend--' + trend().toLowerCase()" [attr.title]="info().description">
+  <!-- The arrow is decoration; the word carries the meaning, so colour is never the only signal -->
+  <span class="trend__symbol" aria-hidden="true">{{ info().symbol }}</span>
+  {{ info().label }}
+</span>
