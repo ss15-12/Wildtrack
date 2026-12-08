@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { MOCK_DASHBOARD, MOCK_ENDANGERED, MOCK_FEATURED_SPECIES } from '../../testing/mock_data';
+import { MOCK_DASHBOARD, MOCK_ENDANGERED, MOCK_FEATURED_SPECIES, MOCK_SIGHTINGS } from '../../testing/mock_data';
 import { WildlifeData } from './wildlife-data';
 
 describe('WildlifeData', () => {
@@ -71,5 +71,30 @@ describe('WildlifeData', () => {
     expect(req.request.params.has('trend')).toBe(false);
     req.flush(MOCK_ENDANGERED);
     expect((await result).count).toBe(2);
+  });
+
+  it('should GET sightings, turning numbers into query parameters', async () => {
+    const result = firstValueFrom(service.getSightings({ speciesId: 3, page: 2, region: undefined }));
+    const req = http.expectOne((r) => r.url === `${api}/sightings`);
+    expect(req.request.params.get('speciesId')).toBe('3');
+    expect(req.request.params.get('page')).toBe('2');
+    expect(req.request.params.has('region')).toBe(false);
+    req.flush(MOCK_SIGHTINGS);
+    expect((await result).total).toBe(14);
+  });
+
+  it('should POST a sighting as FormData', async () => {
+    const body = new FormData();
+    body.append('speciesId', '3');
+    const result = firstValueFrom(service.createSighting(body));
+    const req = http.expectOne(`${api}/sightings`);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toBe(body);          // sent as-is: the browser sets the multipart header
+    req.flush(MOCK_SIGHTINGS.items[0]);
+    expect((await result).id).toBe(7);
+  });
+
+  it('should build full photo URLs', () => {
+    expect(service.sightingImageUrl('sightings/images/abc.jpg')).toBe(`${api}/sightings/images/abc.jpg`);
   });
 });

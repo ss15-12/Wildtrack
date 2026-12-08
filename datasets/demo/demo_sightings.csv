@@ -1,0 +1,142 @@
+species_id,observed_on,location_name,region,latitude,longitude,animal_count,description
+16,2024-01-11,"Southern islands, New Zealand",Oceania,-46.8,167.6,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+27,2024-02-03,"Chambal River, central India",Asia,26.7,78.6,6,Demonstration record generated for the WildTrack prototype. Not a real observation.
+31,2024-02-07,"Pacific lowlands, Colombia",South America,2.8,-77.6,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+14,2024-02-11,"Apennine Mountains, Italy",Europe,41.8,13.8,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+3,2024-02-20,"Altai Mountains, Mongolia",Asia,48.5,89.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+11,2024-02-22,"Kangaroo Island, South Australia",Oceania,-35.8,137.2,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+26,2024-02-28,"Komodo region, Lesser Sunda Islands",Asia,-8.6,119.5,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+6,2024-03-08,"Okavango Delta, Botswana",Africa,-19.3,22.9,12,Demonstration record generated for the WildTrack prototype. Not a real observation.
+31,2024-03-17,"Pacific lowlands, Colombia",South America,2.8,-77.6,6,Demonstration record generated for the WildTrack prototype. Not a real observation.
+21,2024-03-18,"Weddell Sea coast, Antarctica",Antarctic,-64.5,-57.4,226,Demonstration record generated for the WildTrack prototype. Not a real observation.
+32,2024-04-01,"Lake Erie marshes, Ohio",North America,41.5,-82.9,7,Demonstration record generated for the WildTrack prototype. Not a real observation.
+20,2024-04-27,"Chilkat Valley, Alaska",North America,59.4,-135.9,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+22,2024-04-28,"Westman Islands, Iceland",Europe,63.4,-20.3,233,Demonstration record generated for the WildTrack prototype. Not a real observation.
+18,2024-05-03,"Grand Canyon region, Arizona",North America,36.1,-112.1,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+8,2024-05-11,"Ujung Kulon peninsula, Java",Asia,-6.8,105.4,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+37,2024-05-29,Florida Keys,North America,24.7,-81.0,13,Demonstration record generated for the WildTrack prototype. Not a real observation.
+2,2024-06-14,Upper Gulf of California,North America,31.0,-114.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+38,2024-06-18,"Great Barrier Reef, Queensland",Oceania,-16.8,146.2,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+9,2024-06-19,Svalbard archipelago,Arctic,78.2,15.6,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+10,2024-06-21,"Eastern Himalaya, Darjeeling region",Asia,27.1,88.0,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+31,2024-06-21,"Pacific lowlands, Colombia",South America,2.8,-77.6,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+3,2024-07-02,"Altai Mountains, Mongolia",Asia,48.5,89.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+9,2024-07-07,"Hudson Bay coast, Manitoba",Arctic,58.8,-94.2,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+16,2024-07-12,"Southern islands, New Zealand",Oceania,-46.8,167.6,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+2,2024-07-19,Upper Gulf of California,North America,31.0,-114.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+7,2024-07-20,"Terai Arc, northern India",Asia,29.5,78.8,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+5,2024-07-29,"Minkébé region, Gabon",Africa,1.7,12.8,11,Demonstration record generated for the WildTrack prototype. Not a real observation.
+18,2024-08-05,"Grand Canyon region, Arizona",North America,36.1,-112.1,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+24,2024-08-18,"Great Barrier Reef, Queensland",Global oceans,-18.3,147.7,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+36,2024-08-26,"Lower Danube, Romania",Europe,45.2,29.5,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+38,2024-08-28,"Great Barrier Reef, Queensland",Oceania,-16.8,146.2,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+24,2024-08-30,"Great Barrier Reef, Queensland",Global oceans,-18.3,147.7,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+9,2024-09-04,"Hudson Bay coast, Manitoba",Arctic,58.8,-94.2,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+12,2024-09-05,Central Namibia,Africa,-22.0,17.0,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+25,2024-09-15,North coast of Trinidad,Global oceans,10.8,-61.0,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+17,2024-09-28,"Mount Apo region, Mindanao",Asia,7.0,125.3,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+10,2024-10-04,"Eastern Himalaya, Darjeeling region",Asia,27.1,88.0,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+27,2024-10-10,"Chitwan region, Nepal",Asia,27.5,84.3,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+36,2024-10-23,"Volga Delta, Russia",Europe,46.0,48.0,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+11,2024-10-31,"Kangaroo Island, South Australia",Oceania,-35.8,137.2,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+39,2024-12-10,Lord Howe Island group,Oceania,-31.7,159.2,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+12,2024-12-15,Central Namibia,Africa,-22.0,17.0,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+13,2024-12-21,"Bwindi region, Uganda",Africa,-1.0,29.7,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+15,2024-12-23,"Central Highlands, Tasmania",Oceania,-41.8,146.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+16,2024-12-28,"Southern islands, New Zealand",Oceania,-46.8,167.6,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+8,2025-01-09,"Ujung Kulon peninsula, Java",Asia,-6.8,105.4,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+14,2025-01-15,"Yellowstone region, Wyoming",North America,44.6,-110.5,7,Demonstration record generated for the WildTrack prototype. Not a real observation.
+34,2025-01-21,"Spencer Gulf, South Australia",Global oceans,-35.3,136.1,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+30,2025-02-15,"Wuling Mountains, Hunan",Asia,29.3,110.4,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+40,2025-03-11,Central California coast,North America,35.1,-120.6,1284,Demonstration record generated for the WildTrack prototype. Not a real observation.
+17,2025-03-15,"Mount Apo region, Mindanao",Asia,7.0,125.3,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+37,2025-03-18,Florida Keys,North America,24.7,-81.0,18,Demonstration record generated for the WildTrack prototype. Not a real observation.
+17,2025-03-19,"Mount Apo region, Mindanao",Asia,7.0,125.3,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+26,2025-03-25,"Komodo region, Lesser Sunda Islands",Asia,-8.6,119.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+1,2025-04-02,"Leuser Ecosystem, Sumatra",Asia,3.8,97.3,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+5,2025-04-04,"Minkébé region, Gabon",Africa,1.7,12.8,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+5,2025-04-13,"Sangha region, Republic of the Congo",Africa,2.4,16.4,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+28,2025-05-12,Caribbean coast of Costa Rica,Global oceans,10.5,-83.5,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+37,2025-05-23,Florida Keys,North America,24.7,-81.0,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+26,2025-06-06,"Komodo region, Lesser Sunda Islands",Asia,-8.6,119.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+19,2025-06-08,"North Slope, Alaska",Arctic,71.3,-156.8,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+20,2025-06-10,"Chesapeake Bay, Maryland",North America,38.6,-76.4,14,Demonstration record generated for the WildTrack prototype. Not a real observation.
+4,2025-06-13,"Qinling Mountains, Shaanxi",Asia,33.7,107.8,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+31,2025-06-26,"Pacific lowlands, Colombia",South America,2.8,-77.6,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+18,2025-07-20,"Big Sur coast, California",North America,36.3,-121.8,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+7,2025-08-17,"Sundarbans, Bangladesh–India",Asia,21.9,89.2,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+34,2025-08-22,"Guadalupe Island waters, Mexico",Global oceans,29.0,-118.3,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+6,2025-08-25,"Okavango Delta, Botswana",Africa,-19.3,22.9,20,Demonstration record generated for the WildTrack prototype. Not a real observation.
+23,2025-08-31,"Aransas coast, Texas",North America,28.2,-96.8,15,Demonstration record generated for the WildTrack prototype. Not a real observation.
+12,2025-09-13,Central Namibia,Africa,-22.0,17.0,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+15,2025-09-16,"Central Highlands, Tasmania",Oceania,-41.8,146.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+6,2025-09-22,"Amboseli region, Kenya",Africa,-2.6,37.3,38,Demonstration record generated for the WildTrack prototype. Not a real observation.
+21,2025-09-26,"Weddell Sea coast, Antarctica",Antarctic,-64.5,-57.4,82,Demonstration record generated for the WildTrack prototype. Not a real observation.
+33,2025-09-27,"Sorsogon waters, Philippines",Global oceans,12.9,123.6,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+30,2025-10-01,"Wuling Mountains, Hunan",Asia,29.3,110.4,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+39,2025-10-01,Lord Howe Island group,Oceania,-31.7,159.2,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+9,2025-10-03,"Hudson Bay coast, Manitoba",Arctic,58.8,-94.2,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+40,2025-10-04,Central California coast,North America,35.1,-120.6,1467,Demonstration record generated for the WildTrack prototype. Not a real observation.
+19,2025-10-06,"North Slope, Alaska",Arctic,71.3,-156.8,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+28,2025-10-12,Northern Great Barrier Reef,Global oceans,-11.6,144.0,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+40,2025-10-22,Central California coast,North America,35.1,-120.6,4060,Demonstration record generated for the WildTrack prototype. Not a real observation.
+37,2025-10-30,Florida Keys,North America,24.7,-81.0,16,Demonstration record generated for the WildTrack prototype. Not a real observation.
+23,2025-11-07,"Wood Buffalo region, Alberta",North America,59.5,-113.5,11,Demonstration record generated for the WildTrack prototype. Not a real observation.
+24,2025-12-02,"Great Barrier Reef, Queensland",Global oceans,-18.3,147.7,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+11,2025-12-11,"Port Stephens, New South Wales",Oceania,-32.7,152.1,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+21,2025-12-18,"Weddell Sea coast, Antarctica",Antarctic,-64.5,-57.4,181,Demonstration record generated for the WildTrack prototype. Not a real observation.
+40,2025-12-18,Central California coast,North America,35.1,-120.6,3376,Demonstration record generated for the WildTrack prototype. Not a real observation.
+17,2025-12-21,"Mount Apo region, Mindanao",Asia,7.0,125.3,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+24,2025-12-26,"Great Barrier Reef, Queensland",Global oceans,-18.3,147.7,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+31,2025-12-26,"Pacific lowlands, Colombia",South America,2.8,-77.6,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+9,2026-01-01,Svalbard archipelago,Arctic,78.2,15.6,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+34,2026-01-01,"Spencer Gulf, South Australia",Global oceans,-35.3,136.1,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+38,2026-01-04,"Great Barrier Reef, Queensland",Oceania,-16.8,146.2,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+7,2026-01-07,"Terai Arc, northern India",Asia,29.5,78.8,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+29,2026-01-07,"Xochimilco canals, Mexico City",North America,19.3,-99.1,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+8,2026-01-28,"Ujung Kulon peninsula, Java",Asia,-6.8,105.4,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+22,2026-02-05,"Pembrokeshire islands, Wales",Europe,51.7,-5.3,266,Demonstration record generated for the WildTrack prototype. Not a real observation.
+36,2026-02-06,"Lower Danube, Romania",Europe,45.2,29.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+3,2026-02-09,"Altai Mountains, Mongolia",Asia,48.5,89.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+11,2026-02-09,"Port Stephens, New South Wales",Oceania,-32.7,152.1,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+25,2026-02-25,North coast of Trinidad,Global oceans,10.8,-61.0,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+22,2026-03-07,"Westman Islands, Iceland",Europe,63.4,-20.3,159,Demonstration record generated for the WildTrack prototype. Not a real observation.
+11,2026-03-08,"Port Stephens, New South Wales",Oceania,-32.7,152.1,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+33,2026-03-08,"Ningaloo coast, Western Australia",Global oceans,-22.6,113.6,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+2,2026-03-24,Upper Gulf of California,North America,31.0,-114.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+13,2026-03-28,"Bwindi region, Uganda",Africa,-1.0,29.7,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+6,2026-04-03,"Amboseli region, Kenya",Africa,-2.6,37.3,30,Demonstration record generated for the WildTrack prototype. Not a real observation.
+17,2026-04-15,"Mount Apo region, Mindanao",Asia,7.0,125.3,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+30,2026-04-20,"Wuling Mountains, Hunan",Asia,29.3,110.4,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+8,2026-04-22,"Ujung Kulon peninsula, Java",Asia,-6.8,105.4,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+15,2026-04-28,"Central Highlands, Tasmania",Oceania,-41.8,146.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+27,2026-05-05,"Chitwan region, Nepal",Asia,27.5,84.3,6,Demonstration record generated for the WildTrack prototype. Not a real observation.
+4,2026-05-14,"Qinling Mountains, Shaanxi",Asia,33.7,107.8,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+35,2026-05-15,Great Australian Bight,Global oceans,-34.0,133.0,27,Demonstration record generated for the WildTrack prototype. Not a real observation.
+12,2026-06-07,"Maasai Mara, Kenya",Africa,-1.5,35.1,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+7,2026-06-08,"Terai Arc, northern India",Asia,29.5,78.8,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+18,2026-06-12,"Grand Canyon region, Arizona",North America,36.1,-112.1,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+2,2026-06-22,Upper Gulf of California,North America,31.0,-114.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+16,2026-06-29,"Southern islands, New Zealand",Oceania,-46.8,167.6,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+13,2026-07-14,"Bwindi region, Uganda",Africa,-1.0,29.7,15,Demonstration record generated for the WildTrack prototype. Not a real observation.
+3,2026-07-25,"Altai Mountains, Mongolia",Asia,48.5,89.5,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+12,2026-07-28,Central Namibia,Africa,-22.0,17.0,5,Demonstration record generated for the WildTrack prototype. Not a real observation.
+30,2026-07-29,"Wuling Mountains, Hunan",Asia,29.3,110.4,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+22,2026-08-05,"Pembrokeshire islands, Wales",Europe,51.7,-5.3,228,Demonstration record generated for the WildTrack prototype. Not a real observation.
+40,2026-08-06,"Michoacán highlands, Mexico",North America,19.6,-100.3,1823,Demonstration record generated for the WildTrack prototype. Not a real observation.
+5,2026-08-19,"Sangha region, Republic of the Congo",Africa,2.4,16.4,10,Demonstration record generated for the WildTrack prototype. Not a real observation.
+5,2026-08-20,"Sangha region, Republic of the Congo",Africa,2.4,16.4,4,Demonstration record generated for the WildTrack prototype. Not a real observation.
+10,2026-08-26,"Eastern Himalaya, Darjeeling region",Asia,27.1,88.0,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+7,2026-09-21,"Terai Arc, northern India",Asia,29.5,78.8,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+2,2026-10-01,Upper Gulf of California,North America,31.0,-114.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+15,2026-10-16,"Central Highlands, Tasmania",Oceania,-41.8,146.5,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+4,2026-10-17,"Qinling Mountains, Shaanxi",Asia,33.7,107.8,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+38,2026-10-18,"Great Barrier Reef, Queensland",Oceania,-16.8,146.2,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+1,2026-10-26,"Leuser Ecosystem, Sumatra",Asia,3.8,97.3,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+4,2026-11-03,"Qinling Mountains, Shaanxi",Asia,33.7,107.8,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+29,2026-11-07,"Xochimilco canals, Mexico City",North America,19.3,-99.1,1,Demonstration record generated for the WildTrack prototype. Not a real observation.
+32,2026-11-07,"Lake Erie marshes, Ohio",North America,41.5,-82.9,2,Demonstration record generated for the WildTrack prototype. Not a real observation.
+28,2026-11-18,Caribbean coast of Costa Rica,Global oceans,10.5,-83.5,3,Demonstration record generated for the WildTrack prototype. Not a real observation.
+32,2026-11-23,"Lake Erie marshes, Ohio",North America,41.5,-82.9,11,Demonstration record generated for the WildTrack prototype. Not a real observation.
+35,2026-11-23,Great Australian Bight,Global oceans,-34.0,133.0,6,Demonstration record generated for the WildTrack prototype. Not a real observation.
+14,2026-11-24,"Yellowstone region, Wyoming",North America,44.6,-110.5,3,Demonstration record generated for the WildTrack prototype. Not a real observation.

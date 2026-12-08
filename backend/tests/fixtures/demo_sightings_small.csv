@@ -1,0 +1,5 @@
+species_id,observed_on,location_name,region,latitude,longitude,animal_count,description
+1,2025-03-10,Test forest A,Asia,21.93,89.24,2,Demo record one.
+2,2025-06-01,Test island,Oceania,-46.84,167.63,1,Demo record two.
+3,2025-06-01,Test woods,Europe,51.47,-0.31,4,Demo record three.
+1,2024-11-20,Test forest B,Asia,29.5,78.8,1,Demo record four.

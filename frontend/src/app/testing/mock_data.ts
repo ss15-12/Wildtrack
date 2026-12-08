@@ -1,5 +1,6 @@
 import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
+import { SightingListResponse } from '../core/models/sightings';
 import { SpeciesSummary } from '../core/models/species';
 
 /*
@@ -66,5 +67,28 @@ export const MOCK_ENDANGERED: EndangeredResponse = {
     { ...MOCK_FEATURED_SPECIES[1], conservation: {
       populationTrend: 'Unknown', trendSource: 'No reliable trend found', trendSourceUrl: 'https://example.org/b',
       threats: ['Fishing & bycatch', 'Hunting & poaching'], actions: ['Remove gillnets', 'Stop illegal fishing'] } },
+  ],
+};
+
+/** GET /api/sightings: page 1 of 2, one demo record and one user submission with a photo */
+export const MOCK_SIGHTINGS: SightingListResponse = {
+  count: 2,
+  total: 14,
+  page: 1,
+  pages: 2,
+  perPage: 12,
+  items: [
+    {
+      id: 7, speciesId: 3, speciesName: 'Snow leopard', scientificName: 'Panthera uncia', iucnStatus: 'VU',
+      observedOn: '2026-05-04', locationName: 'Ladakh, Indian Himalaya', region: 'Asia', latitude: 34, longitude: 77.5,
+      habitat: 'Mountain', animalCount: 1, description: 'Demonstration record.', imagePath: null,
+      source: 'demo', status: 'approved', createdAt: '2026-12-01T00:00:00+00:00',
+    },
+    {
+      id: 8, speciesId: 1, speciesName: 'Sumatran orangutan', scientificName: 'Pongo abelii', iucnStatus: 'CR',
+      observedOn: '2026-04-20', locationName: 'Leuser Ecosystem', region: 'Asia', latitude: 4, longitude: 97.5,
+      habitat: 'Tropical forest', animalCount: 2, description: null, imagePath: 'sightings/images/abc.jpg',
+      source: 'user', status: 'pending', createdAt: '2026-12-02T00:00:00+00:00',
+    },
   ],
 };

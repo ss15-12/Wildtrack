@@ -10,7 +10,8 @@ import click
 from flask import current_app
 
 from app.extensions import db
-from app.models import ConservationProfile, Habitat, Species
+from app.models import ConservationProfile, Habitat, Sighting, Species
+from app.services.sighting_service import seed_demo_sightings
 
 
 def read_csv(path) -> list[dict]:
@@ -67,11 +68,22 @@ def seed_conservation() -> int:
     return len(rows)
 
 
+def seed_sightings() -> int:
+    """Insert the demonstration sightings, if the CSV has been generated."""
+    path = current_app.config["DEMO_SIGHTINGS_CSV"]
+    if not path.exists():
+        current_app.logger.warning(
+            "No demo sightings at %s. Run: python datasets/scripts/make_demo_sightings.py", path
+        )
+        return 0
+    return seed_demo_sightings(read_csv(path))
+
+
 def seed_if_empty() -> None:
     """Called at startup: fill each empty table, leave tables that have data alone.
 
-    Checking each table separately means an existing Day 6 database gets the new
-    conservation table filled without touching its species.
+    Checking each table separately means an older database gets new tables
+    filled (conservation on Day 7, demo sightings on Day 8) without touching its species.
     """
     if db.session.query(Species).first() is None:
         current_app.logger.info("Seeded %s species", seed_species())
@@ -79,6 +91,10 @@ def seed_if_empty() -> None:
         count = seed_conservation()
         if count:
             current_app.logger.info("Seeded %s conservation profiles", count)
+    if db.session.query(Sighting).first() is None:
+        count = seed_sightings()
+        if count:
+            current_app.logger.info("Seeded %s demo sightings", count)
 
 
 @click.command("seed-db")
@@ -94,3 +110,4 @@ def seed_db_command(reset: bool) -> None:
         return
     click.echo(f"Seeded {seed_species()} species.")
     click.echo(f"Seeded {seed_conservation()} conservation profiles.")
+    click.echo(f"Seeded {seed_sightings()} demo sightings.")

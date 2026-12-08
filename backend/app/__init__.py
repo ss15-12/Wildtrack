@@ -34,6 +34,7 @@ def create_app(config_class=Config):
     from app.routes.endangered import endangered_bp
     from app.routes.habitats import habitats_bp
     from app.routes.health import health_bp
+    from app.routes.sightings import sightings_bp
     from app.routes.species import species_bp
 
     app.register_blueprint(health_bp, url_prefix="/api")
@@ -41,6 +42,7 @@ def create_app(config_class=Config):
     app.register_blueprint(habitats_bp, url_prefix="/api/habitats")
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
     app.register_blueprint(endangered_bp, url_prefix="/api/endangered")
+    app.register_blueprint(sightings_bp, url_prefix="/api/sightings")
 
     register_error_handlers(app)
     return app
@@ -63,6 +65,11 @@ def register_error_handlers(app):
     @app.errorhandler(405)
     def method_not_allowed(error):
         return jsonify(error="Method not allowed", message="This route does not support that HTTP method."), 405
+
+    @app.errorhandler(413)
+    def too_large(error):
+        # Raised by Flask when a request is bigger than MAX_CONTENT_LENGTH (e.g. a huge photo)
+        return jsonify(error="Too large", message="The upload is too large. Photos must be 2 MB or smaller."), 413
 
     @app.errorhandler(500)
     def server_error(error):

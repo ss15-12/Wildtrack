@@ -18,6 +18,10 @@ node_modules/
 # Regenerated from seed scripts, so the repo stays reproducible
 database/*.db
 
+# ---------- Uploads ----------
+# Photos users attach to sightings: user content, never committed
+uploads/
+
 # ---------- Data ----------
 # Raw downloads can be large; datasets/SOURCES.md says how to re-download them
 datasets/raw/*

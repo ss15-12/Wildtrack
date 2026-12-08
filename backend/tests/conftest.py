@@ -14,14 +14,19 @@ class TestConfig(Config):
     DEBUG = False
     SPECIES_CSV = Path(__file__).parent / "fixtures" / "species_small.csv"
     CONSERVATION_CSV = Path(__file__).parent / "fixtures" / "conservation_small.csv"
+    DEMO_SIGHTINGS_CSV = Path(__file__).parent / "fixtures" / "demo_sightings_small.csv"
     # "sqlite://" with no file name = a database that lives only in memory
     SQLALCHEMY_DATABASE_URI = "sqlite://"
 
 
 @pytest.fixture
-def app():
+def app(tmp_path):
     """A fresh app with a freshly seeded database for every single test."""
-    app = create_app(TestConfig)   # create_app creates the tables and seeds the fixture CSV
+
+    class PerTestConfig(TestConfig):
+        UPLOAD_FOLDER = tmp_path / "uploads"   # each test gets its own empty uploads folder
+
+    app = create_app(PerTestConfig)  # create_app creates the tables and seeds the fixture CSVs
     yield app                      # the test runs here
     with app.app_context():        # clean-up after the test
         db.session.remove()

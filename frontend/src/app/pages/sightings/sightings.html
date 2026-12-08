@@ -1,0 +1,158 @@
+<section class="section history">
+  <div class="container">
+    <header class="history__header">
+      <div>
+        <span class="eyebrow">Wildlife sightings</span>
+        <h1 class="history__title">Sighting history</h1>
+        <p class="history__lead">Wildlife observations recorded in WildTrack, newest first.</p>
+      </div>
+      <a routerLink="/sightings/report" class="btn btn-primary">Report a sighting</a>
+    </header>
+
+    <app-demo-notice>
+      <strong>Demonstration records.</strong> These sightings are generated sample data and unverified
+      submissions from this prototype, not verified scientific observations. Locations are generalised:
+      to about 50&nbsp;km for threatened species and about 10&nbsp;km for others.
+    </app-demo-notice>
+
+    <!-- Filters -->
+    <div class="toolbar" role="search">
+      <div class="toolbar__field toolbar__field--search">
+        <label class="toolbar__label" for="sighting-search">Search</label>
+        <input
+          id="sighting-search"
+          class="toolbar__control"
+          type="search"
+          placeholder="Species or place, e.g. koala, Sumatra"
+          maxlength="100"
+          [value]="searchText()"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="sighting-species">Species</label>
+        <select id="sighting-species" class="toolbar__control" (change)="onFilterChange('speciesId', $event)">
+          <option value="">All species</option>
+          @if (speciesOptions.hasValue()) {
+            @for (sp of speciesOptions.value(); track sp.id) {
+              <option [value]="sp.id" [selected]="sp.id === filters().speciesId">{{ sp.commonName }}</option>
+            }
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="sighting-region">Region</label>
+        <select id="sighting-region" class="toolbar__control" (change)="onFilterChange('region', $event)">
+          <option value="">All regions</option>
+          @for (r of regions; track r) {
+            <option [value]="r" [selected]="r === filters().region">{{ r }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="sighting-source">Record type</label>
+        <select id="sighting-source" class="toolbar__control" (change)="onFilterChange('source', $event)">
+          <option value="">All records</option>
+          <option value="demo" [selected]="filters().source === 'demo'">Demo records</option>
+          <option value="user" [selected]="filters().source === 'user'">User submissions</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-sm toolbar__clear" [disabled]="!hasActiveFilters()" (click)="clearFilters()">
+        Clear
+      </button>
+    </div>
+
+    <!-- Results -->
+    @if (sightings.error()) {
+      <app-error-state />
+    } @else if (results(); as r) {
+      <p class="history__count" aria-live="polite">
+        @if (range(); as rg) {
+          Showing {{ rg.first }}–{{ rg.last }} of {{ rg.total }} sightings
+        } @else {
+          No sightings
+        }
+        @if (sightings.isLoading()) {
+          <span class="history__updating">Updating…</span>
+        }
+      </p>
+
+      @if (r.items.length > 0) {
+        <ul class="list" [class.list--loading]="sightings.isLoading()">
+          @for (s of r.items; track s.id) {
+            <li class="sighting card">
+              <div class="sighting__media">
+                @if (imageUrl(s); as src) {
+                  <img [src]="src" [alt]="'Photo submitted with the ' + s.speciesName + ' sighting'" loading="lazy" />
+                } @else {
+                  <span class="sighting__initial" aria-hidden="true">{{ s.speciesName.charAt(0) }}</span>
+                }
+              </div>
+
+              <div class="sighting__body">
+                <div class="sighting__top">
+                  <h2 class="sighting__species">
+                    <a [routerLink]="['/species', s.speciesId]">{{ s.speciesName }}</a>
+                  </h2>
+                  @if (s.source === 'demo') {
+                    <span class="tag tag--demo">Demo record</span>
+                  } @else if (s.status === 'pending') {
+                    <span class="tag tag--pending">Pending review</span>
+                  } @else {
+                    <span class="tag tag--approved">Approved</span>
+                  }
+                </div>
+
+                <p class="sighting__meta">
+                  <time [attr.datetime]="s.observedOn">{{ s.observedOn | date: 'd MMM y' }}</time>
+                  · {{ s.animalCount | number }} {{ s.animalCount === 1 ? 'animal' : 'animals' }}
+                  @if (s.habitat) {
+                    · {{ s.habitat }}
+                  }
+                </p>
+                <p class="sighting__place">
+                  {{ s.locationName }}, {{ s.region }}
+                  <span class="sighting__coords" [attr.title]="'Generalised to about ' + precisionKm(s) + ' km'">
+                    ≈ {{ s.latitude | number: '1.1-1' }}, {{ s.longitude | number: '1.1-1' }} (±{{ precisionKm(s) }} km)
+                  </span>
+                </p>
+                @if (s.description) {
+                  <p class="sighting__description">{{ s.description }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <!-- Pagination -->
+        @if (r.pages > 1) {
+          <nav class="pager" aria-label="Sighting pages">
+            <button type="button" class="btn btn-outline btn-sm" [disabled]="r.page <= 1" (click)="goToPage(r.page - 1)">
+              &larr; Newer
+            </button>
+            <span class="pager__status">Page {{ r.page }} of {{ r.pages }}</span>
+            <button type="button" class="btn btn-outline btn-sm" [disabled]="r.page >= r.pages" (click)="goToPage(r.page + 1)">
+              Older &rarr;
+            </button>
+          </nav>
+        }
+      } @else {
+        <div class="history__empty">
+          <h2>No sightings match these filters</h2>
+          <p>Try a different species or region, or clear the filters.</p>
+          <button type="button" class="btn btn-primary btn-sm" (click)="clearFilters()">Clear filters</button>
+        </div>
+      }
+    } @else {
+      <ul class="list" aria-busy="true">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <li class="skeleton"></li>
+        }
+      </ul>
+    }
+  </div>
+</section>

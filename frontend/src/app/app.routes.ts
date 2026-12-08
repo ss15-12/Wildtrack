@@ -34,14 +34,12 @@ export const routes: Routes = [
   {
     path: 'sightings',
     title: 'Sightings · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Wildlife sightings', day: 8, summary: 'Browse and filter recorded observations.' },
+    loadComponent: () => import('./pages/sightings/sightings').then((m) => m.Sightings),
   },
   {
     path: 'sightings/report',
     title: 'Report a sighting · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Report a sighting', day: 8, summary: 'Submit a demonstration wildlife observation.' },
+    loadComponent: () => import('./pages/report-sighting/report-sighting').then((m) => m.ReportSighting),
   },
   {
     path: 'map',

@@ -1,0 +1,221 @@
+<section class="section report">
+  <div class="container report__container">
+    <a routerLink="/sightings" class="report__back">&larr; Sighting history</a>
+
+    @if (saved(); as s) {
+      <!-- ===== Success ===== -->
+      <div class="success card" role="status">
+        <span class="success__icon" aria-hidden="true">✓</span>
+        <h1 class="success__title">Sighting saved</h1>
+        <p>
+          Your <strong>{{ s.speciesName }}</strong> sighting from {{ s.observedOn | date: 'd MMMM y' }} is saved as
+          record #{{ s.id }}. It is marked <strong>pending review</strong>: it is an unverified demonstration
+          record until an administrator checks it.
+        </p>
+        <p class="success__privacy">
+          Stored location: about {{ s.latitude }}, {{ s.longitude }}. The exact coordinates you entered were rounded
+          before saving, to protect wildlife.
+        </p>
+        <div class="success__actions">
+          <a routerLink="/sightings" [queryParams]="{ source: 'user' }" class="btn btn-primary">View your sightings</a>
+          <button type="button" class="btn btn-outline" (click)="reportAnother()">Report another</button>
+        </div>
+      </div>
+    } @else {
+      <!-- ===== Form ===== -->
+      <header class="report__header">
+        <span class="eyebrow">Wildlife sightings</span>
+        <h1 class="report__title">Report a sighting</h1>
+        <p class="report__lead">Tell us what you saw, when and where. Fields marked * are required.</p>
+      </header>
+
+      <app-demo-notice>
+        <strong>This is a prototype.</strong> Submissions are stored as unverified demonstration records,
+        not scientific observations, and wait for review before they are approved.
+      </app-demo-notice>
+
+      @if (generalError(); as message) {
+        <p class="form-alert" role="alert">{{ message }}</p>
+      }
+
+      <!-- novalidate: Angular shows our own messages instead of the browser's pop-ups -->
+      <form class="form card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+        <!-- 1. What -->
+        <fieldset class="form__section">
+          <legend class="form__legend">What did you see?</legend>
+          <div class="form__row">
+            @let speciesError = errorFor('speciesId');
+            <div class="field field--grow">
+              <label class="field__label" for="speciesId">Species *</label>
+              <select id="speciesId" class="field__control" formControlName="speciesId"
+                [attr.aria-invalid]="!!speciesError" [attr.aria-describedby]="speciesError ? 'speciesId-error' : null">
+                <option value="">Choose a species…</option>
+                @if (species.hasValue()) {
+                  @for (sp of species.value(); track sp.id) {
+                    <option [value]="sp.id">{{ sp.commonName }} ({{ sp.scientificName }})</option>
+                  }
+                }
+              </select>
+              @if (speciesError) {
+                <p class="field__error" id="speciesId-error">{{ speciesError }}</p>
+              }
+            </div>
+
+            @let countError = errorFor('animalCount');
+            <div class="field field--small">
+              <label class="field__label" for="animalCount">Number of animals *</label>
+              <input id="animalCount" class="field__control" type="number" min="1" max="10000" step="1"
+                formControlName="animalCount"
+                [attr.aria-invalid]="!!countError" [attr.aria-describedby]="countError ? 'animalCount-error' : null" />
+              @if (countError) {
+                <p class="field__error" id="animalCount-error">{{ countError }}</p>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. When -->
+        <fieldset class="form__section">
+          <legend class="form__legend">When?</legend>
+          @let dateError = errorFor('observedOn');
+          <div class="field field--small">
+            <label class="field__label" for="observedOn">Observation date *</label>
+            <input id="observedOn" class="field__control" type="date" min="1950-01-01" [max]="today"
+              formControlName="observedOn"
+              [attr.aria-invalid]="!!dateError" [attr.aria-describedby]="dateError ? 'observedOn-error' : null" />
+            @if (dateError) {
+              <p class="field__error" id="observedOn-error">{{ dateError }}</p>
+            }
+          </div>
+        </fieldset>
+
+        <!-- 3. Where -->
+        <fieldset class="form__section">
+          <legend class="form__legend">Where?</legend>
+
+          @let placeError = errorFor('locationName');
+          <div class="field">
+            <label class="field__label" for="locationName">Location *</label>
+            <input id="locationName" class="field__control" type="text" maxlength="120"
+              placeholder="e.g. Kangaroo Island, South Australia" formControlName="locationName"
+              [attr.aria-invalid]="!!placeError" [attr.aria-describedby]="placeError ? 'locationName-error' : null" />
+            @if (placeError) {
+              <p class="field__error" id="locationName-error">{{ placeError }}</p>
+            }
+          </div>
+
+          <div class="form__row">
+            @let regionError = errorFor('region');
+            <div class="field field--grow">
+              <label class="field__label" for="region">Region *</label>
+              <select id="region" class="field__control" formControlName="region"
+                [attr.aria-invalid]="!!regionError" [attr.aria-describedby]="regionError ? 'region-error' : null">
+                <option value="">Choose a region…</option>
+                @for (r of regions; track r) {
+                  <option [value]="r">{{ r }}</option>
+                }
+              </select>
+              @if (regionError) {
+                <p class="field__error" id="region-error">{{ regionError }}</p>
+              }
+            </div>
+
+            <div class="field field--grow">
+              <label class="field__label" for="habitatId">Habitat type</label>
+              <select id="habitatId" class="field__control" formControlName="habitatId">
+                <option value="">Not sure</option>
+                @if (habitats.hasValue()) {
+                  @for (h of habitats.value().items; track h.id) {
+                    <option [value]="h.id">{{ h.name }}</option>
+                  }
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form__row form__row--coords">
+            @let latError = errorFor('latitude');
+            <div class="field">
+              <label class="field__label" for="latitude">Latitude *</label>
+              <input id="latitude" class="field__control" type="number" step="any" min="-90" max="90"
+                placeholder="e.g. -35.8" formControlName="latitude"
+                [attr.aria-invalid]="!!latError" [attr.aria-describedby]="latError ? 'latitude-error' : 'coords-hint'" />
+              @if (latError) {
+                <p class="field__error" id="latitude-error">{{ latError }}</p>
+              }
+            </div>
+
+            @let lonError = errorFor('longitude');
+            <div class="field">
+              <label class="field__label" for="longitude">Longitude *</label>
+              <input id="longitude" class="field__control" type="number" step="any" min="-180" max="180"
+                placeholder="e.g. 137.2" formControlName="longitude"
+                [attr.aria-invalid]="!!lonError" [attr.aria-describedby]="lonError ? 'longitude-error' : 'coords-hint'" />
+              @if (lonError) {
+                <p class="field__error" id="longitude-error">{{ lonError }}</p>
+              }
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm form__locate" [disabled]="locating()" (click)="useMyLocation()">
+              {{ locating() ? 'Locating…' : 'Use my location' }}
+            </button>
+          </div>
+          @if (geoError(); as message) {
+            <p class="field__error">{{ message }}</p>
+          }
+          <p class="field__hint" id="coords-hint">
+            Tip: in most map apps, right-click (or long-press) a place to copy its coordinates.
+            <strong>Privacy:</strong> WildTrack rounds coordinates before saving them:
+            @if (precisionKm(); as km) {
+              to about {{ km }} km for this species{{ km === 50 ? ', because it is threatened' : '' }}.
+            } @else {
+              to about 50 km for threatened species and 10 km for others.
+            }
+          </p>
+        </fieldset>
+
+        <!-- 4. Details -->
+        <fieldset class="form__section">
+          <legend class="form__legend">Details</legend>
+
+          @let descriptionError = errorFor('description');
+          <div class="field">
+            <label class="field__label" for="description">Description</label>
+            <textarea id="description" class="field__control field__control--area" rows="4" maxlength="1000"
+              placeholder="Behaviour, weather, anything notable…" formControlName="description"
+              [attr.aria-invalid]="!!descriptionError" aria-describedby="description-count"></textarea>
+            <p class="field__hint field__hint--right" id="description-count">{{ descriptionLength() }} / {{ maxDescription }}</p>
+            @if (descriptionError) {
+              <p class="field__error">{{ descriptionError }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="image">Photo (optional)</label>
+            <input #imageInput id="image" class="field__file" type="file" accept="image/jpeg,image/png,image/webp"
+              [attr.aria-invalid]="!!imageError()" [attr.aria-describedby]="imageError() ? 'image-error' : 'image-hint'"
+              (change)="onImageSelected($event)" />
+            <p class="field__hint" id="image-hint">JPEG, PNG or WebP, up to 2 MB. Location data inside the photo is removed.</p>
+            @if (imageError(); as message) {
+              <p class="field__error" id="image-error">{{ message }}</p>
+            }
+            @if (imagePreview(); as src) {
+              <div class="preview">
+                <img [src]="src" alt="Preview of the selected photo" />
+                <button type="button" class="btn btn-outline btn-sm" (click)="removeImage(imageInput)">Remove photo</button>
+              </div>
+            }
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? 'Saving…' : 'Submit sighting' }}
+          </button>
+          <a routerLink="/sightings" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    }
+  </div>
+</section>

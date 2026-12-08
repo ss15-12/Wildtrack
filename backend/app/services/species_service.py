@@ -11,11 +11,7 @@ from sqlalchemy import case, func, select
 from app.extensions import db
 from app.models import Habitat, Species
 from app.models.species import fold
-from app.services.demo_sightings import (
-    DEMO_SIGHTINGS_BY_REGION,
-    DEMO_TOP_RECORDED_SPECIES,
-    DEMO_TOTAL_SIGHTINGS,
-)
+from app.services import sighting_service
 
 # IUCN categories in order of extinction risk (most at risk first)
 STATUS_ORDER = ["EX", "EW", "CR", "EN", "VU", "NT", "LC", "DD", "NE"]
@@ -96,13 +92,16 @@ def dashboard_data():
             "notThreatened": total - threatened,
         })
 
+    # Since Day 8 the sighting figures come from the sightings table
+    sightings = sighting_service.dashboard_figures()
+
     return {
         "summary": {
             "totalSpecies": total_species,
             "threatenedSpecies": threatened_total,
-            "totalSightings": DEMO_TOTAL_SIGHTINGS,
+            "totalSightings": sightings["total"],
             "totalHabitats": total_habitats,
-            "isDemo": True,  # sightings are still demo data (until Day 8)
+            "isDemo": sightings["has_demo"],   # true while any demonstration records are counted
         },
         "statusCounts": [
             {"status": s, "count": status_counter[s]}
@@ -110,7 +109,7 @@ def dashboard_data():
             if status_counter.get(s, 0) > 0
         ],
         "categoryThreats": category_threats,
-        "sightingsByRegion": DEMO_SIGHTINGS_BY_REGION,
-        "topRecordedSpecies": DEMO_TOP_RECORDED_SPECIES,
-        "sightingsAreDemo": True,
+        "sightingsByRegion": sightings["by_region"],
+        "topRecordedSpecies": sightings["top_species"],
+        "sightingsAreDemo": sightings["has_demo"],
     }

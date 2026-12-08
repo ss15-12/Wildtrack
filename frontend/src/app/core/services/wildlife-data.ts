@@ -5,6 +5,7 @@ import { environment } from '../../../environments/environment';
 import { EndangeredFilters, EndangeredResponse, SpeciesWithConservation } from '../models/conservation';
 import { DashboardData } from '../models/dashboard';
 import { HabitatListResponse } from '../models/habitat';
+import { Sighting, SightingFilters, SightingListResponse } from '../models/sightings';
 import { SpeciesFilters, SpeciesListResponse, SpeciesSummary } from '../models/species';
 import { SummaryStats } from '../models/summary-stats';
 
@@ -54,6 +55,28 @@ export class WildlifeData {
       if (value) params = params.set(key, value);
     }
     return this.http.get<EndangeredResponse>(`${this.api}/endangered`, { params });
+  }
+
+  /** One page of sighting history, newest first (Sightings page) */
+  getSightings(filters: SightingFilters = {}): Observable<SightingListResponse> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(filters)) {
+      if (value) params = params.set(key, String(value));
+    }
+    return this.http.get<SightingListResponse>(`${this.api}/sightings`, { params });
+  }
+
+  /**
+   * Submit a sighting. FormData (multipart/form-data) carries the text fields AND the optional photo.
+   * Don't set a Content-Type header: the browser adds it, including the boundary between the parts.
+   */
+  createSighting(form: FormData): Observable<Sighting> {
+    return this.http.post<Sighting>(`${this.api}/sightings`, form);
+  }
+
+  /** Full URL of a sighting photo (imagePath comes from the API) */
+  sightingImageUrl(imagePath: string): string {
+    return `${this.api}/${imagePath}`;
   }
 
   /** Every habitat with its species count (habitat filter) */
