@@ -2,8 +2,9 @@ import re
 
 from flask import Blueprint, abort, current_app, jsonify, request, send_from_directory
 
-from app.services import sighting_service
+from app.services import map_service, sighting_service
 from app.services.sighting_service import REGIONS, SOURCES, ValidationError
+from app.services.species_service import STATUS_ORDER
 
 sightings_bp = Blueprint("sightings", __name__)
 
@@ -36,6 +37,24 @@ def list_sightings():
         return bad_request("page must be 1 or more, and perPage between 1 and 50.")
 
     return jsonify(sighting_service.list_sightings(search, species_id, region, source, page, per_page))
+
+
+@sightings_bp.get("/map")
+def map_points():
+    """GET /api/sightings/map?speciesId=&region=&source=&iucnStatus= : every point for the Leaflet map."""
+    region = request.args.get("region") or None
+    source = request.args.get("source") or None
+    iucn_status = (request.args.get("iucnStatus") or "").upper() or None
+    species_id = request.args.get("speciesId", type=int)
+
+    if region and region not in REGIONS:
+        return bad_request(f"Unknown region '{region}'.")
+    if source and source not in SOURCES:
+        return bad_request("Source must be 'demo' or 'user'.")
+    if iucn_status and iucn_status not in STATUS_ORDER:
+        return bad_request(f"Unknown IUCN status '{iucn_status}'.")
+
+    return jsonify(map_service.map_points(species_id, region, source, iucn_status))
 
 
 @sightings_bp.get("/<int:sighting_id>")

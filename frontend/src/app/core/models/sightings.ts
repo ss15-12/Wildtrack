@@ -61,3 +61,31 @@ export interface ValidationErrorResponse {
 export function locationPrecisionKm(status: IucnStatus): number {
   return ['CR', 'EN', 'VU'].includes(status) ? 50 : 10;
 }
+
+/** One point on the map: GET /api/sightings/map (coordinates already generalised by the server) */
+export interface MapPoint {
+  id: number;
+  speciesId: number;
+  speciesName: string;
+  iucnStatus: IucnStatus;
+  latitude: number;
+  longitude: number;
+  precisionKm: number;
+  observedOn: string;
+  locationName: string;
+  animalCount: number;
+  source: SightingSource;
+  status: SightingStatus;
+}
+
+export interface MapResponse {
+  count: number;
+  items: MapPoint[];
+}
+
+export interface MapFilters {
+  speciesId?: number;
+  iucnStatus?: IucnStatus;
+  region?: SightingRegion;
+  source?: SightingSource;
+}

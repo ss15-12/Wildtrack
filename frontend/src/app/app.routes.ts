@@ -44,8 +44,7 @@ export const routes: Routes = [
   {
     path: 'map',
     title: 'Wildlife map · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Geographical explorer', day: 9, summary: 'Interactive map of generalized sighting locations.' },
+    loadComponent: () => import('./pages/map/map').then((m) => m.MapPage),
   },
   {
     path: 'analytics',

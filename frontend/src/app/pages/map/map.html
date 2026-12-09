@@ -1,0 +1,115 @@
+<section class="section map-page">
+  <div class="container">
+    <header class="map-page__header">
+      <div>
+        <span class="eyebrow">Geographical explorer</span>
+        <h1 class="map-page__title">Wildlife map</h1>
+        <p class="map-page__lead">Where sightings were recorded. Select a circle to see what was seen there.</p>
+      </div>
+      <a routerLink="/sightings/report" class="btn btn-primary">Report a sighting</a>
+    </header>
+
+    <app-demo-notice>
+      <strong>Generalised locations.</strong> Every point is rounded to protect wildlife: to about 50&nbsp;km
+      for threatened species and 10&nbsp;km for others, and the map can't zoom in closer than a region.
+      Most records are demonstration data, not verified observations.
+    </app-demo-notice>
+
+    <!-- Filters -->
+    <div class="toolbar" role="search">
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="map-species">Species</label>
+        <select id="map-species" class="toolbar__control" (change)="onFilterChange('speciesId', $event)">
+          <option value="">All species</option>
+          @if (speciesOptions.hasValue()) {
+            @for (sp of speciesOptions.value(); track sp.id) {
+              <option [value]="sp.id" [selected]="sp.id === filters().speciesId">{{ sp.commonName }}</option>
+            }
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="map-status">IUCN category</label>
+        <select id="map-status" class="toolbar__control" (change)="onFilterChange('iucnStatus', $event)">
+          <option value="">All categories</option>
+          @for (s of legend; track s.code) {
+            <option [value]="s.code" [selected]="s.code === filters().iucnStatus">{{ s.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="map-region">Region</label>
+        <select id="map-region" class="toolbar__control" (change)="onFilterChange('region', $event)">
+          <option value="">All regions</option>
+          @for (r of regions; track r) {
+            <option [value]="r" [selected]="r === filters().region">{{ r }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="toolbar__field">
+        <label class="toolbar__label" for="map-source">Record type</label>
+        <select id="map-source" class="toolbar__control" (change)="onFilterChange('source', $event)">
+          <option value="">All records</option>
+          <option value="demo" [selected]="filters().source === 'demo'">Demo records</option>
+          <option value="user" [selected]="filters().source === 'user'">User submissions</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-sm toolbar__clear" [disabled]="!hasActiveFilters()" (click)="clearFilters()">
+        Clear
+      </button>
+    </div>
+
+    @if (points.error()) {
+      <app-error-state />
+    } @else {
+      <p class="map-page__count" aria-live="polite">
+        @if (summary(); as s) {
+          {{ s.sightings | number }} {{ s.sightings === 1 ? 'sighting' : 'sightings' }} at
+          {{ s.locations | number }} {{ s.locations === 1 ? 'location' : 'locations' }}
+        } @else {
+          Loading sightings…
+        }
+      </p>
+
+      <div class="map-layout">
+        <div class="map-layout__map">
+          <!-- The map stays on screen while filters reload, so it doesn't flicker -->
+          <app-sightings-map [points]="mapItems() ?? []" />
+          @if (summary()?.sightings === 0) {
+            <div class="map-layout__empty">
+              <p>No sightings match these filters.</p>
+              <button type="button" class="btn btn-primary btn-sm" (click)="clearFilters()">Clear filters</button>
+            </div>
+          }
+        </div>
+
+        <!-- Legend -->
+        <aside class="legend" aria-labelledby="legend-heading">
+          <h2 id="legend-heading" class="legend__title">Legend</h2>
+          <p class="legend__text">Colour shows the most threatened species recorded at a location:</p>
+          <ul class="legend__list">
+            @for (s of legend; track s.code) {
+              <li class="legend__item">
+                <span class="legend__dot" [class]="'legend__dot--' + s.code.toLowerCase()" aria-hidden="true"></span>
+                {{ s.label }}
+              </li>
+            }
+          </ul>
+          <p class="legend__text">
+            <span class="legend__size" aria-hidden="true"><span></span><span></span></span>
+            Bigger circles mean more sightings at that location.
+          </p>
+          <p class="legend__text">
+            <span class="legend__area" aria-hidden="true"></span>
+            When a location is open, the dashed circle shows the area it stands for.
+          </p>
+          <a routerLink="/sightings" class="legend__link">Browse sightings as a list &rarr;</a>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

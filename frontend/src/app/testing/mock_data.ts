@@ -1,6 +1,6 @@
 import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
-import { SightingListResponse } from '../core/models/sightings';
+import { MapResponse, SightingListResponse } from '../core/models/sightings';
 import { SpeciesSummary } from '../core/models/species';
 
 /*
@@ -90,5 +90,18 @@ export const MOCK_SIGHTINGS: SightingListResponse = {
       habitat: 'Tropical forest', animalCount: 2, description: null, imagePath: 'sightings/images/abc.jpg',
       source: 'user', status: 'pending', createdAt: '2026-12-02T00:00:00+00:00',
     },
+  ],
+};
+
+/** GET /api/sightings/map: three points, two of them at the same generalised location */
+export const MOCK_MAP: MapResponse = {
+  count: 3,
+  items: [
+    { id: 1, speciesId: 3, speciesName: 'Snow leopard', iucnStatus: 'VU', latitude: 34, longitude: 77.5, precisionKm: 50,
+      observedOn: '2026-05-04', locationName: 'Ladakh', animalCount: 1, source: 'demo', status: 'approved' },
+    { id: 2, speciesId: 1, speciesName: 'Sumatran orangutan', iucnStatus: 'CR', latitude: 34, longitude: 77.5, precisionKm: 50,
+      observedOn: '2026-04-01', locationName: 'Ladakh', animalCount: 2, source: 'demo', status: 'approved' },
+    { id: 3, speciesId: 2, speciesName: 'Vaquita', iucnStatus: 'CR', latitude: 31, longitude: -114.5, precisionKm: 50,
+      observedOn: '2026-03-01', locationName: 'Upper Gulf of California', animalCount: 1, source: 'user', status: 'pending' },
   ],
 };

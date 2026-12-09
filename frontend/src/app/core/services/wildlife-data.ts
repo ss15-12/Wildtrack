@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 import { EndangeredFilters, EndangeredResponse, SpeciesWithConservation } from '../models/conservation';
 import { DashboardData } from '../models/dashboard';
 import { HabitatListResponse } from '../models/habitat';
-import { Sighting, SightingFilters, SightingListResponse } from '../models/sightings';
+import { MapFilters, MapResponse, Sighting, SightingFilters, SightingListResponse } from '../models/sightings';
 import { SpeciesFilters, SpeciesListResponse, SpeciesSummary } from '../models/species';
 import { SummaryStats } from '../models/summary-stats';
 
@@ -72,6 +72,15 @@ export class WildlifeData {
    */
   createSighting(form: FormData): Observable<Sighting> {
     return this.http.post<Sighting>(`${this.api}/sightings`, form);
+  }
+
+  /** Every visible sighting as a light map point, no paging (Map page) */
+  getMapPoints(filters: MapFilters = {}): Observable<MapResponse> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(filters)) {
+      if (value) params = params.set(key, String(value));
+    }
+    return this.http.get<MapResponse>(`${this.api}/sightings/map`, { params });
   }
 
   /** Full URL of a sighting photo (imagePath comes from the API) */

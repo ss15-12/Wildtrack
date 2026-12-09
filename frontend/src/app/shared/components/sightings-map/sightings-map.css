@@ -1,0 +1,112 @@
+/* Global styles (ViewEncapsulation.None): every selector is scoped under .wt-map */
+
+.wt-map {
+  /* A new stacking context: Leaflet's layers (z-index up to 1000) stay inside the map
+     instead of sliding over the sticky navbar when the page scrolls */
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: var(--radius-md);
+  background: #dfe8e3;               /* shown while tiles load */
+  font-family: var(--font-body);
+}
+
+/* Markers: Leaflet draws SVG circles; CSS sets their colours from our design tokens */
+.wt-map .wt-marker {
+  stroke: #fff;
+  fill-opacity: 0.85;
+  transition: fill-opacity var(--transition-fast);
+}
+
+.wt-map .wt-marker:hover {
+  fill-opacity: 1;
+}
+
+.wt-map .wt-marker--cr { fill: var(--status-cr); }
+.wt-map .wt-marker--en { fill: var(--status-en); }
+.wt-map .wt-marker--vu { fill: var(--status-vu); }
+.wt-map .wt-marker--nt { fill: var(--status-nt); }
+.wt-map .wt-marker--lc { fill: var(--status-lc); }
+.wt-map .wt-marker--dd,
+.wt-map .wt-marker--ne { fill: var(--status-dd); }
+
+/* The area a generalised location stands for, shown while its popup is open */
+.wt-map .wt-precision {
+  fill: var(--color-forest);
+  fill-opacity: 0.08;
+  stroke: var(--color-forest);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+/* ---------- Popup ---------- */
+.wt-map .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+}
+
+.wt-map .leaflet-popup-content {
+  margin: var(--space-3) var(--space-4);
+}
+
+.wt-popup__title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--color-forest-deep);
+}
+
+.wt-popup__coords {
+  margin: 0 0 var(--space-2) !important;   /* Leaflet sets margins on popup paragraphs */
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.wt-popup__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wt-popup__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* .wt-map prefix: beats Leaflet's own ".leaflet-container a" link colour */
+.wt-map .wt-popup__species {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.wt-popup__status {
+  align-self: start;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--status-dd);
+}
+
+.wt-popup__status--cr { background: var(--status-cr); }
+.wt-popup__status--en { background: var(--status-en); }
+.wt-popup__status--vu { background: var(--status-vu); color: var(--color-forest-deep); }
+.wt-popup__status--nt { background: var(--status-nt); color: var(--color-forest-deep); }
+.wt-popup__status--lc { background: var(--status-lc); }
+
+.wt-popup__meta {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.wt-popup__more {
+  margin: var(--space-2) 0 0 !important;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}

@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -10,6 +10,7 @@ import {
 } from '../../core/models/sightings';
 import { WildlifeData } from '../../core/services/wildlife-data';
 import { DemoNotice } from '../../shared/components/demo-notice/demo-notice';
+import { LocationPicker, PickedLocation } from '../../shared/components/location-picker/location-picker';
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -57,7 +58,7 @@ type FieldName = keyof typeof MESSAGES;
 
 @Component({
   selector: 'app-report-sighting',
-  imports: [ReactiveFormsModule, RouterLink, DatePipe, DemoNotice],
+  imports: [ReactiveFormsModule, RouterLink, DatePipe, DemoNotice, LocationPicker],
   templateUrl: './report-sighting.html',
   styleUrl: './report-sighting.css',
 })
@@ -119,6 +120,12 @@ export class ReportSighting {
 
   protected readonly locating = signal(false);
   protected readonly geoError = signal<string | null>(null);
+
+  /* ---------- Map picker (Day 9) ---------- */
+  protected readonly showPicker = signal(false);
+  /** The coordinate fields as signals, so the picker's marker follows what the user types */
+  protected readonly latitudeValue = toSignal(this.form.controls.latitude.valueChanges, { initialValue: null });
+  protected readonly longitudeValue = toSignal(this.form.controls.longitude.valueChanges, { initialValue: null });
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -231,6 +238,14 @@ export class ReportSighting {
     );
   }
 
+  /** A click on the picker map fills both coordinate fields */
+  protected onPicked(location: PickedLocation): void {
+    this.form.patchValue(location);
+    this.form.controls.latitude.markAsTouched();
+    this.form.controls.longitude.markAsTouched();
+    this.geoError.set(null);
+  }
+
   /* ---------- 7. Submit ---------- */
   protected submit(): void {
     this.submitAttempted.set(true);
@@ -281,6 +296,7 @@ export class ReportSighting {
     this.generalError.set(null);
     this.revokePreview();
     this.image.set(null);
+    this.showPicker.set(false);
     this.form.reset({ speciesId: '', animalCount: 1, observedOn: todayIso(), locationName: '', region: '',
       habitatId: '', latitude: null, longitude: null, description: '' });
   }

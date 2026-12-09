@@ -80,10 +80,23 @@
   flex: 1 1 10rem;
 }
 
-/* Lines the button up with the inputs (label height + gap) */
-.form__locate {
+/* Lines the buttons up with the inputs (label height + gap) */
+.form__coord-buttons {
+  display: flex;
+  gap: var(--space-2);
   margin-top: calc(var(--text-sm) * 1.5 + var(--space-1));
+}
+
+.form__coord-buttons .btn {
   height: 44px;
+}
+
+.form__picker {
+  margin-bottom: var(--space-4);
+}
+
+.form__picker .field__hint {
+  margin-top: var(--space-2);
 }
 
 .form__actions {
@@ -95,7 +108,7 @@
 }
 
 .form__actions .btn:disabled,
-.form__locate:disabled {
+.form__coord-buttons .btn:disabled {
   opacity: 0.6;
   cursor: progress;
   transform: none;

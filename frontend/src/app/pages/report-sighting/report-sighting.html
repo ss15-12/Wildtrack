@@ -157,15 +157,34 @@
               }
             </div>
 
-            <button type="button" class="btn btn-outline btn-sm form__locate" [disabled]="locating()" (click)="useMyLocation()">
-              {{ locating() ? 'Locating…' : 'Use my location' }}
-            </button>
+            <div class="form__coord-buttons">
+              <button type="button" class="btn btn-outline btn-sm" [disabled]="locating()" (click)="useMyLocation()">
+                {{ locating() ? 'Locating…' : 'Use my location' }}
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" [attr.aria-expanded]="showPicker()"
+                aria-controls="location-picker" (click)="showPicker.set(!showPicker())">
+                {{ showPicker() ? 'Hide map' : 'Pick on map' }}
+              </button>
+            </div>
           </div>
+
+          <!-- The map and its tiles only appear when asked for, so the form stays light -->
+          @if (showPicker()) {
+            <div id="location-picker" class="form__picker">
+              <app-location-picker
+                [latitude]="latitudeValue()"
+                [longitude]="longitudeValue()"
+                [precisionKm]="precisionKm()"
+                (picked)="onPicked($event)"
+              />
+              <p class="field__hint">Click where you saw the animal. The dashed circle is the area WildTrack will store.</p>
+            </div>
+          }
           @if (geoError(); as message) {
             <p class="field__error">{{ message }}</p>
           }
           <p class="field__hint" id="coords-hint">
-            Tip: in most map apps, right-click (or long-press) a place to copy its coordinates.
+            Tip: use <strong>Pick on map</strong>, or copy coordinates from any map app (right-click or long-press a place).
             <strong>Privacy:</strong> WildTrack rounds coordinates before saving them:
             @if (precisionKm(); as km) {
               to about {{ km }} km for this species{{ km === 50 ? ', because it is threatened' : '' }}.
