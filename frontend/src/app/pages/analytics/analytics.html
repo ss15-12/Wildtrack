@@ -1,0 +1,234 @@
+<section class="section analytics">
+  <div class="container">
+    <header class="analytics__header">
+      <span class="eyebrow">Data analytics</span>
+      <h1 class="analytics__title">What the data shows</h1>
+      <p class="analytics__lead">
+        Analysis of the WildTrack species dataset and of real occurrence records from GBIF,
+        produced with Python and pandas.
+      </p>
+    </header>
+
+    @if (notGenerated()) {
+      <div class="analytics__missing card">
+        <h2>The analysis hasn't been run yet</h2>
+        <p>From the project folder, with the virtual environment active, run:</p>
+        <pre><code>python analysis/python/analyse.py</code></pre>
+        <p>Then reload this page.</p>
+      </div>
+    } @else if (analytics.error()) {
+      <app-error-state />
+    } @else if (data(); as d) {
+
+      <!-- ================= Part 1: species dataset ================= -->
+      <section class="part" aria-labelledby="part-species">
+        <div class="part__intro">
+          <h2 id="part-species" class="part__title">1. The WildTrack species dataset</h2>
+          <p class="part__text">
+            {{ d.species.total }} hand-picked species with their IUCN Red List category, primary habitat,
+            and, for the {{ d.species.threatened }} threatened ones, population trend and main threats.
+          </p>
+        </div>
+
+        <div class="grid">
+          <app-chart-card title="Conservation status by animal group" subtitle="Number of species in each IUCN category"
+            source="IUCN Red List via GBIF">
+            @if (statusChart(); as config) {
+              <app-chart [config]="config" [label]="'Status by group: ' + statusLabel()" />
+            }
+            <p class="explain">
+              <strong>What this shows:</strong> how threatened each group is within WildTrack. Taller red and
+              orange segments mean more species at high risk. Groups with few species (for example fish) can
+              look extreme, so compare shapes, not just heights.
+            </p>
+          </app-chart-card>
+
+          <app-chart-card title="Threatened species by habitat" subtitle="Primary habitat of each species"
+            source="WildTrack dataset">
+            @if (habitatChart(); as config) {
+              <app-chart [config]="config" [label]="'Habitats: ' + habitatLabel()" />
+            }
+            <p class="explain">
+              <strong>What this shows:</strong> where the threatened species in this dataset live. Habitats
+              at the top hold the most threatened species, a hint at where conservation effort is concentrated.
+            </p>
+          </app-chart-card>
+
+          <app-chart-card title="Population trends of threatened species" subtitle="Direction reported by IUCN or the linked source"
+            source="IUCN Red List and partners">
+            @if (trendChart(); as config) {
+              <app-chart [config]="config" [label]="'Population trends: ' + trendLabel()" />
+            }
+            <p class="explain">
+              <strong>What this shows:</strong> whether threatened populations are shrinking, stable or growing.
+              It is a direction only; WildTrack doesn't estimate population sizes.
+              <a routerLink="/endangered">See each species' trend and source</a>.
+            </p>
+          </app-chart-card>
+
+          <app-chart-card title="Most common threats" subtitle="Number of threatened species each threat affects"
+            source="WildTrack summaries of IUCN assessments">
+            @if (threatChart(); as config) {
+              <app-chart [config]="config" [label]="'Threats: ' + threatLabel()" [height]="340" />
+            }
+            <p class="explain">
+              <strong>What this shows:</strong> which pressures come up most often. Most species face more
+              than one threat, so the bars add up to more than the number of species.
+            </p>
+          </app-chart-card>
+        </div>
+
+        <aside class="findings" aria-label="Key findings, species dataset">
+          <h3 class="findings__title">Key findings</h3>
+          <ul>
+            @for (insight of d.species.insights; track $index) {
+              <li>{{ insight }}</li>
+            }
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Part 2: GBIF ================= -->
+      <section class="part" aria-labelledby="part-gbif">
+        <div class="part__intro">
+          <h2 id="part-gbif" class="part__title">2. Real-world occurrence records from GBIF</h2>
+          @if (gbif(); as g) {
+            <p class="part__text">
+              {{ g.rawRecords | number }} records of {{ g.species.length }} species, recorded in
+              {{ g.download.country === 'AU' ? 'Australia' : g.download.country }} between
+              {{ g.download.yearFrom }} and {{ g.download.yearTo }}, downloaded from the Global Biodiversity
+              Information Facility and cleaned with pandas.
+            </p>
+          }
+        </div>
+
+        @if (gbif(); as g) {
+          <div class="stats">
+            <app-stat-card label="Records downloaded" [value]="g.rawRecords" hint="Before cleaning" />
+            <app-stat-card label="Records kept" [value]="g.cleanRecords"
+              [hint]="(removedShare() | percent: '1.0-0') + ' removed by cleaning'" />
+            <app-stat-card label="Species" [value]="g.species.length" hint="From the WildTrack list" />
+            <app-stat-card label="Years covered" [value]="g.download.yearTo - g.download.yearFrom + 1"
+              [hint]="g.download.yearFrom + '–' + g.download.yearTo" />
+          </div>
+
+          <aside class="caution" role="note">
+            <strong>Read with care:</strong> occurrence records count how often people <em>recorded</em> a species,
+            not how many animals exist. Common, easy-to-see species near cities get far more records than rare or
+            hard-to-reach ones, and the number of people recording wildlife has grown every year.
+          </aside>
+
+          <div class="grid">
+            <app-chart-card title="Records per year" subtitle="Cleaned records for each species" source="GBIF.org">
+              @if (yearChart(); as config) {
+                <app-chart [config]="config" [label]="'Records per year: ' + yearLabel()" />
+              }
+              <p class="explain">
+                <strong>What this shows:</strong> how recording activity changed over time. Rising lines mostly
+                reflect more observers (for example citizen-science apps), so they are not population trends.
+              </p>
+            </app-chart-card>
+
+            <app-chart-card title="When species are recorded" subtitle="Share of each species' records in each month"
+              source="GBIF.org">
+              @if (monthChart(); as config) {
+                <app-chart [config]="config" [label]="'Records by month for each species'" />
+              }
+              <p class="explain">
+                <strong>What this shows:</strong> seasonality. A flat line means a species is recorded all
+                year; a peak means it is seen more at certain times, for example when whale sharks gather
+                along the Western Australian coast.
+              </p>
+            </app-chart-card>
+
+            <app-chart-card title="Records by state and territory" subtitle="Where records were made, by species"
+              source="GBIF.org">
+              @if (stateChart(); as config) {
+                <app-chart [config]="config" [label]="'Records by state: ' + stateLabel()" [height]="360" />
+              }
+              <p class="explain">
+                <strong>What this shows:</strong> each species' spread across Australia. Marine records often
+                have no state, so they appear as "Not recorded / at sea". State names were standardised
+                during cleaning ("NSW" and "New South Wales" count together).
+              </p>
+            </app-chart-card>
+
+            <app-chart-card title="Type of record" subtitle="GBIF's 'basis of record'" source="GBIF.org">
+              @if (basisChart(); as config) {
+                <app-chart [config]="config" [label]="'Record types: ' + basisLabel()" />
+              }
+              <p class="explain">
+                <strong>What this shows:</strong> how the evidence was collected. Most modern records are
+                people reporting what they saw; museum specimens and DNA samples are a small share.
+              </p>
+            </app-chart-card>
+          </div>
+
+          <aside class="findings" aria-label="Key findings, GBIF records">
+            <h3 class="findings__title">Key findings</h3>
+            <ul>
+              @for (insight of g.insights; track $index) {
+                <li>{{ insight }}</li>
+              }
+            </ul>
+          </aside>
+
+          <!-- Cleaning steps: makes the data preparation transparent and checkable -->
+          <div class="cleaning card">
+            <h3 class="cleaning__title">How the data was cleaned</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Records removed at each cleaning step</caption>
+                <thead>
+                  <tr><th scope="col">Step</th><th scope="col">Why</th><th scope="col" class="num">Removed</th><th scope="col" class="num">Remaining</th></tr>
+                </thead>
+                <tbody>
+                  @for (s of g.cleaning; track s.step) {
+                    <tr>
+                      <th scope="row">{{ s.step }}</th>
+                      <td>{{ s.description }}</td>
+                      <td class="num">{{ s.removed | number }}</td>
+                      <td class="num">{{ s.remaining | number }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="cleaning__note">
+              Locations were then generalised with the same rule as WildTrack sightings: about 50 km for
+              threatened species and 10 km for others.
+            </p>
+          </div>
+
+          <!-- Citation: required by GBIF's data licences -->
+          <aside class="citation" aria-labelledby="citation-heading">
+            <h3 id="citation-heading" class="citation__title">Data citation</h3>
+            <p class="citation__text">
+              GBIF.org ({{ g.download.createdAt | slice: 0 : 10 }}) GBIF Occurrence Download
+              <a [href]="g.download.doiUrl" target="_blank" rel="noopener noreferrer">{{ g.download.doiUrl }}</a>
+            </p>
+            <p class="citation__note">
+              Records are published by many organisations under the licences listed in the download.
+              Used here for non-commercial, educational purposes.
+            </p>
+          </aside>
+        } @else {
+          <div class="analytics__missing card">
+            <h3>GBIF records haven't been downloaded yet</h3>
+            <p>Run <code>python analysis/python/gbif_download.py</code>, then <code>python analysis/python/analyse.py</code>.</p>
+          </div>
+        }
+      </section>
+
+      <p class="analytics__generated">
+        Analysis generated {{ d.generatedAt | slice: 0 : 10 }} by <code>analysis/python/analyse.py</code>.
+      </p>
+    } @else {
+      <div class="grid" aria-busy="true">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    }
+  </div>
+</section>

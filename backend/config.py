@@ -39,6 +39,11 @@ class Config:
         os.environ.get("DEMO_SIGHTINGS_CSV", PROJECT_ROOT / "datasets" / "demo" / "demo_sightings.csv")
     )
 
+    # Results of the Python analysis (Day 10), written by analysis/python/analyse.py
+    ANALYTICS_JSON = Path(
+        os.environ.get("ANALYTICS_JSON", PROJECT_ROOT / "analysis" / "outputs" / "analytics.json")
+    )
+
     # Photos uploaded with sightings (git-ignored). Kept outside backend/ so code and user files stay apart.
     UPLOAD_FOLDER = Path(os.environ.get("UPLOAD_FOLDER", PROJECT_ROOT / "uploads" / "sightings"))
     MAX_IMAGE_BYTES = 2 * 1024 * 1024        # 2 MB per photo, checked by our own code

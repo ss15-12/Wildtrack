@@ -1,0 +1,46 @@
+{
+  "downloadKey": "0011592-261203113834103",
+  "doi": "10.15468/dl.eczjd2",
+  "doiUrl": "https://doi.org/10.15468/dl.eczjd2",
+  "citation": "GBIF.org (2026-12-10) GBIF Occurrence Download https://doi.org/10.15468/dl.eczjd2",
+  "createdAt": "2026-12-10T02:55:41.274+00:00",
+  "totalRecords": 411610,
+  "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+  "country": "AU",
+  "yearFrom": 2016,
+  "yearTo": 2025,
+  "species": [
+    {
+      "speciesId": 11,
+      "commonName": "Koala",
+      "scientificName": "Phascolarctos cinereus",
+      "gbifTaxonKey": 2440012
+    },
+    {
+      "speciesId": 15,
+      "commonName": "Platypus",
+      "scientificName": "Ornithorhynchus anatinus",
+      "gbifTaxonKey": 2433376
+    },
+    {
+      "speciesId": 28,
+      "commonName": "Green sea turtle",
+      "scientificName": "Chelonia mydas",
+      "gbifTaxonKey": 2442225
+    },
+    {
+      "speciesId": 33,
+      "commonName": "Whale shark",
+      "scientificName": "Rhincodon typus",
+      "gbifTaxonKey": 2417522
+    },
+    {
+      "speciesId": 34,
+      "commonName": "Great white shark",
+      "scientificName": "Carcharodon carcharias",
+      "gbifTaxonKey": 2420694
+    }
+  ],
+  "zipFile": "datasets/raw/gbif/0011592-261203113834103.zip",
+  "retrievedAt": "2026-12-10T03:09:20+00:00"
+}

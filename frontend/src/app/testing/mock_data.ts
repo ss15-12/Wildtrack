@@ -1,3 +1,4 @@
+import { AnalyticsData } from '../core/models/analytics';
 import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
 import { MapResponse, SightingListResponse } from '../core/models/sightings';
@@ -104,4 +105,51 @@ export const MOCK_MAP: MapResponse = {
     { id: 3, speciesId: 2, speciesName: 'Vaquita', iucnStatus: 'CR', latitude: 31, longitude: -114.5, precisionKm: 50,
       observedOn: '2026-03-01', locationName: 'Upper Gulf of California', animalCount: 1, source: 'user', status: 'pending' },
   ],
+};
+
+/** GET /api/analytics: a tiny analysis with two GBIF species */
+export const MOCK_ANALYTICS: AnalyticsData = {
+  generatedAt: '2026-12-10T00:00:00+00:00',
+  species: {
+    total: 3,
+    threatened: 2,
+    statusByCategory: [
+      { category: 'Mammal', CR: 1, EN: 0, VU: 1, NT: 0, LC: 1, total: 3, threatened: 2, threatenedShare: 0.667 },
+    ],
+    habitatByThreat: [{ habitat: 'Mountain', threatened: 1, notThreatened: 0 }],
+    trendCounts: [{ trend: 'Decreasing', count: 2 }, { trend: 'Stable', count: 0 }, { trend: 'Increasing', count: 0 }, { trend: 'Unknown', count: 0 }],
+    threatCounts: [{ threat: 'Habitat loss', count: 2 }],
+    insights: ['2 of 3 species (67%) are threatened.'],
+  },
+  gbif: {
+    download: {
+      downloadKey: '0001-26', doi: '10.15468/dl.test', doiUrl: 'https://doi.org/10.15468/dl.test',
+      citation: 'GBIF.org (2026-12-10) GBIF Occurrence Download https://doi.org/10.15468/dl.test',
+      createdAt: '2026-12-10T01:00:00', license: null, country: 'AU', yearFrom: 2024, yearTo: 2025,
+    },
+    rawRecords: 200,
+    cleanRecords: 150,
+    cleaning: [
+      { step: 'Downloaded', description: 'Records in the GBIF download', removed: 0, remaining: 200 },
+      { step: 'Duplicates', description: 'Same species, place and date', removed: 50, remaining: 150 },
+    ],
+    species: [
+      { speciesId: 11, commonName: 'Koala', iucnStatus: 'VU', records: 100, share: 0.667, states: 3, gridCells: 20 },
+      { speciesId: 33, commonName: 'Whale shark', iucnStatus: 'EN', records: 50, share: 0.333, states: 1, gridCells: 4 },
+    ],
+    byYear: { years: [2024, 2025], series: [
+      { speciesId: 11, commonName: 'Koala', counts: [40, 60] },
+      { speciesId: 33, commonName: 'Whale shark', counts: [20, 30] },
+    ] },
+    byMonth: { months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [
+      { speciesId: 11, commonName: 'Koala', counts: [8, 8, 8, 9, 9, 8, 8, 8, 8, 9, 9, 8] },
+      { speciesId: 33, commonName: 'Whale shark', counts: [0, 0, 5, 15, 20, 5, 5, 0, 0, 0, 0, 0] },
+    ] },
+    byState: { states: ['Queensland', 'Western Australia'], series: [
+      { speciesId: 11, commonName: 'Koala', counts: [100, 0] },
+      { speciesId: 33, commonName: 'Whale shark', counts: [0, 50] },
+    ] },
+    basisOfRecord: [{ basis: 'HUMAN_OBSERVATION', count: 140 }, { basis: 'PRESERVED_SPECIMEN', count: 10 }],
+    insights: ['Koala accounts for 67% of the cleaned records.'],
+  },
 };

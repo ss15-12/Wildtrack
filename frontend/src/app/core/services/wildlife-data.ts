@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { AnalyticsData } from '../models/analytics';
 import { EndangeredFilters, EndangeredResponse, SpeciesWithConservation } from '../models/conservation';
 import { DashboardData } from '../models/dashboard';
 import { HabitatListResponse } from '../models/habitat';
@@ -86,6 +87,11 @@ export class WildlifeData {
   /** Full URL of a sighting photo (imagePath comes from the API) */
   sightingImageUrl(imagePath: string): string {
     return `${this.api}/${imagePath}`;
+  }
+
+  /** Results of the Python analysis: species dataset + GBIF occurrences (Analytics page) */
+  getAnalytics(): Observable<AnalyticsData> {
+    return this.http.get<AnalyticsData>(`${this.api}/analytics`);
   }
 
   /** Every habitat with its species count (habitat filter) */

@@ -1,0 +1,224 @@
+.analytics {
+  padding-top: var(--space-12);
+}
+
+.analytics__header {
+  max-width: 46rem;
+  margin-bottom: var(--space-8);
+}
+
+.analytics__title {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.analytics__lead {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Parts ---------- */
+.part {
+  margin-bottom: var(--space-16, 4rem);
+}
+
+.part__intro {
+  max-width: 46rem;
+  margin-bottom: var(--space-6);
+}
+
+.part__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.part__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+/* "What this shows" under each chart */
+.explain {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.explain strong {
+  color: var(--color-forest-deep);
+}
+
+/* ---------- Findings, caution, citation ---------- */
+.findings {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-left: 4px solid var(--color-forest);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface-alt);
+}
+
+.findings__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.findings ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.findings li + li {
+  margin-top: var(--space-2);
+}
+
+.caution {
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 40%, white);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-warning) 10%, white);
+  font-size: var(--text-sm);
+}
+
+.cleaning {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+}
+
+.cleaning:hover {
+  transform: none;
+}
+
+.cleaning__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.cleaning__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Wide tables scroll sideways on phones instead of breaking the layout */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-forest-deep);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;   /* digits line up in columns */
+  white-space: nowrap;
+}
+
+.citation {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.citation__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.citation__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.citation__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Missing analysis, footer line, loading ---------- */
+.analytics__missing {
+  padding: var(--space-8);
+}
+
+.analytics__missing:hover {
+  transform: none;
+}
+
+.analytics__missing pre {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-forest-deep);
+  color: #fff;
+  overflow-x: auto;
+}
+
+.analytics__generated {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.skeleton {
+  height: 380px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-grey-100) 25%, #f6f5f0 50%, var(--color-grey-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -30,6 +30,7 @@ def create_app(config_class=Config):
     app.cli.add_command(seed_db_command)  # enables: flask --app run seed-db
 
     # Register blueprints: each one is an API "chapter" with its own URL prefix
+    from app.routes.analytics import analytics_bp
     from app.routes.dashboard import dashboard_bp
     from app.routes.endangered import endangered_bp
     from app.routes.habitats import habitats_bp
@@ -43,6 +44,7 @@ def create_app(config_class=Config):
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
     app.register_blueprint(endangered_bp, url_prefix="/api/endangered")
     app.register_blueprint(sightings_bp, url_prefix="/api/sightings")
+    app.register_blueprint(analytics_bp, url_prefix="/api/analytics")
 
     register_error_handlers(app)
     return app

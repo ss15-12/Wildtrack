@@ -1,0 +1,4 @@
+# Analysis dependencies (Day 10). Install into the backend virtual environment:
+#   pip install -r analysis/python/requirements.txt
+# (pytest comes from backend/requirements-dev.txt)
+pandas==3.1.2

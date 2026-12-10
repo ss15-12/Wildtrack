@@ -51,7 +51,7 @@
         <app-chart-card
           title="Sightings by region"
           subtitle="Number of recorded observations per region"
-          source="Invented counts for demonstration; real sighting records arrive with the database."
+          source="Generated demonstration sightings, plus any user submissions: not verified observations."
           [demo]="d.sightingsAreDemo"
         >
           @if (regionChart(); as config) {
@@ -62,7 +62,7 @@
         <app-chart-card
           title="Most frequently recorded species"
           subtitle="Top 8 species by number of sightings"
-          source="Invented counts for demonstration; real sighting records arrive with the database."
+          source="Generated demonstration sightings, plus any user submissions: not verified observations."
           [demo]="d.sightingsAreDemo"
         >
           @if (topSpeciesChart(); as config) {
@@ -84,8 +84,9 @@
             threatened species are over-represented. These proportions do not describe wildlife as a whole.
           </li>
           <li>
-            <strong>Sightings</strong> marked "Demo data" are invented for demonstration and are not verified
-            scientific observations.
+            <strong>Sightings</strong> marked "Demo data" are generated demonstration records and unverified
+            user submissions, not scientific observations. Real GBIF occurrence records are analysed on the
+            Analytics page.
           </li>
         </ul>
       </aside>

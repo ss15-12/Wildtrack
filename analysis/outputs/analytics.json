@@ -1,0 +1,535 @@
+{
+  "generatedAt": "2026-12-10T03:13:52+00:00",
+  "species": {
+    "total": 40,
+    "threatened": 33,
+    "statusByCategory": [
+      {
+        "category": "Mammal",
+        "CR": 5,
+        "EN": 3,
+        "VU": 5,
+        "NT": 1,
+        "LC": 1,
+        "total": 15,
+        "threatened": 13,
+        "threatenedShare": 0.867
+      },
+      {
+        "category": "Bird",
+        "CR": 3,
+        "EN": 1,
+        "VU": 2,
+        "NT": 1,
+        "LC": 1,
+        "total": 8,
+        "threatened": 6,
+        "threatenedShare": 0.75
+      },
+      {
+        "category": "Reptile",
+        "CR": 2,
+        "EN": 1,
+        "VU": 1,
+        "NT": 0,
+        "LC": 1,
+        "total": 5,
+        "threatened": 4,
+        "threatenedShare": 0.8
+      },
+      {
+        "category": "Amphibian",
+        "CR": 2,
+        "EN": 1,
+        "VU": 0,
+        "NT": 0,
+        "LC": 1,
+        "total": 4,
+        "threatened": 3,
+        "threatenedShare": 0.75
+      },
+      {
+        "category": "Fish",
+        "CR": 1,
+        "EN": 2,
+        "VU": 1,
+        "NT": 0,
+        "LC": 0,
+        "total": 4,
+        "threatened": 4,
+        "threatenedShare": 1.0
+      },
+      {
+        "category": "Invertebrate",
+        "CR": 3,
+        "EN": 0,
+        "VU": 0,
+        "NT": 0,
+        "LC": 1,
+        "total": 4,
+        "threatened": 3,
+        "threatenedShare": 0.75
+      }
+    ],
+    "habitatByThreat": [
+      {
+        "habitat": "Tropical forest",
+        "threatened": 8,
+        "notThreatened": 0
+      },
+      {
+        "habitat": "Ocean & coast",
+        "threatened": 6,
+        "notThreatened": 1
+      },
+      {
+        "habitat": "Freshwater",
+        "threatened": 5,
+        "notThreatened": 3
+      },
+      {
+        "habitat": "Temperate forest",
+        "threatened": 4,
+        "notThreatened": 1
+      },
+      {
+        "habitat": "Grassland & savanna",
+        "threatened": 3,
+        "notThreatened": 1
+      },
+      {
+        "habitat": "Coral reef",
+        "threatened": 3,
+        "notThreatened": 0
+      },
+      {
+        "habitat": "Polar & tundra",
+        "threatened": 2,
+        "notThreatened": 1
+      },
+      {
+        "habitat": "Mountain",
+        "threatened": 2,
+        "notThreatened": 0
+      }
+    ],
+    "trendCounts": [
+      {
+        "trend": "Decreasing",
+        "count": 22
+      },
+      {
+        "trend": "Stable",
+        "count": 2
+      },
+      {
+        "trend": "Increasing",
+        "count": 6
+      },
+      {
+        "trend": "Unknown",
+        "count": 3
+      }
+    ],
+    "threatCounts": [
+      {
+        "threat": "Habitat loss",
+        "count": 18
+      },
+      {
+        "threat": "Hunting & poaching",
+        "count": 18
+      },
+      {
+        "threat": "Climate change",
+        "count": 9
+      },
+      {
+        "threat": "Invasive species & disease",
+        "count": 8
+      },
+      {
+        "threat": "Fishing & bycatch",
+        "count": 7
+      },
+      {
+        "threat": "Pollution",
+        "count": 6
+      },
+      {
+        "threat": "Conflict with people",
+        "count": 4
+      },
+      {
+        "threat": "Collisions with vehicles & vessels",
+        "count": 3
+      },
+      {
+        "threat": "Dams & water management",
+        "count": 2
+      }
+    ],
+    "insights": [
+      "33 of 40 species (83%) are threatened. WildTrack deliberately over-represents threatened species, so this is not a share of all wildlife.",
+      "Fish have the highest threatened share in this dataset (4 of 4).",
+      "22 of 33 threatened species have a decreasing population trend; 6 are increasing.",
+      "The most common threat is 'Habitat loss', listed for 18 species."
+    ]
+  },
+  "gbif": {
+    "download": {
+      "downloadKey": "0011592-261203113834103",
+      "doi": "10.15468/dl.eczjd2",
+      "doiUrl": "https://doi.org/10.15468/dl.eczjd2",
+      "citation": "GBIF.org (2026-12-10) GBIF Occurrence Download https://doi.org/10.15468/dl.eczjd2",
+      "createdAt": "2026-12-10T02:55:41.274+00:00",
+      "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+      "country": "AU",
+      "yearFrom": 2016,
+      "yearTo": 2025
+    },
+    "rawRecords": 411610,
+    "cleanRecords": 0,
+    "cleaning": [
+      {
+        "step": "Downloaded",
+        "description": "Records in the GBIF download",
+        "removed": 0,
+        "remaining": 411610
+      },
+      {
+        "step": "Absence records",
+        "description": "Records saying the species was NOT found",
+        "removed": 411610,
+        "remaining": 0
+      },
+      {
+        "step": "Missing coordinates or year",
+        "description": "Can't be placed on a map or a timeline",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Impossible coordinates",
+        "description": "Outside the globe, or exactly 0,0 (a common data-entry default)",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Imprecise locations",
+        "description": "Location only known to within more than 10 km",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Outside the year range",
+        "description": "Not between 2016 and 2025",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Fossils and captive animals",
+        "description": "Fossil specimens and living specimens (zoos, aquariums) aren't wild sightings",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Other species",
+        "description": "Records matched to a species outside the WildTrack list",
+        "removed": 0,
+        "remaining": 0
+      },
+      {
+        "step": "Duplicates",
+        "description": "Same species, place and date: usually one sighting shared by several databases",
+        "removed": 0,
+        "remaining": 0
+      }
+    ],
+    "species": [
+      {
+        "speciesId": 11,
+        "commonName": "Koala",
+        "iucnStatus": null,
+        "records": 0,
+        "share": 0,
+        "states": 0,
+        "gridCells": 0
+      },
+      {
+        "speciesId": 15,
+        "commonName": "Platypus",
+        "iucnStatus": null,
+        "records": 0,
+        "share": 0,
+        "states": 0,
+        "gridCells": 0
+      },
+      {
+        "speciesId": 28,
+        "commonName": "Green sea turtle",
+        "iucnStatus": null,
+        "records": 0,
+        "share": 0,
+        "states": 0,
+        "gridCells": 0
+      },
+      {
+        "speciesId": 33,
+        "commonName": "Whale shark",
+        "iucnStatus": null,
+        "records": 0,
+        "share": 0,
+        "states": 0,
+        "gridCells": 0
+      },
+      {
+        "speciesId": 34,
+        "commonName": "Great white shark",
+        "iucnStatus": null,
+        "records": 0,
+        "share": 0,
+        "states": 0,
+        "gridCells": 0
+      }
+    ],
+    "byYear": {
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "speciesId": 11,
+          "commonName": "Koala",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 15,
+          "commonName": "Platypus",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 28,
+          "commonName": "Green sea turtle",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 33,
+          "commonName": "Whale shark",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 34,
+          "commonName": "Great white shark",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "byMonth": {
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": [
+        {
+          "speciesId": 11,
+          "commonName": "Koala",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 15,
+          "commonName": "Platypus",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 28,
+          "commonName": "Green sea turtle",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 33,
+          "commonName": "Whale shark",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "speciesId": 34,
+          "commonName": "Great white shark",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "byState": {
+      "states": [],
+      "series": [
+        {
+          "speciesId": 11,
+          "commonName": "Koala",
+          "counts": []
+        },
+        {
+          "speciesId": 15,
+          "commonName": "Platypus",
+          "counts": []
+        },
+        {
+          "speciesId": 28,
+          "commonName": "Green sea turtle",
+          "counts": []
+        },
+        {
+          "speciesId": 33,
+          "commonName": "Whale shark",
+          "counts": []
+        },
+        {
+          "speciesId": 34,
+          "commonName": "Great white shark",
+          "counts": []
+        }
+      ]
+    },
+    "basisOfRecord": [],
+    "insights": [
+      "No records were left after cleaning."
+    ]
+  }
+}

@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 
 // Every page is lazy-loaded: its code downloads only when the user first visits it.
-// Each `data` object feeds the ComingSoon page until the real page replaces it.
-const comingSoon = () => import('./pages/coming-soon/coming-soon').then((m) => m.ComingSoon);
 
 export const routes: Routes = [
-    {
+  {
     path: '',
     title: 'WildTrack · Wildlife conservation platform',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
@@ -49,8 +47,7 @@ export const routes: Routes = [
   {
     path: 'analytics',
     title: 'Analytics · WildTrack',
-    loadComponent: comingSoon,
-    data: { heading: 'Data analytics', day: 10, summary: 'Python and R analysis of the wildlife datasets.' },
+    loadComponent: () => import('./pages/analytics/analytics').then((m) => m.Analytics),
   },
   {
     // Wildcard: any URL not matched above. Must stay LAST, because routes match top to bottom.

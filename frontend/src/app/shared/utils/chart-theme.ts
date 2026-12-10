@@ -6,7 +6,10 @@ import {
   Chart,
   DoughnutController,
   Legend,
+  LineController,
+  LineElement,
   LinearScale,
+  PointElement,
   Tooltip,
 } from 'chart.js';
 
@@ -21,6 +24,7 @@ export function setupCharts(): void {
   Chart.register(
     DoughnutController, ArcElement,               // doughnut charts
     BarController, BarElement,                    // bar charts
+    LineController, LineElement, PointElement,    // line charts (Day 10 analytics)
     CategoryScale, LinearScale,                   // x/y axes
     Tooltip, Legend,                              // hover tooltips + legend
   );
