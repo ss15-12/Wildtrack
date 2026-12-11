@@ -1,40 +1,44 @@
-# ---------- Python ----------
-# Virtual environment: rebuilt from requirements.txt, never committed
-.venv/
-# Compiled Python bytecode, generated automatically
-__pycache__/
-*.pyc
-.pytest_cache/
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# ---------- Node / Angular (safety net; frontend/.gitignore also covers these) ----------
-node_modules/
-.angular/
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
 
-# ---------- Secrets ----------
-# Passwords and secret keys never go to GitHub
-.env
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
 
-# ---------- Database ----------
-# Regenerated from seed scripts, so the repo stays reproducible
-database/*.db
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
 
-# ---------- Uploads ----------
-# Photos users attach to sightings: user content, never committed
-uploads/
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
 
-# ---------- Data ----------
-# Raw downloads can be large; datasets/SOURCES.md says how to re-download them
-datasets/raw/*
-# ...but keep the folder itself
-!datasets/raw/.gitkeep
-# Cleaned GBIF records: large, and rebuilt from the raw download by analysis/python/analyse.py
-datasets/processed/gbif_occurrences_clean.csv
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
 
-# ---------- R ----------
-.Rhistory
-.RData
-.Rproj.user/
-
-# ---------- OS ----------
-Thumbs.db
+# System files
 .DS_Store
+Thumbs.db

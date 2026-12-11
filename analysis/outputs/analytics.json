@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:13:52+00:00",
+  "generatedAt": "2026-12-11T02:47:56+00:00",
   "species": {
     "total": 40,
     "threatened": 33,
@@ -189,7 +189,7 @@
       "yearTo": 2025
     },
     "rawRecords": 411610,
-    "cleanRecords": 0,
+    "cleanRecords": 230718,
     "cleaning": [
       {
         "step": "Downloaded",
@@ -200,97 +200,97 @@
       {
         "step": "Absence records",
         "description": "Records saying the species was NOT found",
-        "removed": 411610,
-        "remaining": 0
+        "removed": 0,
+        "remaining": 411610
       },
       {
         "step": "Missing coordinates or year",
         "description": "Can't be placed on a map or a timeline",
         "removed": 0,
-        "remaining": 0
+        "remaining": 411610
       },
       {
         "step": "Impossible coordinates",
         "description": "Outside the globe, or exactly 0,0 (a common data-entry default)",
         "removed": 0,
-        "remaining": 0
+        "remaining": 411610
       },
       {
         "step": "Imprecise locations",
         "description": "Location only known to within more than 10 km",
-        "removed": 0,
-        "remaining": 0
+        "removed": 33991,
+        "remaining": 377619
       },
       {
         "step": "Outside the year range",
         "description": "Not between 2016 and 2025",
         "removed": 0,
-        "remaining": 0
+        "remaining": 377619
       },
       {
         "step": "Fossils and captive animals",
         "description": "Fossil specimens and living specimens (zoos, aquariums) aren't wild sightings",
         "removed": 0,
-        "remaining": 0
+        "remaining": 377619
       },
       {
         "step": "Other species",
         "description": "Records matched to a species outside the WildTrack list",
         "removed": 0,
-        "remaining": 0
+        "remaining": 377619
       },
       {
         "step": "Duplicates",
         "description": "Same species, place and date: usually one sighting shared by several databases",
-        "removed": 0,
-        "remaining": 0
+        "removed": 146901,
+        "remaining": 230718
       }
     ],
     "species": [
       {
         "speciesId": 11,
         "commonName": "Koala",
-        "iucnStatus": null,
-        "records": 0,
-        "share": 0,
-        "states": 0,
-        "gridCells": 0
+        "iucnStatus": "VU",
+        "records": 172711,
+        "share": 0.749,
+        "states": 7,
+        "gridCells": 362
       },
       {
         "speciesId": 15,
         "commonName": "Platypus",
-        "iucnStatus": null,
-        "records": 0,
-        "share": 0,
-        "states": 0,
-        "gridCells": 0
+        "iucnStatus": "NT",
+        "records": 11221,
+        "share": 0.049,
+        "states": 7,
+        "gridCells": 1741
       },
       {
         "speciesId": 28,
         "commonName": "Green sea turtle",
-        "iucnStatus": null,
-        "records": 0,
-        "share": 0,
-        "states": 0,
-        "gridCells": 0
+        "iucnStatus": "LC",
+        "records": 33636,
+        "share": 0.146,
+        "states": 9,
+        "gridCells": 824
       },
       {
         "speciesId": 33,
         "commonName": "Whale shark",
-        "iucnStatus": null,
-        "records": 0,
-        "share": 0,
-        "states": 0,
-        "gridCells": 0
+        "iucnStatus": "EN",
+        "records": 5233,
+        "share": 0.023,
+        "states": 4,
+        "gridCells": 297
       },
       {
         "speciesId": 34,
         "commonName": "Great white shark",
-        "iucnStatus": null,
-        "records": 0,
-        "share": 0,
-        "states": 0,
-        "gridCells": 0
+        "iucnStatus": "VU",
+        "records": 7917,
+        "share": 0.034,
+        "states": 4,
+        "gridCells": 57
       }
     ],
     "byYear": {
@@ -311,80 +311,80 @@
           "speciesId": 11,
           "commonName": "Koala",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            7924,
+            9166,
+            7533,
+            10942,
+            11505,
+            24538,
+            13216,
+            33915,
+            31507,
+            22465
           ]
         },
         {
           "speciesId": 15,
           "commonName": "Platypus",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            342,
+            416,
+            481,
+            775,
+            769,
+            1264,
+            1593,
+            2053,
+            1861,
+            1667
           ]
         },
         {
           "speciesId": 28,
           "commonName": "Green sea turtle",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            528,
+            357,
+            948,
+            2736,
+            2485,
+            8613,
+            5542,
+            4606,
+            6961,
+            860
           ]
         },
         {
           "speciesId": 33,
           "commonName": "Whale shark",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            648,
+            1196,
+            1117,
+            683,
+            39,
+            134,
+            185,
+            660,
+            570,
+            1
           ]
         },
         {
           "speciesId": 34,
           "commonName": "Great white shark",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            391,
+            1717,
+            1994,
+            1966,
+            1443,
+            303,
+            51,
+            19,
+            11,
+            22
           ]
         }
       ]
@@ -409,127 +409,222 @@
           "speciesId": 11,
           "commonName": "Koala",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            11124,
+            8219,
+            8562,
+            11241,
+            13440,
+            12000,
+            12491,
+            13829,
+            18666,
+            24994,
+            21667,
+            14756
           ]
         },
         {
           "speciesId": 15,
           "commonName": "Platypus",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            581,
+            562,
+            677,
+            581,
+            527,
+            581,
+            804,
+            1493,
+            2218,
+            1296,
+            1000,
+            851
           ]
         },
         {
           "speciesId": 28,
           "commonName": "Green sea turtle",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            2982,
+            2920,
+            3944,
+            5127,
+            5460,
+            3231,
+            895,
+            657,
+            722,
+            1427,
+            3015,
+            2845
           ]
         },
         {
           "speciesId": 33,
           "commonName": "Whale shark",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            834,
+            400,
+            311,
+            315,
+            188,
+            108,
+            505,
+            465,
+            453,
+            398,
+            428,
+            750
           ]
         },
         {
           "speciesId": 34,
           "commonName": "Great white shark",
           "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            605,
+            234,
+            219,
+            386,
+            557,
+            672,
+            682,
+            758,
+            860,
+            1027,
+            963,
+            952
           ]
         }
       ]
     },
     "byState": {
-      "states": [],
+      "states": [
+        "New South Wales",
+        "Queensland",
+        "Not recorded / at sea",
+        "Victoria",
+        "South Australia",
+        "Western Australia",
+        "Tasmania",
+        "Australian Capital Territory",
+        "Northern Territory",
+        "Other / unclear"
+      ],
       "series": [
         {
           "speciesId": 11,
           "commonName": "Koala",
-          "counts": []
+          "counts": [
+            99312,
+            54169,
+            30,
+            11650,
+            7500,
+            4,
+            0,
+            28,
+            18,
+            0
+          ]
         },
         {
           "speciesId": 15,
           "commonName": "Platypus",
-          "counts": []
+          "counts": [
+            3238,
+            2758,
+            6,
+            3406,
+            21,
+            0,
+            1264,
+            527,
+            1,
+            0
+          ]
         },
         {
           "speciesId": 28,
           "commonName": "Green sea turtle",
-          "counts": []
+          "counts": [
+            3153,
+            1507,
+            28716,
+            16,
+            5,
+            58,
+            8,
+            3,
+            130,
+            40
+          ]
         },
         {
           "speciesId": 33,
           "commonName": "Whale shark",
-          "counts": []
+          "counts": [
+            12,
+            6,
+            3595,
+            0,
+            0,
+            1609,
+            0,
+            0,
+            11,
+            0
+          ]
         },
         {
           "speciesId": 34,
           "commonName": "Great white shark",
-          "counts": []
+          "counts": [
+            7,
+            0,
+            7680,
+            0,
+            227,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
         }
       ]
     },
-    "basisOfRecord": [],
+    "basisOfRecord": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "count": 149364
+      },
+      {
+        "basis": "MACHINE_OBSERVATION",
+        "count": 41015
+      },
+      {
+        "basis": "OCCURRENCE",
+        "count": 32360
+      },
+      {
+        "basis": "OBSERVATION",
+        "count": 5578
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "count": 1244
+      },
+      {
+        "basis": "MATERIAL_SAMPLE",
+        "count": 1157
+      }
+    ],
     "insights": [
-      "No records were left after cleaning."
+      "Koala accounts for 75% of the cleaned records.",
+      "Cleaning removed 180,892 of 411,610 records (44%). The biggest single reason: duplicates (146,901).",
+      "Records per year went from 9,833 in 2016 to 25,015 in 2025 (+154%). This mostly reflects how many people record wildlife (for example through citizen-science apps), not a change in animal numbers.",
+      "Platypus records peak in Sep, with 20% of the year's records.",
+      "65% of records are human observations; the rest are mostly machine observations, specimens and material samples."
     ]
   }
 }

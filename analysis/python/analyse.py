@@ -41,6 +41,8 @@ GBIF_COLUMNS = [
     "gbifID", "speciesKey", "decimalLatitude", "decimalLongitude", "coordinateUncertaintyInMeters",
     "eventDate", "year", "month", "stateProvince", "basisOfRecord", "occurrenceStatus",
 ]
+NUMBER_COLUMNS = ["speciesKey", "decimalLatitude", "decimalLongitude", "coordinateUncertaintyInMeters",
+                  "year", "month"]
 MAX_UNCERTAINTY_M = 10_000      # records only known to within >10 km are too vague to place
 
 # GBIF's stateProvince is free text typed by each data publisher: "NSW", "New South Wales", "N.S.W."...
@@ -55,6 +57,10 @@ AU_STATES = {
     "australian capital territory": "Australian Capital Territory", "act": "Australian Capital Territory",
 }
 NO_STATE = "Not recorded / at sea"
+
+
+class CleaningError(Exception):
+    """Cleaning went badly wrong (for example every record removed): explain it, write nothing."""
 
 
 def pct(share: float) -> str:
@@ -132,16 +138,34 @@ def analyse_species(species: pd.DataFrame, conservation: pd.DataFrame) -> dict:
 # =====================================================================
 
 def load_gbif(zip_path: Path) -> pd.DataFrame:
-    """Read the occurrence table inside GBIF's zip. SIMPLE_CSV is tab-separated, despite the name."""
+    """Read the occurrence table inside GBIF's zip. SIMPLE_CSV is tab-separated, despite the name.
+
+    Every column is read as text first, then tidied: stray spaces, Windows line endings and
+    quote marks are stripped, so "PRESENT", ' present' and '"PRESENT"' all become PRESENT.
+    Only then are the number columns converted. Reading defensively like this means one
+    formatting quirk in a 400,000-row file can't silently break every cleaning step.
+    """
     with zipfile.ZipFile(zip_path) as z:
         name = next(n for n in z.namelist() if n.endswith(".csv"))
         with z.open(name) as f:
-            return pd.read_csv(
-                f, sep="\t", usecols=GBIF_COLUMNS, quoting=3,   # 3 = QUOTE_NONE: quotes are ordinary text here
-                dtype={"stateProvince": "string", "basisOfRecord": "string", "occurrenceStatus": "string",
-                       "eventDate": "string"},
-                on_bad_lines="warn", low_memory=False,
+            df = pd.read_csv(
+                f, sep="\t", quoting=3,                 # 3 = QUOTE_NONE: quotes are ordinary text here
+                usecols=lambda c: tidy(c) in GBIF_COLUMNS,
+                dtype=str, keep_default_na=False, on_bad_lines="warn", low_memory=False,
             )
+    df.columns = [tidy(c) for c in df.columns]
+    for column in df.columns:
+        df[column] = df[column].map(tidy).replace("", pd.NA)
+    for column in NUMBER_COLUMNS:
+        df[column] = pd.to_numeric(df[column], errors="coerce")   # anything unreadable becomes missing
+    for column in ("occurrenceStatus", "basisOfRecord"):
+        df[column] = df[column].str.upper()
+    return df
+
+
+def tidy(value) -> str:
+    """'  "PRESENT"\r ' -> 'PRESENT'"""
+    return str(value).strip().strip('"').strip()
 
 
 def normalise_state(value) -> str:
@@ -165,29 +189,37 @@ def clean_gbif(raw: pd.DataFrame, species_lookup: pd.DataFrame, year_from: int, 
     steps = []
     df = raw
 
-    def keep(mask, step, why):
+    def keep(mask, step, why, column=None):
         nonlocal df
         before = len(df)
+        if before and not mask.any():
+            # Safety check: a rule that removes EVERY record is almost always a data-format problem,
+            # not real data. Stop with the evidence instead of writing an empty analysis.
+            sample = df[column].value_counts(dropna=False).head(5).to_dict() if column else {}
+            raise CleaningError(f"The step '{step}' would remove all {before:,} records. "
+                                f"Most common values of {column}: {sample}" if column else
+                                f"The step '{step}' would remove all {before:,} records.")
         df = df[mask]
         steps.append({"step": step, "description": why, "removed": before - len(df), "remaining": len(df)})
 
     steps.append({"step": "Downloaded", "description": "Records in the GBIF download",
                   "removed": 0, "remaining": len(df)})
-    keep(df["occurrenceStatus"].fillna("PRESENT").str.upper() == "PRESENT",
-         "Absence records", "Records saying the species was NOT found")
+    # Only an explicit ABSENT is removed; a blank status is treated as present
+    keep(df["occurrenceStatus"].fillna("PRESENT") != "ABSENT",
+         "Absence records", "Records saying the species was NOT found", column="occurrenceStatus")
     keep(df["decimalLatitude"].notna() & df["decimalLongitude"].notna() & df["year"].notna(),
-         "Missing coordinates or year", "Can't be placed on a map or a timeline")
+         "Missing coordinates or year", "Can't be placed on a map or a timeline", column="decimalLatitude")
     keep(df["decimalLatitude"].between(-90, 90) & df["decimalLongitude"].between(-180, 180)
          & ~((df["decimalLatitude"] == 0) & (df["decimalLongitude"] == 0)),
          "Impossible coordinates", "Outside the globe, or exactly 0,0 (a common data-entry default)")
     keep(df["coordinateUncertaintyInMeters"].isna() | (df["coordinateUncertaintyInMeters"] <= MAX_UNCERTAINTY_M),
          "Imprecise locations", f"Location only known to within more than {MAX_UNCERTAINTY_M // 1000} km")
     keep(df["year"].between(year_from, year_to),
-         "Outside the year range", f"Not between {year_from} and {year_to}")
+         "Outside the year range", f"Not between {year_from} and {year_to}", column="year")
     keep(~df["basisOfRecord"].fillna("").isin(["FOSSIL_SPECIMEN", "LIVING_SPECIMEN"]),
          "Fossils and captive animals", "Fossil specimens and living specimens (zoos, aquariums) aren't wild sightings")
     keep(df["speciesKey"].isin(species_lookup.index),
-         "Other species", "Records matched to a species outside the WildTrack list")
+         "Other species", "Records matched to a species outside the WildTrack list", column="speciesKey")
     keep(~df.duplicated(subset=["speciesKey", "decimalLatitude", "decimalLongitude", "eventDate"]),
          "Duplicates", "Same species, place and date: usually one sighting shared by several databases")
 
@@ -336,6 +368,7 @@ def run(species_csv=SPECIES_CSV, conservation_csv=CONSERVATION_CSV, metadata_jso
                 print(f"  - {s['step']:<30} removed {s['removed']:>8,}")
             print(f"Kept {len(clean):,} records")
 
+            clean_csv.parent.mkdir(parents=True, exist_ok=True)
             clean.to_csv(clean_csv, index=False)
             output_dir.mkdir(parents=True, exist_ok=True)
             write_report(steps, metadata, output_dir / "cleaning_report.md")
@@ -350,5 +383,8 @@ def run(species_csv=SPECIES_CSV, conservation_csv=CONSERVATION_CSV, metadata_jso
 
 
 if __name__ == "__main__":
-    run()
-    sys.exit(0)
+    try:
+        run()
+    except CleaningError as e:
+        print(f"\nStopped: {e}\nanalytics.json was NOT updated.", file=sys.stderr)
+        sys.exit(1)

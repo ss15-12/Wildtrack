@@ -57,13 +57,7 @@ def project(tmp_path):
          "threats": "Habitat loss", "actions": "a"},
     ]).to_csv(tmp_path / "datasets" / "processed" / "conservation.csv", index=False)
 
-    lines = ["\t".join(HEADER)]
-    for r in ROWS:
-        gid, key, lat, lon, unc, date, month, year, state, basis, status = r
-        lines.append("\t".join(str(v) for v in
-                               [gid, "ds", "sp", key, lat, lon, unc, date, "", month, year, state, basis, status, "CC_BY"]))
-    with zipfile.ZipFile(tmp_path / "datasets" / "raw" / "gbif" / "0001-26.zip", "w") as z:
-        z.writestr("0001-26.csv", "\n".join(lines) + "\n")
+    write_zip(tmp_path, ROWS)
 
     metadata = {
         "downloadKey": "0001-26", "doi": "10.15468/dl.test", "doiUrl": "https://doi.org/10.15468/dl.test",
@@ -78,6 +72,20 @@ def project(tmp_path):
     }
     (tmp_path / "datasets" / "processed" / "gbif_download.json").write_text(json.dumps(metadata), encoding="utf-8")
     return tmp_path
+
+
+def write_zip(project, rows, quoted=False, line_end="\n"):
+    """Write a fake GBIF download. quoted=True wraps every value in quote marks."""
+    def cell(v):
+        return f'"{v}"' if quoted and v != "" else str(v)
+
+    lines = ["\t".join(HEADER)]
+    for r in rows:
+        gid, key, lat, lon, unc, date, month, year, state, basis, status = r
+        lines.append("\t".join(cell(v) for v in
+                               [gid, "ds", "sp", key, lat, lon, unc, date, "", month, year, state, basis, status, "CC_BY"]))
+    with zipfile.ZipFile(project / "datasets" / "raw" / "gbif" / "0001-26.zip", "w") as z:
+        z.writestr("0001-26.csv", line_end.join(lines) + line_end)
 
 
 def run(project):
@@ -163,3 +171,20 @@ def test_species_analysis_still_runs_without_a_gbif_download(project):
     result = run(project)
     assert result["gbif"] is None
     assert result["species"]["total"] == 4
+
+
+def test_quoted_values_and_windows_line_endings_are_tidied(project):
+    """Real files can have quote marks, odd case and \\r\\n endings; the results must not change."""
+    rows = [r[:9] + (r[9].lower(), " " + r[10].lower() + " ") for r in ROWS]
+    write_zip(project, rows, quoted=True, line_end="\r\n")
+    gbif = run(project)["gbif"]
+    assert (gbif["rawRecords"], gbif["cleanRecords"]) == (12, 4)
+    assert {s["step"]: s["removed"] for s in gbif["cleaning"]}["Absence records"] == 1
+
+
+def test_a_step_that_removes_everything_stops_the_analysis(project):
+    rows = [r[:10] + ("ABSENT",) for r in ROWS]
+    write_zip(project, rows)
+    with pytest.raises(analyse.CleaningError, match="Absence records.*ABSENT"):
+        run(project)
+    assert not (project / "analysis/outputs/analytics.json").exists()    # nothing half-written

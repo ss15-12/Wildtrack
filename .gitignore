@@ -27,6 +27,8 @@ uploads/
 datasets/raw/*
 # ...but keep the folder itself
 !datasets/raw/.gitkeep
+# Cleaned GBIF records: large, and rebuilt from the raw download by analysis/python/analyse.py
+datasets/processed/gbif_occurrences_clean.csv
 
 # ---------- R ----------
 .Rhistory
