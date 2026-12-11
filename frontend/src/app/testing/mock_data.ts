@@ -1,4 +1,4 @@
-import { AnalyticsData } from '../core/models/analytics';
+import { AnalyticsData, RStatistics } from '../core/models/analytics';
 import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
 import { MapResponse, SightingListResponse } from '../core/models/sightings';
@@ -107,6 +107,47 @@ export const MOCK_MAP: MapResponse = {
   ],
 };
 
+/** The R part of GET /api/analytics: results for the same two species */
+export const MOCK_STATISTICS: RStatistics = {
+  generatedAt: '2026-12-11T10:00:00+1030',
+  rVersion: '4.5.2',
+  packages: { dplyr: '1.1.4', tidyr: '1.3.1', ggplot2: '4.0.1', MASS: '7.3-65', jsonlite: '2.0.0' },
+  yearsAnalysed: { from: 2016, to: 2024, excluded: [2025], reason: 'Still being uploaded.' },
+  trends: [
+    { speciesId: 11, commonName: 'Koala', iucnStatus: 'VU', model: 'Negative binomial', changePerYear: 21.3,
+      ciLow: 13.9, ciHigh: 29.3, pValue: 0.000000002, pAdjusted: 0.000000006, poissonDispersion: 1369,
+      verdict: 'Recorded more often' },
+    { speciesId: 33, commonName: 'Whale shark', iucnStatus: 'EN', model: 'Negative binomial', changePerYear: -9.9,
+      ciLow: -26.4, ciHigh: 10.3, pValue: 0.31, pAdjusted: 0.312, poissonDispersion: 210,
+      verdict: 'No clear change' },
+  ],
+  seasonality: [
+    { speciesId: 11, commonName: 'Koala', records: 148753, peakMonth: 'Oct', peakShare: 0.146, chiSquare: 17100,
+      df: 11, pValue: 0, effectSize: 0.339, strength: 'medium' },
+    { speciesId: 33, commonName: 'Whale shark', records: 4700, peakMonth: 'Jan', peakShare: 0.16, chiSquare: 950,
+      df: 11, pValue: 0, effectSize: 0.45, strength: 'medium' },
+  ],
+  states: {
+    recordsUsed: 140000, recordsWithoutState: 9000, states: ['Queensland', 'Western Australia'],
+    chiSquare: 140000, df: 1, pValue: 0, cramersV: 0.98, strength: 'large',
+    mainStates: [
+      { commonName: 'Koala', state: 'Queensland', share: 0.99 },
+      { commonName: 'Whale shark', state: 'Western Australia', share: 0.98 },
+    ],
+  },
+  speciesStatus: {
+    test: "Fisher's exact test", species: 40, pValue: 0.898,
+    table: [{ category: 'Mammal', threatened: 13, notThreatened: 2 }],
+    conclusion: 'No clear evidence that the share of threatened species differs between animal groups in this list.',
+  },
+  figures: [
+    { file: 'trends.png', title: 'Trends', alt: 'Records per year with fitted trends', width: 1800, height: 630 },
+    { file: 'seasonality.png', title: 'Months', alt: 'Heat map of species by month', width: 1500, height: 540 },
+    { file: 'states.png', title: 'States', alt: 'Heat map of species by state', width: 1500, height: 540 },
+  ],
+  insights: ['Koala: recorded more often, about +21% a year (95% CI +14% to +29%).'],
+};
+
 /** GET /api/analytics: a tiny analysis with two GBIF species */
 export const MOCK_ANALYTICS: AnalyticsData = {
   generatedAt: '2026-12-10T00:00:00+00:00',
@@ -152,4 +193,5 @@ export const MOCK_ANALYTICS: AnalyticsData = {
     basisOfRecord: [{ basis: 'HUMAN_OBSERVATION', count: 140 }, { basis: 'PRESERVED_SPECIMEN', count: 10 }],
     insights: ['Koala accounts for 67% of the cleaned records.'],
   },
+  statistics: MOCK_STATISTICS,
 };

@@ -1,0 +1,245 @@
+{
+  "generatedAt": "2026-12-11T14:08:31+1030",
+  "rVersion": "4.6.1",
+  "packages": {
+    "dplyr": "1.2.1",
+    "tidyr": "1.3.2",
+    "ggplot2": "4.0.3",
+    "MASS": "7.3.65",
+    "jsonlite": "2.0.0"
+  },
+  "yearsAnalysed": {
+    "from": 2016,
+    "to": 2024,
+    "excluded": [2025],
+    "reason": "Records for the most recent year are still being uploaded by data publishers."
+  },
+  "trends": [
+    {
+      "speciesId": 11,
+      "commonName": "Koala",
+      "iucnStatus": "VU",
+      "model": "Negative binomial",
+      "changePerYear": 21.3,
+      "ciLow": 13.9,
+      "ciHigh": 29.3,
+      "pValue": 2.08e-09,
+      "pAdjusted": 6.23e-09,
+      "poissonDispersion": 1368.9,
+      "verdict": "Recorded more often"
+    },
+    {
+      "speciesId": 15,
+      "commonName": "Platypus",
+      "iucnStatus": "NT",
+      "model": "Negative binomial",
+      "changePerYear": 27.4,
+      "ciLow": 23.4,
+      "ciHigh": 31.5,
+      "pValue": 2.72e-50,
+      "pAdjusted": 1.36e-49,
+      "poissonDispersion": 26.2,
+      "verdict": "Recorded more often"
+    },
+    {
+      "speciesId": 28,
+      "commonName": "Green sea turtle",
+      "iucnStatus": "LC",
+      "model": "Negative binomial",
+      "changePerYear": 46.9,
+      "ciLow": 29.8,
+      "ciHigh": 66.2,
+      "pValue": 1.16e-09,
+      "pAdjusted": 4.63e-09,
+      "poissonDispersion": 1204.6,
+      "verdict": "Recorded more often"
+    },
+    {
+      "speciesId": 33,
+      "commonName": "Whale shark",
+      "iucnStatus": "EN",
+      "model": "Negative binomial",
+      "changePerYear": -9.9,
+      "ciLow": -26.4,
+      "ciHigh": 10.3,
+      "pValue": 0.312,
+      "pAdjusted": 0.312,
+      "poissonDispersion": 250.9,
+      "verdict": "No clear change"
+    },
+    {
+      "speciesId": 34,
+      "commonName": "Great white shark",
+      "iucnStatus": "VU",
+      "model": "Negative binomial",
+      "changePerYear": -52.1,
+      "ciLow": -62.4,
+      "ciHigh": -39,
+      "pValue": 2.71e-09,
+      "pAdjusted": 6.23e-09,
+      "poissonDispersion": 677.7,
+      "verdict": "Recorded less often"
+    }
+  ],
+  "seasonality": [
+    {
+      "speciesId": 11,
+      "commonName": "Koala",
+      "records": 148629,
+      "peakMonth": "Oct",
+      "peakShare": 0.148,
+      "chiSquare": 19100,
+      "df": 11,
+      "pValue": 0,
+      "effectSize": 0.358,
+      "strength": "medium"
+    },
+    {
+      "speciesId": 15,
+      "commonName": "Platypus",
+      "records": 9504,
+      "peakMonth": "Sep",
+      "peakShare": 0.204,
+      "chiSquare": 2740,
+      "df": 11,
+      "pValue": 0,
+      "effectSize": 0.536,
+      "strength": "large"
+    },
+    {
+      "speciesId": 28,
+      "commonName": "Green sea turtle",
+      "records": 32411,
+      "peakMonth": "May",
+      "peakShare": 0.168,
+      "chiSquare": 10800,
+      "df": 11,
+      "pValue": 0,
+      "effectSize": 0.578,
+      "strength": "large"
+    },
+    {
+      "speciesId": 33,
+      "commonName": "Whale shark",
+      "records": 5154,
+      "peakMonth": "Jan",
+      "peakShare": 0.162,
+      "chiSquare": 1040,
+      "df": 11,
+      "pValue": 4.11e-216,
+      "effectSize": 0.449,
+      "strength": "medium"
+    },
+    {
+      "speciesId": 34,
+      "commonName": "Great white shark",
+      "records": 7893,
+      "peakMonth": "Oct",
+      "peakShare": 0.13,
+      "chiSquare": 1220,
+      "df": 11,
+      "pValue": 2.53e-254,
+      "effectSize": 0.393,
+      "strength": "medium"
+    }
+  ],
+  "states": {
+    "recordsUsed": 165642,
+    "recordsWithoutState": 40061,
+    "states": ["Australian Capital Territory", "New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"],
+    "chiSquare": 200000,
+    "df": 28,
+    "pValue": 0,
+    "cramersV": 0.549,
+    "strength": "large",
+    "mainStates": [
+      {
+        "commonName": "Koala",
+        "state": "New South Wales",
+        "share": 0.612
+      },
+      {
+        "commonName": "Platypus",
+        "state": "Victoria",
+        "share": 0.315
+      },
+      {
+        "commonName": "Green sea turtle",
+        "state": "New South Wales",
+        "share": 0.676
+      },
+      {
+        "commonName": "Whale shark",
+        "state": "Western Australia",
+        "share": 0.983
+      },
+      {
+        "commonName": "Great white shark",
+        "state": "South Australia",
+        "share": 0.963
+      }
+    ]
+  },
+  "speciesStatus": {
+    "test": "Fisher's exact test",
+    "species": 40,
+    "pValue": 0.898,
+    "table": [
+      {
+        "category": "Amphibian",
+        "threatened": 3,
+        "notThreatened": 1
+      },
+      {
+        "category": "Bird",
+        "threatened": 6,
+        "notThreatened": 2
+      },
+      {
+        "category": "Fish",
+        "threatened": 4,
+        "notThreatened": 0
+      },
+      {
+        "category": "Invertebrate",
+        "threatened": 3,
+        "notThreatened": 1
+      },
+      {
+        "category": "Mammal",
+        "threatened": 13,
+        "notThreatened": 2
+      },
+      {
+        "category": "Reptile",
+        "threatened": 4,
+        "notThreatened": 1
+      }
+    ],
+    "conclusion": "No clear evidence that the share of threatened species differs between animal groups in this list."
+  },
+  "figures": [
+    {
+      "file": "trends.png",
+      "title": "Records per year with fitted trends",
+      "alt": "Five small charts, one per species, showing records per year from 2016 to 2025 with a fitted trend line and 95% band.",
+      "width": 1800,
+      "height": 630
+    },
+    {
+      "file": "seasonality.png",
+      "title": "Share of each species' records by month",
+      "alt": "Heat map of species by month; darker cells mean a larger share of that species' records.",
+      "width": 1500,
+      "height": 540
+    },
+    {
+      "file": "states.png",
+      "title": "Share of each species' records by state",
+      "alt": "Heat map of species by state or territory; darker cells mean a larger share of that species' records.",
+      "width": 1500,
+      "height": 540
+    }
+  ],
+  "insights": ["Koala: recorded more often, about +21% a year (95% CI +14% to +29%).", "Platypus: recorded more often, about +27% a year (95% CI +23% to +32%).", "Green sea turtle: recorded more often, about +47% a year (95% CI +30% to +66%).", "Whale shark: no clear change in records per year once year-to-year swings are allowed for.", "Great white shark: recorded less often, about -52% a year (95% CI -62% to -39%).", "Green sea turtle has the strongest seasonal pattern (Cohen's w = 0.58, large): 17% of its records are in May.", "The species are recorded in very different states (Cramer's V = 0.55, a large association).", "No clear evidence that the share of threatened species differs between animal groups in this list."]
+}

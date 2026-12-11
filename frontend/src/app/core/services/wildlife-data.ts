@@ -94,6 +94,11 @@ export class WildlifeData {
     return this.http.get<AnalyticsData>(`${this.api}/analytics`);
   }
 
+  /** Full URL of a ggplot2 figure drawn by the R analysis, e.g. 'trends.png' */
+  analyticsFigureUrl(file: string): string {
+    return `${this.api}/analytics/figures/${file}`;
+  }
+
   /** Every habitat with its species count (habitat filter) */
   getHabitats(): Observable<HabitatListResponse> {
     return this.http.get<HabitatListResponse>(`${this.api}/habitats`);

@@ -3,7 +3,14 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { MOCK_ANALYTICS, MOCK_DASHBOARD, MOCK_ENDANGERED, MOCK_FEATURED_SPECIES, MOCK_MAP, MOCK_SIGHTINGS } from '../../testing/mock_data';
+import {
+  MOCK_ANALYTICS,
+  MOCK_DASHBOARD,
+  MOCK_ENDANGERED,
+  MOCK_FEATURED_SPECIES,
+  MOCK_MAP,
+  MOCK_SIGHTINGS,
+} from '../../testing/mock_data';
 import { WildlifeData } from './wildlife-data';
 
 describe('WildlifeData', () => {
@@ -111,5 +118,9 @@ describe('WildlifeData', () => {
     const result = firstValueFrom(service.getAnalytics());
     http.expectOne(`${api}/analytics`).flush(MOCK_ANALYTICS);
     expect((await result).gbif?.cleanRecords).toBe(150);
+  });
+
+  it('should build full figure URLs for the R analysis', () => {
+    expect(service.analyticsFigureUrl('trends.png')).toBe(`${api}/analytics/figures/trends.png`);
   });
 });

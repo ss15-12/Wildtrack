@@ -4,8 +4,8 @@
       <span class="eyebrow">Data analytics</span>
       <h1 class="analytics__title">What the data shows</h1>
       <p class="analytics__lead">
-        Analysis of the WildTrack species dataset and of real occurrence records from GBIF,
-        produced with Python and pandas.
+        Analysis of the WildTrack species dataset and of real occurrence records from GBIF:
+        described with Python and pandas, then tested statistically in R.
       </p>
     </header>
 
@@ -126,6 +126,7 @@
               <p class="explain">
                 <strong>What this shows:</strong> how recording activity changed over time. Rising lines mostly
                 reflect more observers (for example citizen-science apps), so they are not population trends.
+                The last year is incomplete: publishers upload records months or years late.
               </p>
             </app-chart-card>
 
@@ -136,8 +137,8 @@
               }
               <p class="explain">
                 <strong>What this shows:</strong> seasonality. A flat line means a species is recorded all
-                year; a peak means it is seen more at certain times, for example when whale sharks gather
-                along the Western Australian coast.
+                year; a peak means it is recorded more at certain times. Peaks can come from the animals
+                (breeding, migration) or from people (holidays, survey seasons). Part 3 tests how strong they are.
               </p>
             </app-chart-card>
 
@@ -216,6 +217,164 @@
           <div class="analytics__missing card">
             <h3>GBIF records haven't been downloaded yet</h3>
             <p>Run <code>python analysis/python/gbif_download.py</code>, then <code>python analysis/python/analyse.py</code>.</p>
+          </div>
+        }
+      </section>
+
+      <!-- ================= Part 3: R statistics ================= -->
+      <section class="part" aria-labelledby="part-r">
+        <div class="part__intro">
+          <h2 id="part-r" class="part__title">3. Statistical tests in R</h2>
+          @if (statistics(); as st) {
+            <p class="part__text">
+              The cleaned GBIF records were analysed in R: regression models for trends, chi-square tests for
+              seasons and places, and Fisher's exact test for the species list. Years analysed:
+              {{ st.yearsAnalysed.from }}–{{ st.yearsAnalysed.to }}
+              ({{ st.yearsAnalysed.excluded.join(', ') }} left out because its records are still being uploaded).
+            </p>
+          }
+        </div>
+
+        @if (statistics(); as st) {
+          <!-- 3.1 Trends -->
+          <app-chart-card title="Are species recorded more or less often over time?"
+            subtitle="Negative binomial regression of records per year" source="GBIF.org · analysed in R">
+            @if (figures()['trends.png']; as f) {
+              <!-- On phones the figure keeps a readable size: scroll sideways, or tap to open it full size -->
+              <a class="figure-wrap" [href]="f.url" target="_blank" rel="noopener">
+                <img class="figure" [src]="f.url" [alt]="f.alt" [width]="f.width" [height]="f.height" loading="lazy" />
+              </a>
+              <p class="figure-hint">Scroll sideways, or tap the figure to open it full size.</p>
+            }
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Trend in records per year for each species</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Species</th><th scope="col" class="num">Change per year</th>
+                    <th scope="col" class="num">95% confidence interval</th><th scope="col" class="num">Adjusted p</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (t of trendRows(); track t.speciesId) {
+                    <tr>
+                      <th scope="row">{{ t.commonName }}</th>
+                      <td class="num">{{ t.change }}</td>
+                      <td class="num">{{ t.interval }}</td>
+                      <td class="num">{{ t.p }}</td>
+                      <td><span [class]="'verdict verdict--' + t.tone">{{ t.verdict }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="explain">
+              <strong>How to read this:</strong> each line is a regression fitted to records per year. A negative
+              binomial model is used because the yearly counts swing far more than a simple Poisson model allows
+              (one large survey can double a year's records). P-values are Holm-adjusted for testing five species at
+              once. A single "% per year" summarises the overall direction, so it can miss a rise followed by a fall.
+              These are trends in <em>recording</em>, not in population size.
+            </p>
+          </app-chart-card>
+
+          <!-- 3.2 Seasonality -->
+          <app-chart-card title="How strong are the seasonal patterns?"
+            subtitle="Chi-square goodness-of-fit test against an even spread through the year"
+            source="GBIF.org · analysed in R">
+            @if (figures()['seasonality.png']; as f) {
+              <!-- On phones the figure keeps a readable size: scroll sideways, or tap to open it full size -->
+              <a class="figure-wrap" [href]="f.url" target="_blank" rel="noopener">
+                <img class="figure" [src]="f.url" [alt]="f.alt" [width]="f.width" [height]="f.height" loading="lazy" />
+              </a>
+              <p class="figure-hint">Scroll sideways, or tap the figure to open it full size.</p>
+            }
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Seasonal pattern of each species</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Species</th><th scope="col">Peak month</th>
+                    <th scope="col" class="num">Records in peak month</th>
+                    <th scope="col" class="num">Effect size (Cohen's w)</th><th scope="col">Strength</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (s of seasonRows(); track s.speciesId) {
+                    <tr>
+                      <th scope="row">{{ s.commonName }}</th>
+                      <td>{{ s.peakMonth }}</td>
+                      <td class="num">{{ s.peakShare | percent: '1.0-0' }}</td>
+                      <td class="num">{{ s.w }}</td>
+                      <td>{{ s.strength }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p class="explain">
+              <strong>How to read this:</strong> with thousands of records, every test gives p &lt; 0.001, so the
+              p-value alone says little. The <em>effect size</em> (Cohen's w) says how big the pattern is: below 0.1
+              is negligible, 0.1–0.3 small, 0.3–0.5 medium, above 0.5 large. An even spread would put about 8% of
+              records in each month.
+            </p>
+          </app-chart-card>
+
+          <!-- 3.3 States -->
+          <app-chart-card title="Do the species differ in where they are recorded?"
+            subtitle="Chi-square test of independence, species × state" source="GBIF.org · analysed in R">
+            @if (figures()['states.png']; as f) {
+              <!-- On phones the figure keeps a readable size: scroll sideways, or tap to open it full size -->
+              <a class="figure-wrap" [href]="f.url" target="_blank" rel="noopener">
+                <img class="figure" [src]="f.url" [alt]="f.alt" [width]="f.width" [height]="f.height" loading="lazy" />
+              </a>
+              <p class="figure-hint">Scroll sideways, or tap the figure to open it full size.</p>
+            }
+            <p class="result">
+              Cramér's V = <strong>{{ st.states.cramersV }}</strong> ({{ st.states.strength }} association,
+              p {{ formatP(st.states.pValue) }}), from {{ st.states.recordsUsed | number }} records with a state.
+              Main state:
+              @for (m of st.states.mainStates; track m.commonName; let last = $last) {
+                {{ m.commonName }}, {{ m.state }} ({{ m.share | percent: '1.0-0' }}){{ last ? '.' : ';' }}
+              }
+            </p>
+            <p class="explain">
+              <strong>How to read this:</strong> Cramér's V runs from 0 (every species recorded in the same states in
+              the same proportions) to 1 (each species in states of its own). {{ st.states.recordsWithoutState | number }}
+              records with no state, mostly at sea, are left out.
+            </p>
+          </app-chart-card>
+
+          <!-- 3.4 Species list -->
+          <div class="cleaning card">
+            <h3 class="cleaning__title">Is being threatened linked to animal group?</h3>
+            <p class="result">
+              {{ st.speciesStatus.test }} on the {{ st.speciesStatus.species }} WildTrack species:
+              p = <strong>{{ formatP(st.speciesStatus.pValue) }}</strong>. {{ st.speciesStatus.conclusion }}
+            </p>
+            <p class="cleaning__note">
+              Fisher's exact test is used because many groups hold only a few species, too few for a chi-square
+              test. The species were hand-picked, so this describes the WildTrack list, not wildlife in general.
+            </p>
+          </div>
+
+          <aside class="findings" aria-label="Key findings, R statistics">
+            <h3 class="findings__title">Key findings</h3>
+            <ul>
+              @for (insight of st.insights; track $index) {
+                <li>{{ insight }}</li>
+              }
+            </ul>
+          </aside>
+
+          <p class="analytics__generated">
+            Statistics generated {{ st.generatedAt | slice: 0 : 10 }} by <code>analysis/r/analyse.R</code> with
+            R {{ st.rVersion }} (ggplot2 {{ st.packages['ggplot2'] }}, MASS {{ st.packages['MASS'] }}).
+          </p>
+        } @else {
+          <div class="analytics__missing card">
+            <h3>The R statistics haven't been run yet</h3>
+            <p>Run <code>Rscript analysis/r/analyse.R</code> from the project folder, then reload this page.</p>
           </div>
         }
       </section>

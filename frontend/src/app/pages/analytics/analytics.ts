@@ -5,7 +5,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ChartConfiguration } from 'chart.js';
 import { IUCN_STATUSES } from '../../core/models/iucn';
-import { SpeciesSeries } from '../../core/models/analytics';
+import { FigureInfo, SpeciesSeries, TrendVerdict } from '../../core/models/analytics';
 import { WildlifeData } from '../../core/services/wildlife-data';
 import { ChartView } from '../../shared/components/chart/chart';
 import { ChartCard } from '../../shared/components/chart-card/chart-card';
@@ -29,6 +29,23 @@ const BASIS_LABELS: Record<string, string> = {
   OBSERVATION: 'Observation (unspecified)',
   MATERIAL_CITATION: 'Cited in literature',
   UNKNOWN: 'Not stated',
+};
+
+/** 0.0000012 -> '< 0.001'; 0.312 -> '0.312' (the usual way to report p-values) */
+export function formatP(p: number): string {
+  return p < 0.001 ? '< 0.001' : p.toFixed(3);
+}
+
+/** 21.3 -> '+21.3%', -9.9 -> '−9.9%' (with a real minus sign, easier to read than a hyphen) */
+export function signedPercent(value: number): string {
+  return `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`;
+}
+
+/** Colour of the verdict badge in the trend table */
+const VERDICT_TONE: Record<TrendVerdict, 'up' | 'down' | 'flat'> = {
+  'Recorded more often': 'up',
+  'Recorded less often': 'down',
+  'No clear change': 'flat',
 };
 
 @Component({
@@ -218,6 +235,38 @@ export class Analytics {
       },
     };
   });
+
+  /* =========================================================
+   * Part 3: R statistics
+   * ========================================================= */
+
+  protected readonly statistics = computed(() => this.data()?.statistics ?? null);
+
+  /** Trend table rows, formatted once here so the template stays simple */
+  protected readonly trendRows = computed(() =>
+    (this.statistics()?.trends ?? []).map((t) => ({
+      ...t,
+      change: signedPercent(t.changePerYear),
+      interval: `${signedPercent(t.ciLow)} to ${signedPercent(t.ciHigh)}`,
+      p: formatP(t.pAdjusted),
+      tone: VERDICT_TONE[t.verdict],
+    })),
+  );
+
+  protected readonly seasonRows = computed(() =>
+    (this.statistics()?.seasonality ?? []).map((s) => ({ ...s, w: s.effectSize.toFixed(2) })),
+  );
+
+  /** Figures by file name, each with the URL Flask serves it from */
+  protected readonly figures = computed(() => {
+    const byFile: Record<string, FigureInfo & { url: string }> = {};
+    for (const f of this.statistics()?.figures ?? []) {
+      byFile[f.file] = { ...f, url: this.wildlifeData.analyticsFigureUrl(f.file) };
+    }
+    return byFile;
+  });
+
+  protected readonly formatP = formatP;
 
   protected readonly removedShare = computed(() => {
     const g = this.gbif();

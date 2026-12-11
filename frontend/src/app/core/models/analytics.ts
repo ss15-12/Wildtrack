@@ -6,6 +6,8 @@ export interface AnalyticsData {
   species: SpeciesAnalysis;
   /** null until gbif_download.py has been run */
   gbif: GbifAnalysis | null;
+  /** R statistics (Day 11): null until analysis/r/analyse.R has been run */
+  statistics: RStatistics | null;
 }
 
 /* ---------- Part 1: the WildTrack species dataset ---------- */
@@ -76,5 +78,77 @@ export interface GbifAnalysis {
   byMonth: { months: string[]; series: SpeciesSeries[] };
   byState: { states: string[]; series: SpeciesSeries[] };
   basisOfRecord: { basis: string; count: number }[];
+  insights: string[];
+}
+
+/* ---------- Part 3: R statistics (analysis/outputs/r_results.json) ---------- */
+
+export type TrendVerdict = 'Recorded more often' | 'Recorded less often' | 'No clear change';
+export type EffectStrength = 'negligible' | 'small' | 'medium' | 'large';
+
+export interface TrendResult {
+  speciesId: number;
+  commonName: string;
+  iucnStatus: IucnStatus;
+  model: string;
+  /** % change in records per year, with its 95% confidence interval */
+  changePerYear: number;
+  ciLow: number;
+  ciHigh: number;
+  pValue: number;
+  /** Holm-adjusted for testing several species */
+  pAdjusted: number;
+  poissonDispersion: number;
+  verdict: TrendVerdict;
+}
+
+export interface SeasonalityResult {
+  speciesId: number;
+  commonName: string;
+  records: number;
+  peakMonth: string;
+  peakShare: number;
+  chiSquare: number;
+  df: number;
+  pValue: number;
+  /** Cohen's w */
+  effectSize: number;
+  strength: EffectStrength;
+}
+
+export interface FigureInfo {
+  file: string;
+  title: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface RStatistics {
+  generatedAt: string;
+  rVersion: string;
+  packages: Record<string, string>;
+  yearsAnalysed: { from: number; to: number; excluded: number[]; reason: string };
+  trends: TrendResult[];
+  seasonality: SeasonalityResult[];
+  states: {
+    recordsUsed: number;
+    recordsWithoutState: number;
+    states: string[];
+    chiSquare: number;
+    df: number;
+    pValue: number;
+    cramersV: number;
+    strength: EffectStrength;
+    mainStates: { commonName: string; state: string; share: number }[];
+  };
+  speciesStatus: {
+    test: string;
+    species: number;
+    pValue: number;
+    table: { category: string; threatened: number; notThreatened: number }[];
+    conclusion: string;
+  };
+  figures: FigureInfo[];
   insights: string[];
 }

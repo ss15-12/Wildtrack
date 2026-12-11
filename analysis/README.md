@@ -12,11 +12,17 @@ Step 2  analyse.py reads species.csv + conservation.csv + the GBIF zip
                   ->  analysis/outputs/cleaning_report.md     (rows removed at each step)
                   ->  datasets/processed/gbif_occurrences_clean.csv  (for R on Day 11, git-ignored)
 
-Step 3  Flask GET /api/analytics serves analytics.json  ->  Angular /analytics draws the charts
+Step 3  analyse.R (R) reads the cleaned CSV + species.csv
+                  ->  analysis/outputs/r_results.json         (test results for the website)
+                  ->  analysis/outputs/figures/*.png          (ggplot2 figures)
+                  ->  analysis/outputs/statistics_report.md   (readable summary)
+
+Step 4  Flask GET /api/analytics serves analytics.json + r_results.json,
+        GET /api/analytics/figures/<name>.png serves the figures  ->  Angular /analytics shows them
 ```
 
-The heavy work runs once, offline. The web server only serves the small JSON summary, so it
-doesn't need pandas and stays fast.
+The heavy work runs once, offline. The web server only serves the small summaries and figures,
+so it needs neither pandas nor R and stays fast.
 
 ## Setup (once)
 
@@ -48,13 +54,37 @@ python analysis/python/analyse.py
 
 Re-run it whenever `species.csv`, `conservation.csv` or the GBIF download changes.
 
+## 3. Statistics in R
+
+Install the packages once (MASS comes with R):
+
+```powershell
+Rscript analysis/r/install_packages.R
+```
+
+Then, after `analyse.py` has written the cleaned CSV:
+
+```powershell
+Rscript analysis/r/analyse.R
+```
+
+| Question | Method | Why this method |
+|---|---|---|
+| Is each species recorded more or less often over time? | Negative binomial regression of records per year, Holm-adjusted p | Yearly counts vary far more than Poisson allows; Holm controls false alarms across 5 species |
+| Is each species recorded more in some months? | Chi-square goodness of fit vs. days per month, Cohen's w | With thousands of records every p is tiny, so the effect size says how strong the pattern is |
+| Do species differ in where they are recorded? | Chi-square test of independence (species x state), Cramer's V | Measures how strongly species and state are associated |
+| Is being threatened linked to animal group (40 species)? | Fisher's exact test | Many groups hold only a few species, too few for chi-square |
+
+The most recent year is left out of the trend models because publishers upload records late.
+
 ## Tests
 
 ```powershell
 pytest analysis/python
+Rscript -e "testthat::test_dir('analysis/r/tests')"
 ```
 
-The tests use a small fake download, so they run offline.
+Both use small made-up datasets, so they run offline.
 
 ## What the analysis does
 

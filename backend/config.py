@@ -44,6 +44,14 @@ class Config:
         os.environ.get("ANALYTICS_JSON", PROJECT_ROOT / "analysis" / "outputs" / "analytics.json")
     )
 
+    # Results and ggplot2 figures of the R analysis (Day 11), written by analysis/r/analyse.R
+    R_RESULTS_JSON = Path(
+        os.environ.get("R_RESULTS_JSON", PROJECT_ROOT / "analysis" / "outputs" / "r_results.json")
+    )
+    ANALYTICS_FIGURES = Path(
+        os.environ.get("ANALYTICS_FIGURES", PROJECT_ROOT / "analysis" / "outputs" / "figures")
+    )
+
     # Photos uploaded with sightings (git-ignored). Kept outside backend/ so code and user files stay apart.
     UPLOAD_FOLDER = Path(os.environ.get("UPLOAD_FOLDER", PROJECT_ROOT / "uploads" / "sightings"))
     MAX_IMAGE_BYTES = 2 * 1024 * 1024        # 2 MB per photo, checked by our own code

@@ -178,6 +178,60 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- Part 3: R figures and results ---------- */
+.part app-chart-card + app-chart-card {
+  display: block;
+  margin-top: var(--space-6);
+}
+
+/* ggplot2 figures: full width, keeping their shape (width/height attributes reserve the space) */
+.figure-wrap {
+  display: block;
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-hint {
+  display: none;
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.result {
+  margin: 0 0 var(--space-3);
+}
+
+.verdict {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verdict--up {
+  background: color-mix(in srgb, var(--status-lc) 15%, white);
+  color: var(--status-lc);
+}
+
+.verdict--down {
+  background: color-mix(in srgb, var(--status-cr) 12%, white);
+  color: var(--status-cr);
+}
+
+.verdict--flat {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}
+
 /* ---------- Missing analysis, footer line, loading ---------- */
 .analytics__missing {
   padding: var(--space-8);
@@ -217,6 +271,13 @@
 @media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+  /* Below this width the figures' text would be too small to read, so they scroll instead */
+  .figure {
+    min-width: 760px;
+  }
+  .figure-hint {
+    display: block;
   }
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
