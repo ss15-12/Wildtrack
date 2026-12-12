@@ -8,6 +8,10 @@ BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
 
 
+# Only for local development. A real deployment sets SECRET_KEY in its environment.
+DEV_SECRET_KEY = "dev-only-change-me"
+
+
 def sqlite_url(path: Path) -> URL:
     """Build a SQLite URL safely, even if the path contains spaces (e.g. C:\\Users\\Jo Smith)."""
     return URL.create("sqlite", database=str(path))
@@ -17,8 +21,14 @@ class Config:
     """Settings shared by the whole app. Values come from the environment
     when set, falling back to safe development defaults."""
 
-    # Used to sign data (admin tokens on Day 12). The real value will come from .env.
-    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+    # Signs admin login tokens (Day 12). Anyone who knows it could forge a token, so in production
+    # it MUST come from the environment; create_app refuses to start without one when DEBUG is off.
+    SECRET_KEY = os.environ.get("SECRET_KEY", DEV_SECRET_KEY)
+
+    # Admin sessions: tokens expire after 8 hours; 5 failed sign-ins in 15 minutes block that source
+    ADMIN_TOKEN_MAX_AGE = int(os.environ.get("ADMIN_TOKEN_MAX_AGE", 8 * 60 * 60))
+    LOGIN_MAX_ATTEMPTS = 5
+    LOGIN_WINDOW_SECONDS = 15 * 60
 
     # Debug mode: auto-reload on code changes plus detailed error pages.
     # NEVER enable in production. Set FLASK_DEBUG=0 when deploying.

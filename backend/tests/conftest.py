@@ -37,3 +37,26 @@ def app(tmp_path):
 def client(app):
     """A fake browser that sends requests straight to the app, without a running server."""
     return app.test_client()
+
+
+# ---------- Admin (Day 12) ----------
+
+ADMIN_USERNAME = "ranger"
+ADMIN_PASSWORD = "Correct-Horse-42"
+
+
+@pytest.fixture
+def admin_user(app):
+    """An admin account in the test database."""
+    from app.services.auth_service import create_or_reset_admin
+
+    with app.app_context():
+        create_or_reset_admin(ADMIN_USERNAME, ADMIN_PASSWORD)
+    return ADMIN_USERNAME
+
+
+@pytest.fixture
+def admin_headers(client, admin_user):
+    """Request headers of a signed-in admin: {"Authorization": "Bearer <token>"}."""
+    token = client.post("/api/auth/login", json={"username": ADMIN_USERNAME, "password": ADMIN_PASSWORD}).get_json()["token"]
+    return {"Authorization": f"Bearer {token}"}

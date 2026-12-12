@@ -9,15 +9,15 @@
         <h1 class="success__title">Sighting saved</h1>
         <p>
           Your <strong>{{ s.speciesName }}</strong> sighting from {{ s.observedOn | date: 'd MMMM y' }} is saved as
-          record #{{ s.id }}. It is marked <strong>pending review</strong>: it is an unverified demonstration
-          record until an administrator checks it.
+          record #{{ s.id }}. It is <strong>waiting for review</strong>: it will appear in the sighting history
+          and on the map once an administrator approves it.
         </p>
         <p class="success__privacy">
           Stored location: about {{ s.latitude }}, {{ s.longitude }}. The exact coordinates you entered were rounded
           before saving, to protect wildlife.
         </p>
         <div class="success__actions">
-          <a routerLink="/sightings" [queryParams]="{ source: 'user' }" class="btn btn-primary">View your sightings</a>
+          <a routerLink="/sightings" class="btn btn-primary">Browse approved sightings</a>
           <button type="button" class="btn btn-outline" (click)="reportAnother()">Report another</button>
         </div>
       </div>
@@ -31,7 +31,7 @@
 
       <app-demo-notice>
         <strong>This is a prototype.</strong> Submissions are stored as unverified demonstration records,
-        not scientific observations, and wait for review before they are approved.
+        not scientific observations, and only appear publicly after an administrator approves them.
       </app-demo-notice>
 
       @if (generalError(); as message) {

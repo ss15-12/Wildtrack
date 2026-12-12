@@ -1,0 +1,121 @@
+<section class="section review">
+  <div class="container">
+    <header class="review__header">
+      <div>
+        <span class="eyebrow">Administration</span>
+        <h1 class="review__title">Review sightings</h1>
+        <p class="review__lead">
+          User submissions stay hidden from the public until they are approved here.
+          Check that the species, date, place and photo make sense together.
+        </p>
+      </div>
+      <div class="review__account">
+        <span>Signed in as <strong>{{ username() }}</strong></span>
+        <button type="button" class="btn btn-outline btn-sm" (click)="signOut()">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Status filter: buttons with aria-pressed tell screen readers which list is shown -->
+    <div class="tabs" role="group" aria-label="Show sightings by status">
+      @for (tab of tabs; track tab.status) {
+        <button type="button" class="tabs__tab" [class.is-active]="status() === tab.status"
+          [attr.aria-pressed]="status() === tab.status" (click)="selectTab(tab.status)">
+          {{ tab.label }}
+          @if (data(); as d) {
+            <span class="tabs__count">{{ d.counts[tab.status] | number }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <p class="review__message" [class.review__message--error]="message()?.tone === 'error'" aria-live="polite">
+      {{ message()?.text }}
+    </p>
+
+    @if (queue.error()) {
+      <app-error-state />
+    } @else if (data(); as d) {
+      @if (d.items.length === 0) {
+        <div class="empty card">
+          @if (d.status === 'pending') {
+            <h2>Nothing to review</h2>
+            <p>Every submitted sighting has been reviewed.</p>
+          } @else {
+            <h2>No {{ d.status }} sightings</h2>
+          }
+        </div>
+      } @else {
+        <ul class="items">
+          @for (item of d.items; track item.id) {
+            <li class="item card" [attr.aria-busy]="busyId() === item.id">
+              @if (photoUrl(item); as src) {
+                <a class="item__photo" [href]="src" target="_blank" rel="noopener">
+                  <img [src]="src" [alt]="'Photo submitted with sighting #' + item.id" loading="lazy" />
+                </a>
+              } @else {
+                <div class="item__photo item__photo--none">No photo</div>
+              }
+
+              <div class="item__body">
+                <div class="item__top">
+                  <h2 class="item__title">
+                    {{ item.speciesName }} <span class="item__scientific">{{ item.scientificName }}</span>
+                  </h2>
+                  <app-status-badge [status]="item.iucnStatus" [compact]="true" />
+                  <span [class]="'tag tag--' + item.source">{{ item.source === 'demo' ? 'Demo' : 'User' }}</span>
+                  <span class="item__id">#{{ item.id }}</span>
+                </div>
+
+                <dl class="facts">
+                  <div><dt>Seen</dt><dd>{{ item.observedOn | date: 'd MMM y' }}</dd></div>
+                  <div><dt>Animals</dt><dd>{{ item.animalCount | number }}</dd></div>
+                  <div><dt>Place</dt><dd>{{ item.locationName }}, {{ item.region }}</dd></div>
+                  <div><dt>Stored location</dt><dd>{{ item.latitude }}, {{ item.longitude }} (rounded)</dd></div>
+                  <div><dt>Habitat</dt><dd>{{ item.habitat ?? 'Not given' }}</dd></div>
+                  <div><dt>Submitted</dt><dd>{{ item.createdAt | date: 'd MMM y, HH:mm' }}</dd></div>
+                </dl>
+
+                @if (item.description) {
+                  <p class="item__description">“{{ item.description }}”</p>
+                }
+
+                @if (item.lastReview; as r) {
+                  <p class="item__history">
+                    {{ r.decision === 'approved' ? 'Approved' : 'Rejected' }} by {{ r.reviewedBy }}
+                    on {{ r.reviewedAt | date: 'd MMM y, HH:mm' }}@if (r.note) {: “{{ r.note }}”}
+                  </p>
+                }
+
+                <div class="item__actions">
+                  <label class="sr-only" [for]="'note-' + item.id">Note for sighting #{{ item.id }} (optional)</label>
+                  <input [id]="'note-' + item.id" class="item__note" maxlength="500" placeholder="Note (optional)"
+                    [value]="notes()[item.id] ?? ''" (input)="setNote(item.id, $any($event.target).value)" />
+                  @if (item.status !== 'approved') {
+                    <button type="button" class="btn btn-primary btn-sm" [disabled]="busyId() === item.id"
+                      (click)="decide(item, 'approved')">Approve</button>
+                  }
+                  @if (item.status !== 'rejected') {
+                    <button type="button" class="btn btn-sm btn-reject" [disabled]="busyId() === item.id"
+                      (click)="decide(item, 'rejected')">Reject</button>
+                  }
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+
+        @if (d.pages > 1) {
+          <nav class="pager" aria-label="Pages">
+            <button type="button" class="btn btn-outline btn-sm" [disabled]="d.page <= 1"
+              (click)="goToPage(d.page - 1)">Previous</button>
+            <span>Page {{ d.page }} of {{ d.pages }}</span>
+            <button type="button" class="btn btn-outline btn-sm" [disabled]="d.page >= d.pages"
+              (click)="goToPage(d.page + 1)">Next</button>
+          </nav>
+        }
+      }
+    } @else {
+      <p class="review__loading" aria-busy="true">Loading sightings…</p>
+    }
+  </div>
+</section>

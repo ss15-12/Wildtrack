@@ -1,0 +1,48 @@
+<section class="section login">
+  <div class="container login__container">
+    <div class="login__card card">
+      <span class="eyebrow">Administration</span>
+      <h1 class="login__title">Sign in</h1>
+      <p class="login__lead">For WildTrack administrators who review submitted sightings.</p>
+
+      @if (expired()) {
+        <p class="login__notice" role="status">Your session has ended. Please sign in again.</p>
+      }
+      @if (error(); as message) {
+        <p class="form-alert" role="alert">{{ message }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label class="field__label" for="username">Username</label>
+          <input id="username" class="field__control" formControlName="username" autocomplete="username"
+            autocapitalize="none" spellcheck="false" [attr.aria-invalid]="showError('username')"
+            [attr.aria-describedby]="showError('username') ? 'username-error' : null" />
+          @if (showError('username')) {
+            <p id="username-error" class="field__error">Enter your username.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <!-- autocomplete="current-password" lets password managers fill it in -->
+          <input id="password" type="password" class="field__control" formControlName="password"
+            autocomplete="current-password" [attr.aria-invalid]="showError('password')"
+            [attr.aria-describedby]="showError('password') ? 'password-error' : null" />
+          @if (showError('password')) {
+            <p id="password-error" class="field__error">Enter your password.</p>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary login__submit" [disabled]="submitting()">
+          {{ submitting() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="login__help">
+        Accounts are created by the site owner with <code>flask --app run create-admin</code>.
+        There is no public sign-up.
+      </p>
+    </div>
+  </div>
+</section>

@@ -38,13 +38,13 @@ def test_map_rejects_invalid_filters(client, query):
     assert client.get(f"/api/sightings/map?{query}").status_code == 400
 
 
-def test_map_includes_new_submissions_but_not_rejected_ones(client, app):
-    from app.extensions import db
-    from app.models import Sighting
-
+def test_map_shows_submissions_only_while_approved(client, admin_headers):
     created = post(client, valid_form()).get_json()
-    assert client.get("/api/sightings/map").get_json()["count"] == 5
-    with app.app_context():
-        db.session.get(Sighting, created["id"]).status = "rejected"
-        db.session.commit()
-    assert client.get("/api/sightings/map").get_json()["count"] == 4
+    assert client.get("/api/sightings/map").get_json()["count"] == 4      # pending: hidden
+
+    url = f"/api/admin/sightings/{created['id']}"
+    client.patch(url, json={"status": "approved"}, headers=admin_headers)
+    assert client.get("/api/sightings/map").get_json()["count"] == 5      # approved: shown
+
+    client.patch(url, json={"status": "rejected"}, headers=admin_headers)
+    assert client.get("/api/sightings/map").get_json()["count"] == 4      # rejected later: hidden again

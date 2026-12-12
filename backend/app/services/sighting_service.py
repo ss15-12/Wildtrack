@@ -31,8 +31,9 @@ MAX_ANIMALS = 10_000
 MAX_DESCRIPTION = 1000
 MAX_IMAGE_SIDE = 1600       # photos are shrunk to at most 1600 px on their longest side
 
-# Sightings anyone can see. Rejected ones are hidden (the admin review arrives on Day 12).
-PUBLIC_STATUSES = ("pending", "approved")
+# Sightings anyone can see: only those an administrator has approved (Day 12).
+# New submissions stay hidden while pending, and rejected ones stay hidden for good.
+PUBLIC_STATUSES = ("approved",)
 
 
 # ---------- Location privacy ----------

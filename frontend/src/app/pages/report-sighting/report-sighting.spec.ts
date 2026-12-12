@@ -116,7 +116,7 @@ describe('ReportSighting', () => {
     expect(body.get('latitude')).toBe('34.123');
     expect(body.get('animalCount')).toBe('1');
     expect(body.has('description')).toBe(false);   // empty optional fields are left out
-    expect((fixture.nativeElement as HTMLElement).querySelector('.success')?.textContent).toContain('pending review');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.success')?.textContent).toContain('waiting for review');
   });
 
   it("should show the server's field messages from a 422 response", async () => {

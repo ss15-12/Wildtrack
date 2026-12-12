@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin-guard';
 
 // Every page is lazy-loaded: its code downloads only when the user first visits it.
 
@@ -48,6 +49,18 @@ export const routes: Routes = [
     path: 'analytics',
     title: 'Analytics · WildTrack',
     loadComponent: () => import('./pages/analytics/analytics').then((m) => m.Analytics),
+  },
+  {
+    path: 'admin/login',
+    title: 'Admin sign-in · WildTrack',
+    loadComponent: () => import('./pages/admin-login/admin-login').then((m) => m.AdminLogin),
+  },
+  {
+    // canActivate runs adminGuard first: visitors who aren't signed in go to the sign-in page
+    path: 'admin',
+    title: 'Review sightings · WildTrack',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/admin-review/admin-review').then((m) => m.AdminReview),
   },
   {
     // Wildcard: any URL not matched above. Must stay LAST, because routes match top to bottom.

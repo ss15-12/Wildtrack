@@ -4,7 +4,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from sqlalchemy.engine import make_url
 
-from config import Config
+from config import DEV_SECRET_KEY, Config
 from app.extensions import db
 
 
@@ -13,6 +13,10 @@ def create_app(config_class=Config):
     app = Flask(__name__)                 # __name__ tells Flask where this package lives
     app.config.from_object(config_class)  # copy every UPPERCASE attribute of Config into app.config
     app.json.sort_keys = False            # keep JSON keys in the order we write them
+
+    # Admin tokens are signed with SECRET_KEY: with the public default, anyone could forge one
+    if not app.config["DEBUG"] and not app.config.get("TESTING") and app.config["SECRET_KEY"] == DEV_SECRET_KEY:
+        raise RuntimeError("Set the SECRET_KEY environment variable before running with FLASK_DEBUG=0.")
 
     # Allow the Angular dev server (a different origin) to call /api/* from the browser
     CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
@@ -27,10 +31,15 @@ def create_app(config_class=Config):
         db.create_all()   # creates tables that don't exist yet; never deletes data
         seed_if_empty()   # fills any table that is still empty
 
-    app.cli.add_command(seed_db_command)  # enables: flask --app run seed-db
+    from app.cli import create_admin_command
+
+    app.cli.add_command(seed_db_command)       # enables: flask --app run seed-db
+    app.cli.add_command(create_admin_command)  # enables: flask --app run create-admin <username>
 
     # Register blueprints: each one is an API "chapter" with its own URL prefix
+    from app.routes.admin import admin_bp
     from app.routes.analytics import analytics_bp
+    from app.routes.auth import auth_bp
     from app.routes.dashboard import dashboard_bp
     from app.routes.endangered import endangered_bp
     from app.routes.habitats import habitats_bp
@@ -45,6 +54,8 @@ def create_app(config_class=Config):
     app.register_blueprint(endangered_bp, url_prefix="/api/endangered")
     app.register_blueprint(sightings_bp, url_prefix="/api/sightings")
     app.register_blueprint(analytics_bp, url_prefix="/api/analytics")
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(admin_bp, url_prefix="/api/admin")
 
     register_error_handlers(app)
     return app

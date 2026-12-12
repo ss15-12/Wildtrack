@@ -1,3 +1,4 @@
+import { ReviewQueue } from '../core/models/admin';
 import { AnalyticsData, RStatistics } from '../core/models/analytics';
 import { EndangeredResponse } from '../core/models/conservation';
 import { DashboardData } from '../core/models/dashboard';
@@ -104,6 +105,25 @@ export const MOCK_MAP: MapResponse = {
       observedOn: '2026-04-01', locationName: 'Ladakh', animalCount: 2, source: 'demo', status: 'approved' },
     { id: 3, speciesId: 2, speciesName: 'Vaquita', iucnStatus: 'CR', latitude: 31, longitude: -114.5, precisionKm: 50,
       observedOn: '2026-03-01', locationName: 'Upper Gulf of California', animalCount: 1, source: 'user', status: 'pending' },
+  ],
+};
+
+/** GET /api/admin/sightings?status=pending: one submission with a photo, one without */
+export const MOCK_REVIEW_QUEUE: ReviewQueue = {
+  status: 'pending',
+  counts: { pending: 2, approved: 250, rejected: 1 },
+  count: 2,
+  total: 2,
+  page: 1,
+  pages: 1,
+  perPage: 10,
+  items: [
+    { ...MOCK_SIGHTINGS.items[1], lastReview: null },
+    {
+      ...MOCK_SIGHTINGS.items[1], id: 9, speciesName: 'Snow leopard', iucnStatus: 'VU', imagePath: null,
+      description: 'Tracks in fresh snow.',
+      lastReview: { decision: 'rejected', note: 'Blurry photo', reviewedBy: 'ranger', reviewedAt: '2026-12-11T09:00:00+00:00' },
+    },
   ],
 };
 

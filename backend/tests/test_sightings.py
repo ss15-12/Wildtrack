@@ -107,8 +107,17 @@ def test_valid_submission_is_saved_as_pending(client):
     assert created["source"] == "user"
     assert created["status"] == "pending"
     assert response.headers["Location"] == f"/api/sightings/{created['id']}"
-    # It now appears in the history and in the dashboard total
+    # Day 12: hidden from the public until an admin approves it
+    assert client.get("/api/sightings?source=user").get_json()["total"] == 0
+    assert client.get(f"/api/sightings/{created['id']}").status_code == 404
+    assert client.get("/api/dashboard").get_json()["summary"]["totalSightings"] == 4
+
+
+def test_approved_submission_becomes_public(client, admin_headers):
+    created = post(client, valid_form()).get_json()
+    client.patch(f"/api/admin/sightings/{created['id']}", json={"status": "approved"}, headers=admin_headers)
     assert client.get("/api/sightings?source=user").get_json()["total"] == 1
+    assert client.get(f"/api/sightings/{created['id']}").get_json()["status"] == "approved"
     assert client.get("/api/dashboard").get_json()["summary"]["totalSightings"] == 5
 
 
